@@ -72,7 +72,9 @@ jobs:
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Report APK Size
-        run: ls -lh app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          stat -c "DEBUG_APK_BYTES=%s" app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK to Actions Artifacts
         uses: actions/upload-artifact@v4
@@ -87,6 +89,16 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew assembleRelease bundleRelease --stacktrace
+
+      - name: Report Release APK & AAB Sizes
+        run: |
+          ls -lh app/build/outputs/apk/release/ app/build/outputs/bundle/release/ || true
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            stat -c "RELEASE_APK_BYTES=%s" app/build/outputs/apk/release/app-release.apk
+          fi
+          if [ -f app/build/outputs/bundle/release/app-release.aab ]; then
+            stat -c "RELEASE_AAB_BYTES=%s" app/build/outputs/bundle/release/app-release.aab
+          fi
 
       - name: Upload Release APK and AAB to Actions Artifacts
         uses: actions/upload-artifact@v4
@@ -112,8 +124,8 @@ jobs:
               TAG="v${VERSION_NAME}"
               TITLE="v${VERSION_NAME}"
             else
-              TAG="v2.0-b1"
-              TITLE="v2.0 (Build 1)"
+              TAG="v2.0-b2"
+              TITLE="v2.0 (Build 2)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"

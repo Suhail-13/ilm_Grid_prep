@@ -57,13 +57,13 @@ jobs:
         shell: bash
         run: |
           VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'2.0.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
-          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||1)")
+          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||2)")
           if [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ]; then
             TAG="v${VERSION_NAME}-b${VERSION_CODE}-win"
             TITLE="ilm Grid prep Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
           else
-            TAG="v2.0-b1-win"
-            TITLE="ilm Grid prep Desktop v2.0 (Build 1)"
+            TAG="v2.0-b2-win"
+            TITLE="ilm Grid prep Desktop v2.0 (Build 2)"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"

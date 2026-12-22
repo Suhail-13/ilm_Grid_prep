@@ -1,8 +1,8 @@
 {
   "name": "ilmgridprep",
   "version": "2.0.0",
-  "codeVersion": 1,
-  "buildVersion": 1,
+  "codeVersion": 2,
+  "buildVersion": 2,
   "description": "ilm Grid prep — Offline Study Companion (AMP & GTSE)",
   "main": "main.js",
   "scripts": {
@@ -17,7 +17,7 @@
   "build": {
     "appId": "com.techieverse.ilmgridprep",
     "productName": "ilm Grid prep",
-    "buildVersion": "2.0.0.1",
+    "buildVersion": "2.0.0.2",
     "asar": true,
     "compression": "normal",
     "electronLanguages": [
