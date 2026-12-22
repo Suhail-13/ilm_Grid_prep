@@ -1,9 +1,9 @@
 {
-  "name": "amp-nts-2026",
-  "version": "8.1.0",
-  "codeVersion": 12,
-  "buildVersion": 12,
-  "description": "AMP National Talent Search 2026 (Class 8, Class 10 & UG) — Offline Study Companion",
+  "name": "ilmgridprep",
+  "version": "2.0.0",
+  "codeVersion": 1,
+  "buildVersion": 1,
+  "description": "ilm Grid prep — Offline Study Companion (AMP & GTSE)",
   "main": "main.js",
   "scripts": {
     "prepare:assets": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('assets',{recursive:true,force:true});fs.cpSync(p.join('..','app','src','main','assets'),'assets',{recursive:true});\"",
@@ -15,9 +15,9 @@
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.ampnts.prep2026",
-    "productName": "AMP NTS 2026",
-    "buildVersion": "8.1.0.12",
+    "appId": "com.techieverse.ilmgridprep",
+    "productName": "ilm Grid prep",
+    "buildVersion": "2.0.0.1",
     "asar": true,
     "compression": "normal",
     "electronLanguages": [
@@ -37,7 +37,7 @@
       "icon": "icon.ico"
     },
     "portable": {
-      "artifactName": "AMP-NTS-2026-Desktop.exe"
+      "artifactName": "ilm-Grid-prep-Desktop.exe"
     }
   }
 }

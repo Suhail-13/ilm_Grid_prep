@@ -1,4 +1,4 @@
-package com.ampnts.class8prep
+package com.techieverse.ilmgridprep
 
 import android.annotation.SuppressLint
 import android.os.Build

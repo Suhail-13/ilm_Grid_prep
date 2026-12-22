@@ -1,4 +1,4 @@
-name: Build AMP NTS 2026 Offline APK
+name: Build ilm Grid prep Offline APK
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
 
       - name: Verify Offline Class Data Assets
         run: |
-          for f in class8_data.js class8_hindi_data.js class10_data.js ug_data.js; do
+          for f in class8_data.js class8_hindi_data.js gtse_class8_data.js gtse_class10_data.js class10_data.js ug_data.js; do
             if [ ! -s "app/src/main/assets/data/$f" ]; then
               echo "Missing or empty asset: app/src/main/assets/data/$f"
               exit 1
@@ -64,7 +64,7 @@ jobs:
       - name: Upload APK to Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AMP-NTS-2026-App
+          name: ilm-Grid-prep-App
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
@@ -78,7 +78,7 @@ jobs:
       - name: Upload Release APK and AAB to Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AMP-NTS-2026-Release
+          name: ilm-Grid-prep-Release
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/bundle/release/app-release.aab
@@ -99,8 +99,8 @@ jobs:
               TAG="v${VERSION_NAME}"
               TITLE="v${VERSION_NAME}"
             else
-              TAG="v8.1-b12"
-              TITLE="v8.1 (Build 12)"
+              TAG="v2.0-b1"
+              TITLE="v2.0 (Build 1)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
@@ -113,7 +113,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ env.RELEASE_TAG }}
-          name: AMP NTS 2026 ${{ env.RELEASE_TITLE }}
+          name: ilm Grid prep ${{ env.RELEASE_TITLE }}
           generate_release_notes: true
           prerelease: false
           draft: false

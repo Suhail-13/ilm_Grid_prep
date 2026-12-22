@@ -1,4 +1,4 @@
-# Zoho Mail Custom SMTP Setup for AMP NTS 2026 (Supabase)
+# Zoho Mail Custom SMTP Setup for ilm Grid prep (Supabase)
 
 Configure Zoho Mail (`loginprep@zohomail.in`) as the Custom SMTP provider in Supabase so first-time **Email OTP / Verification** emails are delivered reliably for project `https://okguopsghkgobgcldkge.supabase.co`.
 
@@ -13,7 +13,7 @@ Configure Zoho Mail (`loginprep@zohomail.in`) as the Custom SMTP provider in Sup
 2. Turn **Enable Custom SMTP** **ON**.
 3. Fill in the exact fields:
    - **Sender email:** `loginprep@zohomail.in`
-   - **Sender name:** `AMP NTS 2026`
+   - **Sender name:** `ilm Grid prep`
    - **Host:** `smtp.zoho.in` *(use `smtp.zoho.com` if your Zoho Mail account is hosted on `.com` instead of `.in`)*
    - **Port:** `465` (SSL) or `587` (TLS / STARTTLS)
    - **Username:** `loginprep@zohomail.in`

@@ -1,4 +1,4 @@
--- AMP NTS 2026: Supabase Schema & Row Level Security (RLS)
+-- ilm Grid prep: Supabase Schema & Row Level Security (RLS)
 -- Run this in Supabase Dashboard -> SQL Editor
 
 create extension if not exists pgcrypto;

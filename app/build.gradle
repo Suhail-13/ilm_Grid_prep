@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace 'com.ampnts.class8prep'
+    namespace 'com.techieverse.ilmgridprep'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.ampnts.class8prep"
+        applicationId "com.techieverse.ilmgridprep"
         minSdk 24
         targetSdk 34
-        versionCode 12
-        versionName "8.1"
+        versionCode 1
+        versionName "2.0"
     }
 
     androidResources {

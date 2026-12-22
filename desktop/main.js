@@ -29,8 +29,8 @@ function createWindow() {
     minWidth: 390,
     minHeight: 600,
     show: false,
-    backgroundColor: "#ffffff",
-    title: "AMP NTS 2026 v6.2 — Offline Study Companion",
+    backgroundColor: "#FFFFFF",
+    title: "ilm Grid prep v2.0 — Offline Study Companion",
     icon: path.join(__dirname, "icon.ico"),
     autoHideMenuBar: true,
     webPreferences: {

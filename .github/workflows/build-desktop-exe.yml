@@ -1,4 +1,4 @@
-name: Build AMP NTS 2026 Windows Desktop EXE
+name: Build ilm Grid prep Windows Desktop EXE
 
 on:
   push:
@@ -37,35 +37,37 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path "desktop/assets/data/class8_hindi_data.js") -or ((Get-Item "desktop/assets/data/class8_hindi_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/class8_hindi_data.js" }
+          if (-not (Test-Path "desktop/assets/data/gtse_class8_data.js") -or ((Get-Item "desktop/assets/data/gtse_class8_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/gtse_class8_data.js" }
+          if (-not (Test-Path "desktop/assets/data/gtse_class10_data.js") -or ((Get-Item "desktop/assets/data/gtse_class10_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/gtse_class10_data.js" }
           if (-not (Test-Path "desktop/node_modules/electron/dist/ffmpeg.dll")) { throw "Missing Electron ffmpeg.dll runtime dependency" }
-          $exe = "desktop/dist/AMP-NTS-2026-Desktop.exe"
+          $exe = "desktop/dist/ilm-Grid-prep-Desktop.exe"
           if (-not (Test-Path $exe)) { throw "Missing $exe" }
           Get-Item $exe | Select-Object Name, Length
 
       - name: Upload Windows EXE to Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AMP-NTS-2026-Windows-EXE
-          path: desktop/dist/AMP-NTS-2026-Desktop.exe
+          name: ilm-Grid-prep-Windows-EXE
+          path: desktop/dist/ilm-Grid-prep-Desktop.exe
           if-no-files-found: error
 
       - name: Extract Windows Release Version Tag
         shell: bash
         run: |
-          VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'8.1.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
-          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||12)")
+          VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'2.0.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
+          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||1)")
           if [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ]; then
             TAG="v${VERSION_NAME}-b${VERSION_CODE}-win"
-            TITLE="AMP NTS 2026 Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
+            TITLE="ilm Grid prep Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
           else
-            TAG="v8.1-b12-win"
-            TITLE="AMP NTS 2026 Desktop v8.1 (Build 12)"
+            TAG="v2.0-b1-win"
+            TITLE="ilm Grid prep Desktop v2.0 (Build 1)"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"
 
       - name: Publish Windows EXE Only to GitHub Releases
-        if: hashFiles('desktop/dist/AMP-NTS-2026-Desktop.exe') != ''
+        if: hashFiles('desktop/dist/ilm-Grid-prep-Desktop.exe') != ''
         uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -75,4 +77,4 @@ jobs:
           generate_release_notes: true
           prerelease: false
           draft: false
-          files: desktop/dist/AMP-NTS-2026-Desktop.exe
+          files: desktop/dist/ilm-Grid-prep-Desktop.exe
