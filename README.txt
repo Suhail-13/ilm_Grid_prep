@@ -1,4 +1,4 @@
-ilm Grid prep — Offline Study Suite (v2.0, Build 2)
+ilm Grid prep — Offline Study Suite (v2.0, Build 3)
 ===================================================
 Repository: https://github.com/Suhail-13/ilm_Grid_prep
 Package / App ID: com.techieverse.ilmgridprep

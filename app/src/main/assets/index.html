@@ -52,7 +52,7 @@
       --header-bg: rgba(255, 255, 255, 0.96);
       --touch-tint: rgba(29, 78, 216, 0.14);
       --touch-ring: rgba(29, 78, 216, 0.30);
-      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -12px rgba(15, 23, 42, 0.10);
+      --card-shadow: none;
     }
     :root[data-theme="dark"],
     html.dark-mode,
@@ -96,7 +96,7 @@
       --header-bg: rgba(15, 23, 42, 0.96);
       --touch-tint: rgba(29, 78, 216, 0.24);
       --touch-ring: rgba(96, 165, 250, 0.38);
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 20px -12px rgba(0, 0, 0, 0.48);
+      --card-shadow: none;
     }
     html, body {
       margin: 0;
@@ -138,7 +138,7 @@
     .brand-logo-img {
       width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
       object-fit: contain; background: #FFFFFF; border: 1px solid var(--gold-bd);
-      box-shadow: 0 2px 8px rgba(197, 155, 56, 0.24);
+      box-shadow: none;
     }
     .brand-text { min-width: 0; }
     .brand h1 { margin: 0; font-size: clamp(13.5px, 3.6vw, 16px); font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
@@ -181,9 +181,9 @@
     /* Hero Banner — Deep Navy-Blue with Antique-Gold Hairline */
     .hero {
       background: var(--hero-bg);
-      color: #FFFFFF; border-radius: 18px; padding: clamp(16px, 3vw, 22px);
+      color: #FFFFFF; border-radius: 12px; padding: clamp(14px, 2.8vw, 20px);
       border: 1px solid var(--hero-bd);
-      box-shadow: 0 10px 24px -14px rgba(15, 41, 66, 0.28);
+      box-shadow: none;
     }
     .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--hero-eyebrow); display: inline-flex; align-items: center; gap: 6px; }
@@ -213,11 +213,92 @@
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
-      box-shadow: var(--card-shadow);
+      background: var(--surface); border: none; border-bottom: 1px solid var(--border);
+      border-radius: 0; padding: 14px 2px;
+      box-shadow: none;
       word-wrap: break-word; overflow-wrap: anywhere;
-      transition: box-shadow 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .grid-2 > .card, .grid-3 > .card, .grid-4 > .card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-width: 0; max-width: 100%;
+    }
+    #quizzesGrid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      padding-bottom: 18px;
+    }
+    details.quiz-folder {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    details.quiz-folder > summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      color: var(--ink);
+      min-width: 0;
+    }
+    details.quiz-folder > summary::-webkit-details-marker { display: none; }
+    details.quiz-folder[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-folder-cue {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    details.quiz-folder[open] .quiz-folder-cue::before { content: "Hide"; }
+    details.quiz-folder:not([open]) .quiz-folder-cue::before { content: "Open"; }
+    .quiz-folder-body {
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .quiz-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-top: 1px solid var(--border-soft); padding: 10px 0;
+      min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
+      overflow: hidden; overflow-wrap: anywhere; background: transparent;
+    }
+    .quiz-folder-body > .quiz-card:first-child { border-top: none; padding-top: 2px; }
+    @media (min-width: 640px) {
+      .quiz-folder-body > .quiz-card {
+        border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      }
+      .quiz-folder-body > .quiz-card:first-child { border: 1px solid var(--border); padding-top: 12px; }
+    }
+    .quiz-card-actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-soft);
+    }
+    .quiz-card-actions .btn { flex: 1 1 115px; min-width: 0; white-space: normal; text-align: center; }
+    .rev-day-picker {
+      display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto;
+      padding: 4px 0 8px; -webkit-overflow-scrolling: touch;
+      border-bottom: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .rev-day-picker .pill-btn { flex-shrink: 0; }
+    .card .card {
+      border: none; border-top: 1px solid var(--border-soft); border-radius: 0;
+      padding: 10px 0; background: transparent; box-shadow: none;
     }
     .day-card {
       display: flex; flex-direction: column; justify-content: space-between;
@@ -243,9 +324,9 @@
       .app-settle { animation: none; }
       .day-card:active, .class-gateway-card:active, .btn:active, .tab-btn:active, .m-nav-btn:active, .icon-btn:active { transform: none; }
     }
-    .day-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 10px 22px -12px rgba(29, 78, 216, 0.18); }
-    .day-card.exam-card { border-color: var(--gold); border-width: 1.5px; background: var(--surface); }
-    .day-card.examday-card { border-color: var(--green-solid); border-width: 1.5px; background: var(--surface); }
+    .day-card:hover { border-color: var(--primary); }
+    .day-card.exam-card { border-color: var(--gold); border-width: 1px; background: var(--surface); }
+    .day-card.examday-card { border-color: var(--green-solid); border-width: 1px; background: var(--surface); }
 
     /* Badges & Buttons — Crisp White, Antique Gold & Bold Green / Blue */
     .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
@@ -323,41 +404,41 @@
       font-family: "KaTeX_Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700;
     }
     .formula-box {
-      background: var(--amber-bg); border: 1px solid var(--amber-bd); border-radius: 12px;
-      padding: 14px 16px; font-size: clamp(15.5px, 4.1vw, 17.5px); color: var(--ink); line-height: 1.68;
+      background: transparent; border: none; border-top: 1px solid var(--border-soft); border-radius: 0;
+      padding: 10px 0; font-size: clamp(15.5px, 4.1vw, 17.5px); color: var(--ink); line-height: 1.68;
     }
     .example-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; font-size: clamp(15.5px, 4.1vw, 17.5px); color: var(--ink); line-height: 1.7;
+      background: transparent; border: none; border-top: 1px solid var(--border-soft); border-radius: 0;
+      padding: 10px 0; font-size: clamp(15.5px, 4.1vw, 17.5px); color: var(--ink); line-height: 1.7;
     }
     .lesson-list { margin: 6px 0 0; padding-left: 20px; font-size: clamp(16px, 4.2vw, 18px); color: var(--ink); line-height: 1.7; }
     .lesson-list li { margin-bottom: 10px; }
     .topic-heading { margin: 0; font-size: clamp(18.5px, 4.8vw, 22px); font-weight: 800; line-height: 1.32; color: var(--ink); }
     .pyq-subline { font-size: clamp(13px, 3.4vw, 14.5px); font-weight: 600; color: var(--muted); margin-top: 3px; line-height: 1.45; }
-    .sec-kicker { font-size: clamp(13px, 3.4vw, 14px); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 6px; }
+    .sec-kicker { font-size: clamp(12px, 3.2vw, 13px); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border-soft); }
     .topic-summary { margin: 0; font-size: clamp(16px, 4.2vw, 17.8px); color: var(--ink); font-weight: 500; line-height: 1.7; }
     .ex-item {
-      margin: 8px 0 0; padding: 12px 14px; border-radius: 10px;
-      background: var(--surface); border: 1px solid var(--border);
+      margin: 6px 0 0; padding: 10px 0; border-radius: 0;
+      background: transparent; border: none; border-top: 1px solid var(--border-soft);
       font-size: clamp(15.5px, 4.1vw, 17.2px); color: var(--ink); line-height: 1.68;
       white-space: pre-line; word-break: break-word; overflow-wrap: anywhere;
     }
-    .fc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
-    @media (min-width: 640px) { .fc-grid { grid-template-columns: repeat(2, 1fr); } }
+    .fc-grid { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 6px; }
+    @media (min-width: 640px) { .fc-grid { grid-template-columns: repeat(2, 1fr); gap: 0 18px; } }
     .fc-card {
-      background: var(--blue-bg); border: 1.5px solid var(--blue-bd); border-radius: 12px;
-      padding: 12px 14px; cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease;
+      background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0;
+      padding: 10px 2px; cursor: pointer; transition: background-color 0.14s ease;
     }
-    .fc-card:hover { border-color: var(--primary); }
+    .fc-card:hover { background: var(--surface-2); }
     .fc-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.04em; }
     .fc-front { font-size: clamp(14.5px, 3.9vw, 16px); font-weight: 800; color: var(--ink); margin-top: 3px; line-height: 1.4; }
     .fc-back {
-      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--blue-bd);
+      margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);
       font-size: clamp(14px, 3.7vw, 15.5px); color: var(--ink); line-height: 1.55;
     }
     .try-q-card {
-      padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 13px;
-      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
+      padding: 12px 0; border: none; border-bottom: 1px solid var(--border); border-radius: 0;
+      background: transparent; display: flex; flex-direction: column; gap: 8px;
     }
     .try-q-trigger {
       width: 100%; text-align: left; background: transparent; border: none; padding: 0;
@@ -405,8 +486,8 @@
       background: #ffffff; color: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 6px;
     }
     .ak-card {
-      padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
+      padding: 12px 0; border-radius: 0; border: none; border-bottom: 1px solid var(--border);
+      background: transparent; display: flex; flex-direction: column; gap: 8px;
     }
     .ak-compare {
       display: grid; grid-template-columns: 1fr; gap: 8px;
@@ -454,7 +535,7 @@
     /* Zero Horizontal Scroll Responsive Tables & Pure CSS Bar Chart */
     .table-cards { display: flex; flex-direction: column; gap: 10px; }
     .written-row-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: 10px 0;
       display: flex; flex-direction: column; gap: 6px;
     }
     .written-kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; font-size: 12px; }
@@ -552,7 +633,7 @@
       width: 104px; height: 104px; border-radius: 24px;
       object-fit: contain; background: #FFFFFF; border: 1.5px solid var(--gold-bd);
       margin: 0 auto 12px; display: block;
-      box-shadow: 0 10px 24px -8px rgba(197, 155, 56, 0.34);
+      box-shadow: none;
     }
     .welcome-input, .app-input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
@@ -576,44 +657,44 @@
       box-shadow: 0 0 0 3px var(--touch-ring); transform: scale(0.988);
     }
 
-    /* Accordion & Syllabus Cards — Airy, De-Cluttered & Subject-Accented */
+    /* Accordion & Syllabus Reading Surfaces — Flat Full-Width, Zero Double Borders / Left Bars / Stacked Cards */
     details.syl-acc {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      margin-bottom: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      border-left: 4px solid var(--subj-accent, #1D4ED8);
+      background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; overflow: visible;
+      margin-bottom: 0; box-shadow: none;
     }
     details.syl-acc > summary {
-      padding: 15px 18px; cursor: pointer; font-weight: 800; font-size: clamp(15.5px, 4vw, 17px); list-style: none;
+      padding: 13px 2px; cursor: pointer; font-weight: 800; font-size: clamp(15.5px, 4vw, 17px); list-style: none;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--subj-tint, var(--surface)); color: var(--ink);
+      background: transparent; color: var(--ink);
     }
+    details.syl-acc > summary:hover { color: var(--primary); }
     details.syl-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-      background: var(--subj-tint, var(--surface-2));
+      border-bottom: 1px solid var(--border-soft);
+      background: transparent;
     }
     .syl-body {
-      padding: 18px 20px; display: flex; flex-direction: column; gap: 18px;
-      font-size: clamp(15.5px, 4.1vw, 17.4px); line-height: 1.75; color: var(--ink);
+      padding: 10px 0 18px; display: flex; flex-direction: column; gap: 12px;
+      font-size: clamp(15.5px, 4.1vw, 17.4px); line-height: 1.72; color: var(--ink);
       overflow-wrap: anywhere; word-break: break-word;
     }
     @media (max-width: 600px) {
-      .syl-body { padding: 14px 14px; gap: 15px; }
+      .syl-body { padding: 8px 0 16px; gap: 10px; }
     }
     .syl-section-block {
-      padding: 15px 17px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); display: flex; flex-direction: column; gap: 10px;
+      padding: 10px 0; border-radius: 0; border: none; border-top: 1px solid var(--border-soft);
+      background: transparent; display: flex; flex-direction: column; gap: 8px;
     }
     .syl-section-block.syl-theory-block {
-      background: var(--surface); border-left: 3px solid var(--subj-accent, #1D4ED8);
+      background: transparent; border-left: none;
     }
     .syl-section-block.syl-mcq-block {
-      background: var(--surface-2); border-left: 3px solid var(--primary); gap: 14px;
+      background: transparent; border-left: none; gap: 10px;
     }
     .syl-part-label {
       display: inline-flex; align-items: center; gap: 6px; width: fit-content;
-      padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.04em;
-      background: var(--subj-tint, var(--blue-bg)); color: var(--subj-accent, var(--primary));
+      padding: 0; border-radius: 0; font-size: 11.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      background: transparent; color: var(--subj-accent, var(--primary));
     }
     .syl-section-divider { border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
     /* Crisp White + Antique Gold + Bold Green & Blue Subject Accents */
@@ -639,20 +720,20 @@
     .gtse-math .frac .den { padding: 1px 0.2em 0; }
     .gtse-math sup { font-size: 0.72em; line-height: 0; vertical-align: super; }
     .gtse-ex-card {
-      padding: 13px 15px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--surface); display: flex; flex-direction: column; gap: 6px; margin-top: 10px;
+      padding: 10px 0; border-radius: 0; border: none; border-top: 1px solid var(--border-soft);
+      background: transparent; display: flex; flex-direction: column; gap: 5px; margin-top: 6px;
     }
-    .gtse-ex-step { padding-left: 10px; border-left: 2.5px solid var(--subj-accent, #1D4ED8); color: var(--ink-2); }
+    .gtse-ex-step { padding-left: 8px; border-left: none; color: var(--ink-2); }
     .gtse-formula-block {
-      padding: 14px 16px; border-radius: 12px; border: 1px solid var(--amber-bd);
-      background: var(--amber-bg); display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 0; border-radius: 0; border: none; border-top: 1px solid var(--border-soft);
+      background: transparent; display: flex; flex-direction: column; gap: 6px;
     }
     .study-card-preview { width: 100%; max-width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
 
     /* 6-Tab Mobile Bottom App Bar (Fits Cleanly Without Wrapping or Horizontal Scroll) */
     .mobile-bottom-nav { display: none; }
     @media (max-width: 767px) {
-      body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+      body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
       #mainNav { display: none; }
       .mobile-bottom-nav {
         display: grid;
@@ -660,7 +741,7 @@
         position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
         background: var(--surface); border-top: 1px solid var(--border);
         padding: 5px 3px calc(6px + env(safe-area-inset-bottom, 0px));
-        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+        box-shadow: none;
         gap: 2px;
       }
       .m-nav-btn {
@@ -722,7 +803,7 @@
       background: var(--surface);
       color: var(--ink);
       border-color: var(--border);
-      border-left-color: var(--subj-accent, #60a5fa);
+      border-left-color: transparent;
     }
     body.night-comfort details.syl-acc > summary {
       background: var(--subj-tint, var(--surface));
@@ -873,55 +954,23 @@
         </button>
       </div>
 
-      <!-- Step 2A: Exam Study View (B.Com 3rd Semester Revision Guide Module) -->
+      <!-- Step 2A: Exam Study View (B.Com 3rd Semester — Clean Outer Card) -->
       <div id="gwExamStudyView" class="stack-sm hidden">
         <div class="row-between" style="margin-bottom:4px;">
           <button type="button" id="gwBackHubFromExamBtn" class="btn btn-outline btn-sm">← Back to Home</button>
-          <span class="badge b-blue">Exam Study</span>
+          <span class="badge b-slate">Exam Study</span>
         </div>
 
-        <div class="card" style="text-align:left; border-color:var(--blue-bd); background:var(--surface);">
-          <div class="row-between" style="margin-bottom:6px; gap:6px;">
-            <span class="badge b-amber">Target Completion: By the 4th</span>
-            <span class="badge b-slate">Ready to Bind</span>
+        <button type="button" data-pick-class="bcom_3rd_sem" class="class-gateway-card" style="width:100%;">
+          <div style="text-align:left;">
+            <span class="badge b-slate">Target: By the 4th</span>
+            <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">B.Com 3rd Semester</div>
+            <div style="font-size:12px; color:var(--muted);">Open to access syllabus, daily timetable, quizzes &amp; sample papers</div>
           </div>
-          <h3 style="margin:4px 0 4px; font-size:17px; font-weight:800; color:var(--ink);">B.Com 3rd Semester Revision Guide</h3>
-          <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">
-            Structured semester revision module prepared for target completion by the 4th. Select any subject section below once syllabus material is uploaded:
-          </p>
-
-          <div class="stack-sm">
-            <button type="button" data-pending-track="bcom_brf" class="class-gateway-card">
-              <div style="text-align:left;">
-                <div style="font-size:14.5px; font-weight:800; color:var(--ink);">1. Business Regulatory Framework</div>
-                <div style="font-size:12px; color:var(--muted);">B.Com 3rd Semester · Target by the 4th · Ready to bind uploaded material</div>
-              </div>
-              <div style="text-align:right; flex-shrink:0;">
-                <span class="badge b-slate">Syllabus pending upload</span>
-              </div>
-            </button>
-
-            <button type="button" data-pending-track="bcom_cost" class="class-gateway-card">
-              <div style="text-align:left;">
-                <div style="font-size:14.5px; font-weight:800; color:var(--ink);">2. Cost Accounting</div>
-                <div style="font-size:12px; color:var(--muted);">B.Com 3rd Semester · Target by the 4th · Ready to bind uploaded material</div>
-              </div>
-              <div style="text-align:right; flex-shrink:0;">
-                <span class="badge b-slate">Syllabus pending upload</span>
-              </div>
-            </button>
-
-            <button type="button" data-pending-track="bcom_company" class="class-gateway-card">
-              <div style="text-align:left;">
-                <div style="font-size:14.5px; font-weight:800; color:var(--ink);">3. Company Law</div>
-                <div style="font-size:12px; color:var(--muted);">B.Com 3rd Semester · Target by the 4th · Ready to bind uploaded material</div>
-              </div>
-              <div style="text-align:right; flex-shrink:0;">
-                <span class="badge b-slate">Syllabus pending upload</span>
-              </div>
-            </button>
+          <div style="text-align:right; flex-shrink:0;">
+            <span id="gwCount-bcom_3rd_sem" class="badge b-blue">Open</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <!-- Level 1: Scholarship / Coaching Scholarship Programs Hub (2 Program Cards Only) -->
@@ -1400,6 +1449,7 @@
         <div class="row">
           <div class="timer-chip">⏱ <span id="timerDisplay">15:00</span></div>
           <button id="pauseTimerBtn" class="btn btn-outline btn-sm">Pause</button>
+          <button id="resetRunnerTimerBtn" class="btn btn-outline btn-sm">Reset</button>
           <button id="openSubmitModalBtn" class="btn btn-emerald btn-sm">Submit Test</button>
           <button id="exitRunnerBtn" class="btn btn-outline btn-sm">Exit</button>
         </div>
@@ -1596,6 +1646,7 @@ let state = {
 };
 
 let activeTopicTimer = { key: null, remaining: 0, total: 0, running: false, handle: null };
+let activeRevTimer = { day: null, remaining: 0, total: 0, running: false, handle: null };
 let timerHandle = null;
 
 function escHtml(str) {
@@ -1649,9 +1700,96 @@ function formatMinsLabel(mins) {
   return `${mins} mins`;
 }
 
+function normalizeStepsList(steps) {
+  if (Array.isArray(steps)) return steps.filter(x => x != null && String(x).trim() !== "").map(x => String(x));
+  if (steps == null) return [];
+  const s = String(steps).trim();
+  if (!s) return [];
+  const parts = s.split(/(?=\bStep\s+\d+:)/).map(p => p.trim()).filter(Boolean);
+  return parts.length ? parts : [s];
+}
+
 function stopTopicTimer() {
   if (activeTopicTimer.handle) { clearInterval(activeTopicTimer.handle); activeTopicTimer.handle = null; }
   activeTopicTimer.running = false;
+}
+function stopRevTimer() {
+  if (activeRevTimer.handle) { clearInterval(activeRevTimer.handle); activeRevTimer.handle = null; }
+  activeRevTimer.running = false;
+}
+function getRecommendedRevisionMins(d) {
+  if (!d) return 25;
+  if (d.type === "exam_day") return 20;
+  if (d.type === "exam" || Boolean(d.sample_paper_id)) return 40;
+  const modCnt = Array.isArray(d.modules) ? d.modules.length : 0;
+  if (currentClassId === "bcom_3rd_sem") return modCnt >= 2 ? 35 : 25;
+  if (currentClassId === "gtse_class8" || currentClassId === "gtse_class10") return Math.max(25, Math.min(45, modCnt * 8));
+  return 25;
+}
+function openRevisionForDay(dayNum, autoStart = true) {
+  const dn = Number(dayNum) || 1;
+  const d = (APP_DATA && APP_DATA.schedule ? APP_DATA.schedule : []).find(x => Number(x.day) === dn) || { day: dn };
+  state.revFilter = "all";
+  state.openRevDay = dn;
+  state.lastActiveDayNum = dn;
+  showTab("revision");
+  if (autoStart) {
+    startOrResumeRevTimer(dn, getRecommendedRevisionMins(d), true);
+  }
+  setTimeout(() => {
+    const targetEl = document.getElementById(`rev-day-${dn}`);
+    if (targetEl) {
+      if (targetEl.tagName === "DETAILS") targetEl.open = true;
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 80);
+}
+function startOrResumeRevTimer(dayNum, mins, forceRestart = false) {
+  const dn = Number(dayNum);
+  const targetSecs = Math.max(60, (Number(mins) || 25) * 60);
+  if (activeRevTimer.day === dn && activeRevTimer.running && !forceRestart) {
+    stopRevTimer();
+    updateRevTimerUi(dn);
+    return;
+  }
+  stopRevTimer();
+  if (activeRevTimer.day !== dn || activeRevTimer.remaining <= 0 || forceRestart) {
+    activeRevTimer.day = dn;
+    activeRevTimer.total = targetSecs;
+    activeRevTimer.remaining = targetSecs;
+  }
+  activeRevTimer.running = true;
+  activeRevTimer.handle = setInterval(() => {
+    if (!activeRevTimer.running) return;
+    activeRevTimer.remaining = Math.max(0, activeRevTimer.remaining - 1);
+    const el = document.getElementById(`rev-timer-${activeRevTimer.day}`);
+    if (el) el.textContent = formatTime(activeRevTimer.remaining);
+    if (activeRevTimer.remaining <= 0) {
+      stopRevTimer();
+      updateRevTimerUi(activeRevTimer.day);
+    }
+  }, 1000);
+  updateRevTimerUi(dn);
+}
+function resetRevTimer(dayNum, mins) {
+  const dn = Number(dayNum);
+  const targetSecs = Math.max(60, (Number(mins) || 25) * 60);
+  stopRevTimer();
+  activeRevTimer.day = dn;
+  activeRevTimer.total = targetSecs;
+  activeRevTimer.remaining = targetSecs;
+  updateRevTimerUi(dn);
+}
+function updateRevTimerUi(dn) {
+  const tEl = document.getElementById(`rev-timer-${dn}`);
+  if (tEl && activeRevTimer.day === dn) tEl.textContent = formatTime(activeRevTimer.remaining);
+  document.querySelectorAll("[data-rev-tstart]").forEach(btn => {
+    const bDay = Number(btn.dataset.revTstart);
+    const isActive = activeRevTimer.day === bDay && activeRevTimer.running;
+    const isPaused = activeRevTimer.day === bDay && !activeRevTimer.running && activeRevTimer.remaining > 0 && activeRevTimer.remaining < activeRevTimer.total;
+    btn.textContent = isActive ? "Pause" : (isPaused ? "Resume" : "Start Timer");
+    btn.className = `btn btn-sm ${isActive ? "btn-amber" : "btn-primary"}`;
+  });
 }
 function stopTimer() {
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
@@ -1710,19 +1848,19 @@ function migrateLegacyClass8IfNeeded() {
 function defaultNamazConfig(classId) {
   return {
     startAnchor: "fajr",
-    configured: classId === "class8" || classId === "gtse_class8" || classId === "gtse_class10",
+    configured: classId === "class8" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "bcom_3rd_sem",
     windows: {
       fajr: ["Fajr – 8:00 AM"],
       zuhr: [],
       asr: ["Asr – Maghrib"],
       maghrib: [],
-      isha: ["Isha – 10:00 PM (Revision)"]
+      isha: ["Isha – 10:15 PM (Quiz & Revision)"]
     }
   };
 }
 
 function getSavedClassSlotKey(classId) {
-  return (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi") ? `amp_nts_saved_slot_${classId}` : null;
+  return (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "bcom_3rd_sem") ? `amp_nts_saved_slot_${classId}` : null;
 }
 
 function isSavedSlotConfig(cfg) {
@@ -1793,7 +1931,7 @@ function loadStudentState(classId, studentId, fallbackName) {
     }
   } catch (e) {}
 
-  if (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi") {
+  if (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "bcom_3rd_sem") {
     if (isSavedSlotConfig(state.namazConfig)) {
       saveClassDefaultSlot(classId, state.namazConfig);
     } else {
@@ -1951,6 +2089,21 @@ function getTestByIdFromData(dataObj, id) {
 
 function inferLegacyDayFromText(text, classId) {
   const txt = String(text || "");
+  if (classId === "bcom_3rd_sem") {
+    const bdm = txt.match(/bcom_dq(\d+)/i);
+    if (bdm) return Number(bdm[1]);
+    if (/bcom_cl_s1/i.test(txt)) return 3;
+    if (/bcom_ca_s1/i.test(txt)) return 6;
+    if (/bcom_brf_s1/i.test(txt)) return 9;
+    if (/bcom_om_s1/i.test(txt)) return 11;
+    if (/bcom_hve_s1/i.test(txt)) return 13;
+    if (/bcom_cl_s2|bcom_ca_s2|bcom_brf_s2|bcom_om_s2/i.test(txt)) return 14;
+    if (/bcom_hve_s2/i.test(txt)) return 15;
+    const janM = txt.match(/Jan(?:uary)?\s+(\d{1,2})/i);
+    if (janM) return Math.min(15, 11 + Number(janM[1]));
+    const bDecM = txt.match(/Dec(?:ember)?\s+(\d{1,2})/i);
+    if (bDecM && Number(bDecM[1]) >= 21) return Number(bDecM[1]) - 20;
+  }
   const dayM = txt.match(/(?:quiz_day_|day[\s_-]*)(\d+)/i);
   if (dayM) {
     const dn = Number(dayM[1]);
@@ -2250,7 +2403,7 @@ function normalizeLegacyStudentPayload(rawPayload, classId, classDataOpt = null)
 }
 
 function migrateAllStoredProfiles(classIdOpt = null, classDataOpt = null) {
-  const classes = classIdOpt ? [classIdOpt] : ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "class10", "ug"];
+  const classes = classIdOpt ? [classIdOpt] : ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "bcom_3rd_sem", "class10", "ug"];
   classes.forEach(cid => {
     const dataObj = (cid === classIdOpt && classDataOpt) ? classDataOpt : ((window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[cid]) || null);
     getProfiles(cid).forEach(prof => {
@@ -2587,7 +2740,7 @@ async function loadClassDataAndEnter(classId) {
 
 function refreshGatewayCounts() {
   migrateLegacyClass8IfNeeded();
-  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "class10", "ug"].forEach(cid => {
+  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
     const cnt = getProfiles(cid).length;
     const el = document.getElementById(`gwCount-${cid}`);
     if (el) el.textContent = cnt > 0 ? `${cnt} Student${cnt > 1 ? "s" : ""}` : "Start Fresh";
@@ -2688,6 +2841,7 @@ function openFirstTimeNamePrompt(classId) {
     class9_hindi: "ilm Grid prep · कक्षा 9 (हिंदी माध्यम)",
     gtse_class8: "ilm Grid prep · GTSE Class 8 (240 Marks)",
     gtse_class10: "ilm Grid prep · GTSE Class 10 (240 Marks)",
+    bcom_3rd_sem: "ilm Grid prep · B.Com 3rd Semester (5 Subjects)",
     class10: "ilm Grid prep · AMP Class 10 (Std X)",
     ug: "ilm Grid prep · AMP UG (Degree)"
   };
@@ -2720,10 +2874,13 @@ function activateStudentProfile(classId, studentId, name) {
   _expandedAttemptReportIds.clear();
   Object.keys(_selectedAttemptHistoryIdx).forEach(k => delete _selectedAttemptHistoryIdx[k]);
   state.reportAttemptIdx = null;
+  state.openRevDay = null;
+  state.lastActiveDayNum = null;
+  state.openQuizDay = null;
   const list = getProfiles(classId);
   saveProfiles(classId, list, studentId);
   loadStudentState(classId, studentId, name);
-  if (classId === "gtse_class8" || classId === "gtse_class10") state.planMode = "schedule";
+  if (classId === "gtse_class8" || classId === "gtse_class10" || classId === "bcom_3rd_sem") state.planMode = "schedule";
   updateHeaderAndHero();
   showTab("plan");
   // First-time Namaz timetable prompt for Class 10, Class 8 (Hindi), Class 9 (Hindi) & UG only when no slot is saved yet
@@ -2744,23 +2901,28 @@ function activateStudentProfile(classId, studentId, name) {
 
 function updateHeaderAndHero() {
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10";
+  const isBcom = currentClassId === "bcom_3rd_sem";
   const gtseGradeLabel = currentClassId === "gtse_class10" ? "Class 10" : "Class 8";
-  const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : isGtse ? `${gtseGradeLabel} GTSE` : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+  const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : isGtse ? `${gtseGradeLabel} GTSE` : isBcom ? "B.Com 3rd Sem" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
   const totalDays = (APP_DATA && Array.isArray(APP_DATA.schedule) && APP_DATA.schedule.length) ? APP_DATA.schedule.length : 15;
   document.getElementById("headerBrandTitle").textContent = `ilm Grid prep · ${cLabel}`;
   document.getElementById("headerBrandSub").textContent = APP_DATA.meta.exam_date || "100% Offline Study Companion";
   document.getElementById("studentBadgeBtn").textContent = (state.studentName || "Student") + " ▾";
   document.getElementById("heroEyebrow").textContent = APP_DATA.meta.exam_name;
-  const winShort = currentClassId === "class8" ? "Dec 6–16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10–18" : "Dec 2–16";
-  const winLong  = currentClassId === "class8" ? "Dec 6 – Dec 16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10 – Dec 17 (+ Dec 18 Practice)" : "Dec 2 – Dec 16";
+  const winShort = isBcom ? "Dec 21 – Jan 4" : currentClassId === "class8" ? "Dec 6–16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10–18" : "Dec 2–16";
+  const winLong  = isBcom ? "Dec 21 – Jan 4 (Target: By the 4th)" : currentClassId === "class8" ? "Dec 6 – Dec 16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10 – Dec 17 (+ Dec 18 Practice)" : "Dec 2 – Dec 16";
   document.getElementById("heroGreetingTitle").textContent = isGtse
     ? `Assalamu Alaikum, ${state.studentName}! — GTSE ${gtseGradeLabel} Sprint (Dec 22 Eve – Dec 26 → Dec 27 Exam)`
-    : `Assalamu Alaikum, ${state.studentName}! — ${totalDays}-Day Study Plan (${winShort})`;
+    : (isBcom
+    ? `Assalamu Alaikum, ${state.studentName}! — B.Com 3rd Sem (Complete by the 4th · Jan 4)`
+    : `Assalamu Alaikum, ${state.studentName}! — ${totalDays}-Day Study Plan (${winShort})`);
   const heroSub = document.getElementById("heroSubText");
   if (heroSub) {
     heroSub.textContent = isGtse
-      ? `Compressed 5-Day AMP-style sprint ahead of Dec 27 Exam: Daily 15-Q Quizzes (+4 / -1), Sample Papers 1 & 2, and automatic Revised Syllabus after every test.`
-      : "Click any day card below to open its Study Room, read theory notes, review flash cards, practice examples & Try These MCQs, and take quizzes.";
+      ? `Compressed 5-Day AMP-style Namaz timetable (Fajr–8:00 AM · Asr–Maghrib · Isha–10:15 PM) ahead of Dec 27 Exam: Daily 15-Q Quizzes (+4 / -1) & Sample Papers 1 & 2.`
+      : (isBcom
+      ? `AMP Class 10th Namaz pattern (Fajr–8:00 AM · Asr–Maghrib · Isha–10:15 PM). Complete all 5 subjects + 1 full sample paper/subject by Jan 4 with 100% offline descriptive grading!`
+      : "Click any day card below to open its Study Room, read theory notes, review flash cards, practice examples & Try These MCQs, and take quizzes.");
   }
   const schedTabBtn = document.getElementById("planScheduleTabBtn");
   if (schedTabBtn) {
@@ -2776,6 +2938,10 @@ function updateHeaderAndHero() {
     if (w1Btn) w1Btn.textContent = "Days 1–3 (Dec 22–24)";
     if (w2Btn) w2Btn.textContent = "Days 4–5 (Mock Papers)";
     if (w3Btn) w3Btn.textContent = "Dec 27 Exam Day";
+  } else if (isBcom) {
+    if (w1Btn) w1Btn.textContent = "Days 1–6 (CL & Cost)";
+    if (w2Btn) w2Btn.textContent = "Days 7–11 (BRF & OM)";
+    if (w3Btn) w3Btn.textContent = "Days 12–15 (Z030301 & Jan 4)";
   } else if (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") {
     if (w1Btn) w1Btn.textContent = "Days 1–3 (Exam 1)";
     if (w2Btn) w2Btn.textContent = "Days 4–6 (Exam 2)";
@@ -2793,11 +2959,11 @@ function updateHeaderAndHero() {
   if (winBadge) winBadge.innerHTML = `<strong>Window:</strong> ${winLong}`;
 
   const strat = document.getElementById("strategyCard");
-  strat.classList.toggle("hidden", currentClassId === "class8" || isGtse || state.strategyDismissed);
+  strat.classList.toggle("hidden", currentClassId === "class8" || isGtse || isBcom || state.strategyDismissed);
   const editSlotsBtn = document.getElementById("editTimeSlotsBtn");
   if (editSlotsBtn) {
-    editSlotsBtn.classList.toggle("hidden", isGtse);
-    editSlotsBtn.innerHTML = `${svgIco("clock", "ui-ico-sm")}<span>${(currentClassId === "class8") ? "Edit Time Slots" : "Change Slot / Edit Timetable"}</span>`;
+    editSlotsBtn.classList.remove("hidden");
+    editSlotsBtn.innerHTML = `${svgIco("clock", "ui-ico-sm")}<span>${(currentClassId === "class8") ? "Edit Time Slots" : "Edit Namaz Timetable"}</span>`;
   }
   renderHeroSlots();
 }
@@ -2829,12 +2995,15 @@ function getActiveTimeSlotsList() {
 
 function renderHeroSlots() {
   const grid = document.getElementById("heroSlotGrid");
-  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10") && APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.study_slots)) {
+  const isNamazTarget = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "bcom_3rd_sem";
+  if (isNamazTarget && !(state.namazConfig && state.namazConfig.updatedAt) && APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.study_slots)) {
     grid.innerHTML = APP_DATA.meta.study_slots.map(s => `
       <div class="slot-pill">
         <div class="slot-pill-t" style="color:#fcd34d;">${escHtml(s.label)}</div>
         <div class="slot-pill-d">${escHtml(s.focus)}</div>
-      </div>`).join("");
+      </div>`).join("") + (currentClassId === "bcom_3rd_sem"
+      ? `<div class="slot-pill"><div class="slot-pill-t" style="color:#6ee7b7;">Target Deadline</div><div class="slot-pill-d">Complete by Jan 4 · Syllabus + 1 Paper/Subject</div></div>`
+      : "");
     return;
   }
   const slots = getActiveTimeSlotsList();
@@ -2846,7 +3015,7 @@ function renderHeroSlots() {
   const revQuizPill = `
     <div class="slot-pill">
       <div class="slot-pill-t" style="color:#6ee7b7;">End-of-Day Flow</div>
-      <div class="slot-pill-d">Daily Revision Plan → ${currentClassId === "ug" ? "2 Compulsory Daily Quizzes" : "15-Min Daily Quiz"}</div>
+      <div class="slot-pill-d">${currentClassId === "bcom_3rd_sem" ? "Nightly Quiz + Revision (By Jan 4)" : (currentClassId === "ug" ? "2 Compulsory Daily Quizzes" : "Nightly Quiz & Revised Syllabus")}</div>
     </div>`;
   grid.innerHTML = baseHtml + revQuizPill;
 }
@@ -3091,7 +3260,7 @@ function openNamazSlotBuilder(isFirstTime) {
       cfg.configured = true;
       cfg.updatedAt = Date.now();
       state.namazConfig = cfg;
-      if (currentClassId === "class10" || currentClassId === "ug" || currentClassId === "class8_hindi" || currentClassId === "class9_hindi") {
+      if (currentClassId === "class10" || currentClassId === "ug" || currentClassId === "class8_hindi" || currentClassId === "class9_hindi" || currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "bcom_3rd_sem") {
         saveClassDefaultSlot(currentClassId, cfg);
       }
       redistributeLeftOutSyllabus();
@@ -3125,7 +3294,7 @@ function openSettingsModal(skipLoader = false) {
     const inner = document.getElementById("settingsFullscreenInner");
     if (!page || !inner) return;
     const profiles = getProfiles(currentClassId);
-    const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : currentClassId === "gtse_class8" ? "GTSE Class 8" : currentClassId === "gtse_class10" ? "GTSE Class 10" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+    const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : currentClassId === "gtse_class8" ? "GTSE Class 8" : currentClassId === "gtse_class10" ? "GTSE Class 10" : currentClassId === "bcom_3rd_sem" ? "B.Com 3rd Sem" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
     const logoSrc = "icon.png";
 
     const rowsHtml = profiles.map(p => {
@@ -3612,6 +3781,7 @@ function hideAllViews() {
 function showTab(tabName) {
   stopTimer();
   stopTopicTimer();
+  if (tabName !== "revision") stopRevTimer();
   state.activeTab = tabName;
   state.activeDayNum = null;
   hideAllViews();
@@ -3660,23 +3830,67 @@ function getSamplePapersDict() {
   list.forEach((p, idx) => {
     if (!p || !Array.isArray(p.questions) || !p.questions.length) return;
     const id = p.id || p.paperId || ("sample_paper_" + (idx + 1));
+    if (p.is_descriptive) {
+      out[id] = {
+        ...p,
+        id,
+        date: p.set === 1 ? "Set 1 (Target: By Jan 4)" : "Set 2 (Extra Practice)",
+        title: p.title || id,
+        scope: p.instructions || `Descriptive Paper · ${p.max_marks || 75} Marks · ${p.duration_mins || 120} Mins`,
+        time_slot: "Fajr / Asr · Offline Descriptive",
+        duration_mins: Number(p.duration_mins) || 120,
+        is_full_exam: true,
+        is_sample_paper: true,
+        is_descriptive: true,
+        level: currentClassId
+      };
+      return;
+    }
+    const isOmr = Boolean(p.is_omr);
     out[id] = {
       id,
-      date: p.year ? `Official ${p.year}` : "Official Paper",
+      date: isOmr ? (p.set === 1 ? "Set 1 (Target: By Jan 4)" : "Set 2 (Extra Practice)") : (p.year ? `Official ${p.year}` : "Official Paper"),
       title: p.title || id,
-      scope: `Complete Official ${p.year || ""} Question Paper (${p.questions.length} MCQs · ${p.sourcePdf || "sample_papers"})`,
-      time_slot: "Self-Timed / 90 Mins",
-      duration_mins: p.questions.length >= 80 ? 90 : (p.questions.length >= 50 ? 60 : 40),
+      scope: isOmr
+        ? `${p.questions.length} OMR MCQs · ${p.max_marks || 75} Marks (+${p.posMarks || 0.75} / 0 Negative)`
+        : `Complete Official ${p.year || ""} Question Paper (${p.questions.length} MCQs · ${p.sourcePdf || "sample_papers"})`,
+      time_slot: isOmr ? "Asr–Maghrib / 120 Mins OMR" : "Self-Timed / 90 Mins",
+      duration_mins: Number(p.duration_mins) || (p.questions.length >= 80 ? 90 : (p.questions.length >= 50 ? 60 : 40)),
+      posMarks: Number(p.posMarks) || 1,
+      negMarks: Number(p.negMarks) || 0,
+      maxMarks: Number(p.max_marks) || (p.questions.length * (Number(p.posMarks) || 1)),
       is_full_exam: true,
       is_sample_paper: true,
+      is_omr: isOmr,
+      subject: p.subject || "",
       level: currentClassId,
-      questions: p.questions.map((m, mi) => ({ ...m, num: m.num || (mi + 1), pyq: true }))
+      questions: p.questions.map((m, mi) => ({ ...m, num: m.num || m.qNum || (mi + 1), subject: m.subject || p.subject || "Paper", topic: m.topic || m.subject || "Unit", pyq: true }))
     };
   });
   return out;
 }
 
 function getAllQuizzesList() {
+  if (currentClassId === "bcom_3rd_sem" && APP_DATA && APP_DATA.daily_quizzes) {
+    return Object.entries(APP_DATA.daily_quizzes).map(([k, val]) => {
+      if (val && !Array.isArray(val) && Array.isArray(val.questions)) return val;
+      const arr = Array.isArray(val) ? val : [];
+      const dm = String(k).match(/(\d+)/);
+      const dayNum = dm ? Number(dm[1]) : 1;
+      const sch = (APP_DATA.schedule || []).find(s => Number(s.day) === dayNum);
+      return {
+        id: k,
+        day: dayNum,
+        date: (sch && sch.date) || `Day ${dayNum}`,
+        title: (sch && sch.title) ? `Quiz · ${sch.title}` : `B.Com 3rd Sem · Day ${dayNum} Quiz`,
+        scope: `${(sch && sch.subject) || "B.Com 3rd Sem"} · ${arr.length} Bilingual/Concept MCQs`,
+        duration_mins: 15,
+        time_slot: "Isha – 10:15 PM (Nightly Quiz)",
+        compulsory: true,
+        questions: arr.map((q, qi) => ({ ...q, num: qi + 1, subject: q.subject || (sch && sch.subject) || "B.Com", topic: (sch && sch.subject) || "Revision" }))
+      };
+    }).sort((a, b) => (Number(a.day) || 999) - (Number(b.day) || 999));
+  }
   const daily = Object.values((APP_DATA && APP_DATA.daily_quizzes) || {}).sort((a, b) => {
     const dayDiff = (Number(a.day) || 999) - (Number(b.day) || 999);
     if (dayDiff !== 0) return dayDiff;
@@ -3687,11 +3901,33 @@ function getAllQuizzesList() {
 
 function getTestById(id) {
   if (!APP_DATA) return null;
+  if (currentClassId === "bcom_3rd_sem") {
+    const bq = getAllQuizzesList().find(q => q.id === id);
+    if (bq) return bq;
+    const bp = getSamplePapersDict()[id];
+    if (bp) return bp;
+    return null;
+  }
   return (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[id]) || getCustomQuizzesDict()[id] || (APP_DATA.full_exams && APP_DATA.full_exams[id]) || getSamplePapersDict()[id] || null;
 }
 
 function updateProgressStats() {
   if (!APP_DATA) return;
+  if (currentClassId === "bcom_3rd_sem") {
+    const syl = Array.isArray(APP_DATA.syllabus) ? APP_DATA.syllabus : [];
+    const totalDays = (APP_DATA.schedule || []).length || 15;
+    const totalSlots = totalDays * 3;
+    const doneSlots = Object.keys(state.slotsChecked || {}).filter(k => k.startsWith("bcom_") && state.slotsChecked[k]).length;
+    const doneMods = syl.filter(tp => tp && state.topicsDone[`topic::${tp.id}`]).length;
+    const totalTests = getAllQuizzesList().length + Object.keys(getSamplePapersDict()).length;
+    const doneTests = Object.keys(state.attempts || {}).length;
+    const pct = (totalSlots + syl.length) > 0 ? Math.min(100, Math.round(((doneSlots + doneMods) / (totalSlots + Math.max(1, syl.length))) * 100)) : 0;
+    document.getElementById("overallProgressText").textContent = pct + "%";
+    document.getElementById("overallProgressBar").style.width = pct + "%";
+    document.getElementById("slotsDoneText").textContent = `${doneSlots}/${totalSlots} slots · ${doneMods}/${syl.length} units`;
+    document.getElementById("testsDoneText").textContent = `${doneTests} / ${totalTests} quizzes & papers`;
+    return;
+  }
   if (currentClassId === "gtse_class8" || currentClassId === "gtse_class10") {
     const syl = Array.isArray(APP_DATA.syllabus) ? APP_DATA.syllabus : [];
     const studyDays = (APP_DATA.schedule || []).filter(d => d.type !== "exam_day").length || 5;
@@ -3753,9 +3989,9 @@ function renderGtseScheduleGrid(grid, filtered) {
            <p style="margin:4px 0;"><strong class="c-indigo">Checklist:</strong> ${escHtml(d.isha || "")}</p>
          </div>`
       : [
-          { k: `gtse_${currentClassId}_d${d.day}_s1`, label: "Slot 1", cls: "c-emerald", text: d.fajr },
-          { k: `gtse_${currentClassId}_d${d.day}_s2`, label: "Slot 2", cls: "c-blue", text: d.asr },
-          { k: `gtse_${currentClassId}_d${d.day}_s3`, label: "Slot 3", cls: "c-indigo", text: d.isha }
+          { k: `gtse_${currentClassId}_d${d.day}_s1`, label: "Fajr – 8:00 AM", cls: "c-emerald", text: String(d.fajr || "").replace(/^Fajr\s*[–\-]\s*8:00\s*AM\s*·\s*/i, "") },
+          { k: `gtse_${currentClassId}_d${d.day}_s2`, label: "Asr – Maghrib", cls: "c-blue", text: String(d.asr || "").replace(/^Asr\s*[–\-]\s*Maghrib\s*·\s*/i, "") },
+          { k: `gtse_${currentClassId}_d${d.day}_s3`, label: "Isha – 10:15 PM", cls: "c-indigo", text: String(d.isha || "").replace(/^Isha\s*[–\-]\s*10:15\s*PM\s*·\s*/i, "") }
         ].map(sl => `
           <label class="slot-row">
             <input type="checkbox" data-gtse-slot="${sl.k}" ${state.slotsChecked[sl.k] ? "checked" : ""} class="slot-cb" />
@@ -3845,9 +4081,980 @@ function openGtseChapterInSyllabus(chapterId) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// --- B.COM 3RD SEMESTER: 100% OFFLINE DESCRIPTIVE GRADER, WRITING GUIDE & VIEWS ---
+let _bcomDescTimer = null;
+let _bcomDescState = null;
+
+function countWordsOffline(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return 0;
+  return clean.split(/\s+/).filter(Boolean).length;
+}
+
+function normMatchToken(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/\bsection\b/g, "sec")
+    .replace(/\bsections\b/g, "sec")
+    .replace(/\bu\/s\b/g, "sec")
+    .replace(/[₹,]/g, "")
+    .replace(/\s*\(\s*/g, "(")
+    .replace(/\s*\)\s*/g, ")")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function gradeDescriptiveAnswerOffline(rawText, qMeta) {
+  const text = String(rawText || "").trim();
+  const wc = countWordsOffline(text);
+  const marks = Number(qMeta && qMeta.marks) || 7;
+  const wMin = Number(qMeta && qMeta.wordLimitMin) || (marks <= 2 ? 20 : marks >= 15 ? 250 : 80);
+  const wMax = Number(qMeta && qMeta.wordLimitMax) || (marks <= 2 ? 75 : marks >= 15 ? 800 : 200);
+  const kws = Array.isArray(qMeta && qMeta.rubricKeywords) ? qMeta.rubricKeywords.filter(Boolean) : [];
+  const normAns = normMatchToken(text);
+  const rawLower = text.toLowerCase();
+
+  if (wc === 0) {
+    return {
+      marks: 0, maxMarks: marks, pct: 0, wordCount: 0,
+      kwScore: 0, structScore: 0, wcScore: 0,
+      matchedKeywords: [], missingKeywords: kws.slice(0, 8),
+      checks: [
+        { ok: false, label: `Word count target: ${wMin}–${wMax} words (currently 0)` },
+        { ok: false, label: "Write a definition / statutory section / formula first." },
+        { ok: false, label: "Add structured bullet points or numbered headings." }
+      ],
+      gradeLabel: "No Answer Entered"
+    };
+  }
+
+  // 1. Word-count compliance (20% weight)
+  let wcRatio = 1.0;
+  if (wc < wMin) {
+    wcRatio = Math.max(0.15, wc / wMin);
+  } else if (wc > wMax * 1.25) {
+    wcRatio = 0.85;
+  } else if (wc > wMax) {
+    wcRatio = 0.94;
+  }
+
+  // 2. Keyword / Statutory Section / Formula rubric match (50% weight)
+  const matched = [];
+  const missing = [];
+  kws.forEach(kw => {
+    const nKw = normMatchToken(kw);
+    if (!nKw) return;
+    let hit = normAns.includes(nKw);
+    if (!hit && nKw.includes(" ")) {
+      // Partial phrase credit if >= 70% of substantive tokens appear
+      const toks = nKw.split(" ").filter(t => t.length >= 3);
+      if (toks.length >= 2) {
+        const hits = toks.filter(t => normAns.includes(t)).length;
+        hit = (hits / toks.length) >= 0.7;
+      }
+    }
+    if (!hit && nKw.length >= 6 && /^[a-z]+$/.test(nKw)) {
+      hit = normAns.includes(nKw.slice(0, Math.max(5, nKw.length - 2)));
+    }
+    if (hit) matched.push(kw);
+    else missing.push(kw);
+  });
+  const kwRatio = kws.length > 0 ? Math.min(1, (matched.length / kws.length) * 1.12) : Math.min(1, wcRatio);
+
+  // 3. Structure & Presentation rubric (30% weight)
+  const hasDefinitionIntro = /\b(defined|definition|means|refers|is a|an entity|sec\.?|section|according to|paribhasha|arth|mutabik|under)\b/i.test(text);
+  const hasHeadingsOrBullets = /(^|\n)\s*(?:[-•*]|\(?\d+[\.\)]|[a-z]\)|[A-Za-z][^:\n]{2,32}:)/m.test(text) || (text.match(/\(\d+\)/g) || []).length >= 2;
+  const hasExampleOrCaseOrNum = /\b(e\.g\.|example|case|v\.|versus|formula|illustration|udaharan|for instance|rs\.?|inr)\b/i.test(rawLower) || /[₹=÷×%]/.test(text);
+  const hasConclusion = marks < 10 ? true : /\b(conclusion|thus|therefore|hence|overall|summary|in short|nishkarsh|saransh)\b/i.test(rawLower);
+  const multiLineOrSentence = (text.match(/[\.\?!\n]/g) || []).length >= (marks <= 2 ? 1 : 3);
+
+  const checks = [
+    { ok: wc >= wMin && wc <= wMax * 1.15, label: `Word count: ${wc} words (target ${wMin}–${wMax}w)` },
+    { ok: hasDefinitionIntro, label: "Opening definition / statutory reference / direct lead" },
+    { ok: hasHeadingsOrBullets, label: "Structured headings, bullets or numbered points (1)/(2)" },
+    { ok: hasExampleOrCaseOrNum, label: "Example, case law, formula or ₹/numerical working" },
+    ...(marks >= 10 ? [{ ok: hasConclusion, label: "Concluding line (Thus / Therefore / Conclusion)" }] : []),
+    { ok: multiLineOrSentence, label: "Clear multi-sentence readable presentation" }
+  ];
+  const passedStruct = [hasDefinitionIntro, hasHeadingsOrBullets, hasExampleOrCaseOrNum, hasConclusion, multiLineOrSentence].filter(Boolean).length;
+  const structRatio = passedStruct / 5;
+
+  const rawMarks = marks * ((0.50 * kwRatio) + (0.30 * structRatio) + (0.20 * wcRatio));
+  const roundedMarks = Math.min(marks, Math.max(0, Math.round(rawMarks * 2) / 2));
+  const pct = marks > 0 ? Math.round((roundedMarks / marks) * 100) : 0;
+  const gradeLabel = pct >= 80 ? "Strong Answer ✓" : pct >= 60 ? "Good Attempt" : pct >= 40 ? "Needs More Key Points" : "Needs Expansion & Sections";
+
+  return {
+    marks: roundedMarks,
+    maxMarks: marks,
+    pct,
+    wordCount: wc,
+    kwScore: Math.round(kwRatio * 100),
+    structScore: Math.round(structRatio * 100),
+    wcScore: Math.round(wcRatio * 100),
+    matchedKeywords: matched,
+    missingKeywords: missing.slice(0, 8),
+    checks,
+    gradeLabel
+  };
+}
+
+function renderBcomFeedbackHtml(res, modelSol, keyFact, qKey) {
+  if (!res) return "";
+  const badgeCls = res.pct >= 75 ? "b-green-soft" : res.pct >= 50 ? "b-amber" : "b-rose-soft";
+  return `
+    <div style="margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);">
+      <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <span class="badge ${badgeCls}" style="font-size:12.5px;padding:5px 10px;">Offline Score: ${res.marks} / ${res.maxMarks} Marks (${res.pct}%)</span>
+          <span class="badge b-blue">${escHtml(res.gradeLabel)}</span>
+        </div>
+        <span style="font-size:11.5px;color:var(--muted);font-weight:700;">100% Local Rubric Grader</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:8px;font-size:11.5px;">
+        <div style="padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--border);"><strong>Keywords &amp; Sec:</strong> ${res.kwScore}%</div>
+        <div style="padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--border);"><strong>Structure:</strong> ${res.structScore}%</div>
+        <div style="padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--border);"><strong>Word Limit:</strong> ${res.wcScore}% (${res.wordCount}w)</div>
+      </div>
+      ${res.matchedKeywords.length ? `<div style="margin-bottom:6px;font-size:12px;"><strong>Matched Key Terms:</strong> ${res.matchedKeywords.map(k => `<span class="badge b-green-soft" style="margin:2px;">${escHtml(k)}</span>`).join("")}</div>` : ""}
+      ${res.missingKeywords.length ? `<div style="margin-bottom:6px;font-size:12px;"><strong>Missing / Add Next Time:</strong> ${res.missingKeywords.map(k => `<span class="badge b-amber" style="margin:2px;">${escHtml(k)}</span>`).join("")}</div>` : ""}
+      <div style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink-2);margin-top:6px;">
+        ${(res.checks || []).map(c => `<div style="display:flex;align-items:center;gap:6px;"><span style="color:${c.ok ? 'var(--emerald)' : '#d97706'};font-weight:800;">${c.ok ? '✓' : '○'}</span><span>${escHtml(c.label)}</span></div>`).join("")}
+      </div>
+      <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-blue-soft btn-sm" data-bcom-sol-toggle="${escHtml(qKey)}">${svgIco("book", "ui-ico-sm")}<span>Show Model Solution</span></button>
+      </div>
+      <div id="bcom-sol-${escHtml(qKey)}" class="hidden" style="margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--blue-bd);background:var(--blue-bg);font-size:12.5px;color:var(--ink);line-height:1.55;">
+        ${keyFact ? `<div style="margin-bottom:5px;"><strong>Direct Key Fact:</strong> ${escHtml(keyFact)}</div>` : ""}
+        <div><strong>Model Answer Steps:</strong> ${escHtml(modelSol || keyFact || "Refer to unit theory notes.")}</div>
+      </div>
+    </div>`;
+}
+
+function openBcomWritingGuideModal(onStartPaperCb = null) {
+  const wg = (APP_DATA && APP_DATA.meta && APP_DATA.meta.writingGuide) || {};
+  const wlHtml = (wg.wordLimits || []).map(x => `<li style="margin:4px 0;">${escHtml(x)}</li>`).join("");
+  const rulesHtml = (wg.rules || []).map(x => `<li style="margin:4px 0;">${escHtml(x)}</li>`).join("");
+  const modelsHtml = (wg.sections || []).map(sec => `
+    <details style="border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2);">
+      <summary style="font-size:13px;font-weight:800;cursor:pointer;color:var(--ink);">${escHtml(sec.title)} (${(sec.short || []).length} Short · ${(sec.long || []).length} Long)</summary>
+      <div style="margin-top:8px;font-size:12px;line-height:1.5;">
+        <div style="font-weight:800;color:var(--primary);margin-bottom:4px;">Short Answer Blueprints (≤200 words)</div>
+        <ul style="margin:0 0 8px 16px;padding:0;">${(sec.short || []).map(s => `<li style="margin-bottom:4px;">${escHtml(s)}</li>`).join("")}</ul>
+        <div style="font-weight:800;color:var(--emerald);margin-bottom:4px;">Long Answer Blueprints (500–800 words)</div>
+        <ul style="margin:0 0 4px 16px;padding:0;">${(sec.long || []).map(s => `<li style="margin-bottom:4px;">${escHtml(s)}</li>`).join("")}</ul>
+      </div>
+    </details>`).join("");
+
+  const html = `
+    <div class="stack-sm" style="max-height:66vh;overflow-y:auto;padding-right:4px;">
+      <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--gold-bd);background:var(--gold-bg);font-size:12.5px;line-height:1.5;">
+        <strong>Typing + Voice Typing + Google Lens Copy-Paste (100% Offline):</strong><br/>
+        • Type directly inside the answer box, OR tap your keyboard microphone (Gboard / Windows <code>Win+H</code>) for voice dictation.<br/>
+        • Wrote on paper? Scan your notebook page with <strong>Google Lens</strong>, copy the text, and tap <strong>Paste</strong> — scored 100% offline using keyword, statutory section, heading &amp; word-limit rubrics (zero API keys, zero internet needed).
+      </div>
+      <div>
+        <strong style="font-size:13px;color:var(--ink);">1. Target Word Limits</strong>
+        <ul style="margin:4px 0 0 18px;padding:0;font-size:12.5px;color:var(--ink-2);line-height:1.5;">${wlHtml}</ul>
+      </div>
+      <div>
+        <strong style="font-size:13px;color:var(--ink);">2. Scoring Rules for High Marks</strong>
+        <ul style="margin:4px 0 0 18px;padding:0;font-size:12.5px;color:var(--ink-2);line-height:1.5;">${rulesHtml}</ul>
+      </div>
+      ${modelsHtml ? `<div class="stack-sm"><strong style="font-size:13px;color:var(--ink);">3. Model Answer Blueprints (Papers 1–3)</strong>${modelsHtml}</div>` : ""}
+    </div>`;
+
+  openModal(
+    wg.title || "How to Write B.Com Answers (Pre-Test Guide)",
+    html,
+    onStartPaperCb ? "Got It — Start Paper" : "Close Guide",
+    () => {
+      closeModal();
+      if (typeof onStartPaperCb === "function") onStartPaperCb();
+    },
+    false
+  );
+}
+
+function closeBcomDescRunner() {
+  if (_bcomDescTimer) { clearInterval(_bcomDescTimer); _bcomDescTimer = null; }
+  const ov = document.getElementById("bcomDescOverlay");
+  if (ov) ov.classList.add("hidden");
+  _bcomDescState = null;
+}
+
+function openBcomDescriptivePaper(paperId, skipGuide = false, reviewOnly = false) {
+  const paper = getSamplePapersDict()[paperId];
+  if (!paper || !paper.is_descriptive) return;
+  if (!skipGuide && !reviewOnly) {
+    openBcomWritingGuideModal(() => openBcomDescriptivePaper(paperId, true, false));
+    return;
+  }
+
+  const prevAtt = state.attempts[paperId] || null;
+  const answers = {};
+  const evals = {};
+  if (prevAtt && prevAtt.descriptiveAnswers && typeof prevAtt.descriptiveAnswers === "object") {
+    Object.assign(answers, prevAtt.descriptiveAnswers);
+  }
+  if (prevAtt && prevAtt.descriptiveEvals && typeof prevAtt.descriptiveEvals === "object") {
+    Object.assign(evals, prevAtt.descriptiveEvals);
+  }
+
+  _bcomDescState = {
+    paperId,
+    paper,
+    activeSection: "A",
+    answers,
+    evals,
+    remainingSecs: (Number(paper.duration_mins) || 120) * 60,
+    totalSecs: (Number(paper.duration_mins) || 120) * 60,
+    reviewOnly: Boolean(reviewOnly)
+  };
+  renderBcomDescriptiveOverlay();
+  const ov = document.getElementById("bcomDescOverlay");
+  if (ov) { ov.classList.remove("hidden"); ov.scrollTop = 0; }
+
+  if (_bcomDescTimer) clearInterval(_bcomDescTimer);
+  if (!reviewOnly) {
+    _bcomDescTimer = setInterval(() => {
+      if (!_bcomDescState) { clearInterval(_bcomDescTimer); return; }
+      if (_bcomDescState.paused) return;
+      _bcomDescState.remainingSecs = Math.max(0, _bcomDescState.remainingSecs - 1);
+      const tEl = document.getElementById("bcomDescTimerEl");
+      if (tEl) tEl.textContent = formatTime(_bcomDescState.remainingSecs);
+      if (_bcomDescState.remainingSecs <= 0) { clearInterval(_bcomDescTimer); _bcomDescTimer = null; }
+    }, 1000);
+  }
+}
+
+function computeBcomPaperTotals(st) {
+  const secs = st.paper.sections || [];
+  let earned = 0, evaluatedCnt = 0;
+  secs.forEach(sec => {
+    const scores = (sec.questions || [])
+      .map(q => st.evals[q.qNum] ? Number(st.evals[q.qNum].marks) : null)
+      .filter(v => v !== null)
+      .sort((a, b) => b - a);
+    evaluatedCnt += scores.length;
+    scores.slice(0, Number(sec.attempt) || scores.length).forEach(v => { earned += v; });
+  });
+  const maxM = Number(st.paper.max_marks) || 75;
+  return { earned: Math.min(maxM, Math.round(earned * 2) / 2), maxMarks: maxM, pct: Math.round((Math.min(maxM, earned) / maxM) * 100), evaluatedCnt };
+}
+
+function renderBcomDescriptiveOverlay() {
+  const inner = document.getElementById("bcomDescInner");
+  const st = _bcomDescState;
+  if (!inner || !st) return;
+  const p = st.paper;
+  const secs = p.sections || [];
+  const totals = computeBcomPaperTotals(st);
+  const curSecObj = secs.find(s => s.id === st.activeSection) || secs[0];
+
+  const qCardsHtml = ((curSecObj && curSecObj.questions) || []).map(q => {
+    const val = st.answers[q.qNum] || "";
+    const wc = countWordsOffline(val);
+    const ev = st.evals[q.qNum] || null;
+    const keySlug = `p_${p.id}_q${q.qNum}`;
+    const wcCls = wc === 0 ? "b-slate" : (wc >= q.wordLimitMin && wc <= q.wordLimitMax * 1.15 ? "b-green-soft" : "b-amber");
+    return `
+      <div class="card stack-sm" data-bcom-qcard="${q.qNum}" style="${ev ? 'border-color:var(--gold-bd);' : ''}">
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <span class="badge b-blue">Q${q.qNum} · Section ${q.section}</span>
+            <span class="badge b-amber">${q.marks} Marks</span>
+            <span class="badge b-slate">${escHtml(q.wordLimitLabel)}</span>
+          </div>
+          <span id="bcom-wc-${q.qNum}" class="badge ${wcCls}">${wc} words</span>
+        </div>
+        <div style="font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;white-space:pre-line;">${escHtml(q.qEn)}</div>
+        ${q.qHi ? `<div style="font-size:13px;color:var(--ink-2);line-height:1.5;">${escHtml(q.qHi)}</div>` : ""}
+        <textarea data-bcom-inp="${q.qNum}" class="app-input" rows="${q.marks >= 15 ? 8 : q.marks >= 7 ? 5 : 3}" placeholder="Type here, use keyboard voice typing (Gboard mic / Win+H), or paste scanned handwritten notes from Google Lens..." style="width:100%;font-size:13.5px;line-height:1.5;resize:vertical;">${escHtml(val)}</textarea>
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-bcom-paste="${q.qNum}">Paste (Google Lens)</button>
+            <button type="button" class="btn btn-outline btn-sm" data-bcom-clear="${q.qNum}">Clear</button>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-blue-soft btn-sm" data-bcom-sol-toggle="${escHtml(keySlug)}">${svgIco("book", "ui-ico-sm")}<span>Model Answer</span></button>
+            <button type="button" class="btn btn-primary btn-sm" data-bcom-eval="${q.qNum}">${ev ? 'Re-evaluate Offline' : 'Evaluate Offline'}</button>
+          </div>
+        </div>
+        <div id="bcom-fb-${q.qNum}">${ev ? renderBcomFeedbackHtml(ev, q.modelSolution, q.keyFact, keySlug) : ''}</div>
+        ${!ev ? `<div id="bcom-sol-${escHtml(keySlug)}" class="hidden" style="padding:10px;border-radius:10px;border:1px solid var(--blue-bd);background:var(--blue-bg);font-size:12.5px;color:var(--ink);line-height:1.55;">
+          ${q.keyFact ? `<div style="margin-bottom:5px;"><strong>Direct Key Fact:</strong> ${escHtml(q.keyFact)}</div>` : ""}
+          <div><strong>Model Answer Steps:</strong> ${escHtml(q.modelSolution || "")}</div>
+        </div>` : ''}
+      </div>`;
+  }).join("");
+
+  inner.innerHTML = `
+    <div class="card" style="position:sticky;top:0;z-index:5;border-color:var(--gold-bd);">
+      <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+        <button type="button" id="bcomDescExitBtn" class="btn btn-outline btn-sm">← Exit Paper</button>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button type="button" id="bcomDescGuideBtn" class="btn btn-blue-soft btn-sm">How to Write Guide</button>
+          <span class="badge b-amber">Score: ${totals.earned} / ${totals.maxMarks} (${totals.pct}%)</span>
+          ${!st.reviewOnly ? `<span class="timer-chip">⏱ <span id="bcomDescTimerEl">${formatTime(st.remainingSecs)}</span></span><button type="button" id="bcomDescPauseBtn" class="btn btn-outline btn-sm">${st.paused ? 'Resume' : 'Pause'}</button><button type="button" id="bcomDescResetBtn" class="btn btn-outline btn-sm">Reset</button>` : `<span class="badge b-green-soft">Saved Report View</span>`}
+          <button type="button" id="bcomDescSubmitBtn" class="btn btn-emerald btn-sm">Save Paper Report</button>
+        </div>
+      </div>
+      <h2 style="margin:8px 0 3px;font-size:18px;font-weight:800;color:var(--ink);">${escHtml(p.title)}</h2>
+      <div style="font-size:12px;color:var(--muted);">${escHtml(p.instructions || "")}</div>
+      <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap;">
+        ${secs.map(s => {
+          const evInSec = (s.questions || []).filter(q => Boolean(st.evals[q.qNum])).length;
+          return `<button type="button" data-bcom-sec="${s.id}" class="pill-btn ${st.activeSection === s.id ? 'active' : ''}">${escHtml(s.label.split('—')[0].trim())} (${evInSec}/${s.total} graded · pick ${s.attempt})</button>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="stack-sm">${qCardsHtml}</div>`;
+
+  document.getElementById("bcomDescExitBtn").addEventListener("click", closeBcomDescRunner);
+  document.getElementById("bcomDescGuideBtn").addEventListener("click", () => openBcomWritingGuideModal(null));
+  document.getElementById("bcomDescSubmitBtn").addEventListener("click", () => saveBcomDescriptivePaperReport());
+  document.getElementById("bcomDescPauseBtn")?.addEventListener("click", () => {
+    if (!_bcomDescState) return;
+    _bcomDescState.paused = !_bcomDescState.paused;
+    const pb = document.getElementById("bcomDescPauseBtn");
+    if (pb) pb.textContent = _bcomDescState.paused ? "Resume" : "Pause";
+  });
+  document.getElementById("bcomDescResetBtn")?.addEventListener("click", () => {
+    if (!_bcomDescState) return;
+    _bcomDescState.remainingSecs = _bcomDescState.totalSecs;
+    _bcomDescState.paused = false;
+    const te = document.getElementById("bcomDescTimerEl");
+    if (te) te.textContent = formatTime(_bcomDescState.remainingSecs);
+    const pb = document.getElementById("bcomDescPauseBtn");
+    if (pb) pb.textContent = "Pause";
+  });
+
+  inner.querySelectorAll("[data-bcom-sec]").forEach(btn => {
+    btn.addEventListener("click", () => { st.activeSection = btn.dataset.bcomSec; renderBcomDescriptiveOverlay(); });
+  });
+  inner.querySelectorAll("[data-bcom-inp]").forEach(ta => {
+    ta.addEventListener("input", () => {
+      const qn = Number(ta.dataset.bcomInp);
+      st.answers[qn] = ta.value;
+      const q = (p.questions || []).find(x => x.qNum === qn);
+      const wc = countWordsOffline(ta.value);
+      const badge = document.getElementById(`bcom-wc-${qn}`);
+      if (badge && q) {
+        badge.textContent = `${wc} words`;
+        badge.className = `badge ${wc === 0 ? 'b-slate' : (wc >= q.wordLimitMin && wc <= q.wordLimitMax * 1.15 ? 'b-green-soft' : 'b-amber')}`;
+      }
+    });
+  });
+  inner.querySelectorAll("[data-bcom-paste]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const qn = Number(btn.dataset.bcomPaste);
+      const ta = inner.querySelector(`[data-bcom-inp="${qn}"]`);
+      if (!ta) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const clip = await navigator.clipboard.readText();
+          if (clip) {
+            ta.value = (ta.value ? ta.value + "\n" : "") + clip;
+            ta.dispatchEvent(new Event("input"));
+            return;
+          }
+        }
+      } catch (e) {}
+      ta.focus();
+      alert("Long-press inside the answer box (or press Ctrl+V) to paste your Google Lens text.");
+    });
+  });
+  inner.querySelectorAll("[data-bcom-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qn = Number(btn.dataset.bcomClear);
+      st.answers[qn] = "";
+      delete st.evals[qn];
+      renderBcomDescriptiveOverlay();
+    });
+  });
+  inner.querySelectorAll("[data-bcom-eval]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qn = Number(btn.dataset.bcomEval);
+      const q = (p.questions || []).find(x => x.qNum === qn);
+      if (!q) return;
+      const ans = st.answers[qn] || "";
+      st.evals[qn] = gradeDescriptiveAnswerOffline(ans, q);
+      renderBcomDescriptiveOverlay();
+    });
+  });
+  inner.querySelectorAll("[data-bcom-sol-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = document.getElementById(`bcom-sol-${btn.dataset.bcomSolToggle}`);
+      if (box) box.classList.toggle("hidden");
+    });
+  });
+}
+
+function saveBcomDescriptivePaperReport() {
+  const st = _bcomDescState;
+  if (!st) return;
+  // Auto-evaluate any typed-but-unevaluated answers before saving
+  (st.paper.questions || []).forEach(q => {
+    if ((st.answers[q.qNum] || "").trim().length > 0 && !st.evals[q.qNum]) {
+      st.evals[q.qNum] = gradeDescriptiveAnswerOffline(st.answers[q.qNum], q);
+    }
+  });
+  const totals = computeBcomPaperTotals(st);
+  const prevAtt = state.attempts[st.paperId] || null;
+  const prevHist = prevAtt ? getTestAttemptHistoryList(prevAtt) : [];
+  const elapsed = Math.max(1, st.totalSecs - Math.max(0, st.remainingSecs));
+  const entry = {
+    attemptNum: prevHist.length + 1,
+    title: st.paper.title,
+    date: st.paper.date,
+    score: totals.earned,
+    total: totals.maxMarks,
+    rawCorrect: totals.evaluatedCnt,
+    questionCount: st.paper.total_questions || (st.paper.questions || []).length,
+    is_descriptive: true,
+    is_full_exam: true,
+    passed: totals.pct >= 40,
+    correct: totals.evaluatedCnt,
+    wrong: 0,
+    unanswered: Math.max(0, (st.paper.attempt_count || 12) - totals.evaluatedCnt),
+    pct: totals.pct,
+    timeTakenSecs: elapsed,
+    descriptiveAnswers: { ...st.answers },
+    descriptiveEvals: JSON.parse(JSON.stringify(st.evals)),
+    submittedAt: new Date().toLocaleString(),
+    submittedTs: Date.now()
+  };
+  const nextHist = [...prevHist, entry];
+  state.attempts[st.paperId] = {
+    testId: st.paperId,
+    dayNum: inferLegacyDayFromText(st.paperId, currentClassId) || 14,
+    ...entry,
+    firstScore: prevHist.length ? prevHist[0].score : entry.score,
+    finalScore: entry.score,
+    attemptCount: nextHist.length,
+    attemptHistory: nextHist
+  };
+  saveState();
+  updateProgressStats();
+  if (_bcomDescTimer) { clearInterval(_bcomDescTimer); _bcomDescTimer = null; }
+  openModal(
+    "Offline Paper Report Saved!",
+    `<div class="stack-sm">
+      <div class="badge ${totals.pct >= 60 ? 'b-green-soft' : 'b-amber'}" style="width:fit-content;font-size:14px;padding:6px 12px;">Estimated Score: ${totals.earned} / ${totals.maxMarks} (${totals.pct}%)</div>
+      <p style="margin:0;font-size:13px;color:var(--ink-2);">Evaluated <strong>${totals.evaluatedCnt}</strong> answer(s) 100% offline using keyword, statutory section, heading &amp; word-limit rubrics. Saved to Reports (Attempt #${nextHist.length}).</p>
+    </div>`,
+    "View Full Report",
+    () => { closeModal(); closeBcomDescRunner(); showTab("reports"); },
+    false
+  );
+}
+
+function renderBcomTryTheseCardHtml(unit, t, ti, scopePrefix) {
+  const tryKey = `${unit.id}::${ti}`;
+  const rec = getTryTheseRecord(unit.id, ti);
+  if (t.type === "mcq") {
+    const hasSaved = Boolean(rec && rec.finalChoice != null);
+    const sc = hasSaved ? Number(rec.finalChoice) : null;
+    const ansIdx = Number(t.ans);
+    const isRight = hasSaved && sc === ansIdx;
+    const corrLet = LETTERS[ansIdx] || "A";
+    const attCount = rec ? (Number(rec.attemptCount) || 1) : 0;
+    return `
+      <div class="try-q-card" data-bcom-mcq="${escHtml(tryKey)}" data-bcom-uid="${escHtml(unit.id)}" data-bcom-ti="${ti}">
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+          <div class="row" style="gap:6px;">
+            <span class="badge b-blue">Q${ti + 1}</span>
+            ${t.pyq ? '<span class="badge b-amber">PYQ</span>' : '<span class="badge b-slate">Comprehensive</span>'}
+            ${attCount > 0 ? `<span class="badge b-indigo" data-bcom-attcnt="1">${attCount} ${attCount === 1 ? 'Attempt' : 'Attempts'}</span>` : ''}
+          </div>
+          <span class="badge ${hasSaved ? (isRight ? 'b-green-soft' : 'b-rose-soft') : 'b-slate'}" data-bcom-status="1">${hasSaved ? (isRight ? 'Correct ✓' : 'Incorrect ✗') : 'Tap an option'}</span>
+        </div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;">${escHtml(t.q)}</div>
+        <div class="try-opt-grid">
+          ${(t.options || []).map((opt, oi) => {
+            let cls = "try-opt-btn";
+            if (hasSaved) { if (oi === ansIdx) cls += " picked-right"; else if (oi === sc) cls += " picked-wrong"; }
+            return `<button type="button" class="${cls}" data-bcom-oi="${oi}"${hasSaved ? ' disabled' : ''}><strong>(${LETTERS[oi]})</strong> ${escHtml(opt)}</button>`;
+          }).join("")}
+        </div>
+        <div class="try-fb-box ${hasSaved ? (isRight ? 'right' : 'wrong') : 'hidden'}" data-bcom-fb="1">${hasSaved ? (isRight ? `<strong>Correct ✓</strong> — Selected (${LETTERS[sc]})` : `<strong>Incorrect ✗</strong> — Selected (${LETTERS[sc]}) · Correct: (${corrLet})`) : ''}</div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-blue-soft btn-sm" data-bcom-sol-toggle="${escHtml(scopePrefix + '_' + tryKey)}">${svgIco("book", "ui-ico-sm")}<span>Show Solution</span></button>
+          <button type="button" class="btn btn-outline btn-sm ${hasSaved ? '' : 'hidden'}" data-bcom-retry="1">${svgIco("refresh", "ui-ico-sm")}<span>Clear / Retry</span></button>
+        </div>
+        <div id="bcom-sol-${escHtml(scopePrefix + '_' + tryKey)}" class="try-exp-box hidden"><strong>Solution (${corrLet}):</strong> ${escHtml(t.exp || "")}</div>
+      </div>`;
+  }
+
+  // Descriptive Try These card (Papers 1–4)
+  const savedAns = (rec && rec.answerText) ? rec.answerText : "";
+  const savedEval = (rec && rec.lastEval) ? rec.lastEval : null;
+  const attCount = rec ? (Number(rec.attemptCount) || 0) : 0;
+  const keySlug = `${scopePrefix}_${unit.id}_${ti}`;
+  return `
+    <div class="try-q-card" data-bcom-desc="${escHtml(tryKey)}" data-bcom-uid="${escHtml(unit.id)}" data-bcom-ti="${ti}">
+      <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <span class="badge b-blue">Q${ti + 1} · ${t.answerType === 'long' ? 'Long' : 'Short'}</span>
+          <span class="badge b-amber">${t.marks || 7} Marks</span>
+          ${t.pyq ? '<span class="badge b-green-soft">PYQ</span>' : '<span class="badge b-slate">Comprehensive</span>'}
+          <span class="badge b-slate">${escHtml(t.wordLimitLabel || '')}</span>
+          ${attCount > 0 ? `<span class="badge b-indigo">${attCount} ${attCount === 1 ? 'Attempt' : 'Attempts'}</span>` : ''}
+        </div>
+        <span class="badge ${savedEval ? (savedEval.pct >= 60 ? 'b-green-soft' : 'b-amber') : 'b-slate'}" id="bcom-twc-${escHtml(keySlug)}">${countWordsOffline(savedAns)} words</span>
+      </div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;">${escHtml(t.qEn || "")}</div>
+      ${t.qHi ? `<div style="font-size:12.5px;color:var(--ink-2);line-height:1.45;">${escHtml(t.qHi)}</div>` : ""}
+      <textarea class="app-input" data-bcom-tta="1" rows="${t.answerType === 'long' ? 5 : 3}" placeholder="Type, use voice typing (Gboard mic / Win+H), or paste from Google Lens..." style="width:100%;font-size:13px;line-height:1.5;">${escHtml(savedAns)}</textarea>
+      <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" data-bcom-tpaste="1">Paste</button>
+          <button type="button" class="btn btn-outline btn-sm" data-bcom-tclear="1">Clear</button>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-blue-soft btn-sm" data-bcom-sol-toggle="${escHtml(keySlug)}">${svgIco("book", "ui-ico-sm")}<span>Show Solution</span></button>
+          <button type="button" class="btn btn-primary btn-sm" data-bcom-teval="1">${savedEval ? 'Re-evaluate Offline' : 'Evaluate Offline'}</button>
+        </div>
+      </div>
+      <div data-bcom-tfb="1">${savedEval ? renderBcomFeedbackHtml(savedEval, t.solution, t.keyFact, keySlug + '_r') : ''}</div>
+      <div id="bcom-sol-${escHtml(keySlug)}" class="try-exp-box hidden">
+        ${t.keyFact ? `<div style="margin-bottom:4px;"><strong>Key Fact:</strong> ${escHtml(t.keyFact)}</div>` : ''}
+        <div><strong>Solution Outline:</strong> ${escHtml(t.solution || "")}</div>
+      </div>
+    </div>`;
+}
+
+function wireBcomTryTheseHandlers(rootEl, unitsList, scopePrefix) {
+  if (!rootEl) return;
+  const unitMap = new Map((unitsList || []).map(u => [u.id, u]));
+
+  rootEl.querySelectorAll("[data-bcom-sol-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = document.getElementById(`bcom-sol-${btn.dataset.bcomSolToggle}`);
+      if (box) box.classList.toggle("hidden");
+    });
+  });
+
+  // MCQ Try These (Paper 5)
+  rootEl.querySelectorAll("[data-bcom-mcq]").forEach(card => {
+    const uid = card.dataset.bcomUid, ti = Number(card.dataset.bcomTi);
+    const unit = unitMap.get(uid);
+    const t = unit && unit.tryThese ? unit.tryThese[ti] : null;
+    if (!t) return;
+    const opts = Array.from(card.querySelectorAll("[data-bcom-oi]"));
+    const retryBtn = card.querySelector("[data-bcom-retry]");
+    const stBadge = card.querySelector("[data-bcom-status]");
+    const fb = card.querySelector("[data-bcom-fb]");
+    opts.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (getTryTheseRecord(uid, ti) && card.dataset.retrying !== "1") return;
+        const oi = Number(btn.dataset.bcomOi), ans = Number(t.ans);
+        const rec = recordTryTheseSelection(uid, ti, oi, ans);
+        card.dataset.retrying = "0";
+        const ok = oi === ans;
+        opts.forEach(b => {
+          const bo = Number(b.dataset.bcomOi);
+          b.disabled = true;
+          b.classList.remove("picked-right", "picked-wrong");
+          if (bo === ans) b.classList.add("picked-right");
+          else if (bo === oi) b.classList.add("picked-wrong");
+        });
+        if (stBadge) { stBadge.className = `badge ${ok ? 'b-green-soft' : 'b-rose-soft'}`; stBadge.textContent = ok ? 'Correct ✓' : 'Incorrect ✗'; }
+        if (fb) { fb.className = `try-fb-box ${ok ? 'right' : 'wrong'}`; fb.innerHTML = ok ? `<strong>Correct ✓</strong> — Selected (${LETTERS[oi]}) (${rec.attemptCount} attempts)` : `<strong>Incorrect ✗</strong> — Selected (${LETTERS[oi]}) · Correct: (${LETTERS[ans]})`; }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      });
+    });
+    if (retryBtn) retryBtn.addEventListener("click", () => {
+      card.dataset.retrying = "1";
+      opts.forEach(b => { b.disabled = false; b.classList.remove("picked-right", "picked-wrong"); });
+      if (fb) fb.className = "try-fb-box hidden";
+      if (stBadge) { stBadge.className = "badge b-amber"; stBadge.textContent = "Retry — Tap an option"; }
+      retryBtn.classList.add("hidden");
+    });
+  });
+
+  // Descriptive Try These (Papers 1–4)
+  rootEl.querySelectorAll("[data-bcom-desc]").forEach(card => {
+    const uid = card.dataset.bcomUid, ti = Number(card.dataset.bcomTi);
+    const unit = unitMap.get(uid);
+    const t = unit && unit.tryThese ? unit.tryThese[ti] : null;
+    if (!t) return;
+    const keySlug = `${scopePrefix}_${uid}_${ti}`;
+    const ta = card.querySelector("[data-bcom-tta]");
+    const wcEl = document.getElementById(`bcom-twc-${keySlug}`);
+    const fbEl = card.querySelector("[data-bcom-tfb]");
+    const pBtn = card.querySelector("[data-bcom-tpaste]");
+    const cBtn = card.querySelector("[data-bcom-tclear]");
+    const eBtn = card.querySelector("[data-bcom-teval]");
+    if (ta) ta.addEventListener("input", () => {
+      if (wcEl) wcEl.textContent = `${countWordsOffline(ta.value)} words`;
+    });
+    if (pBtn && ta) pBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const clip = await navigator.clipboard.readText();
+          if (clip) { ta.value = (ta.value ? ta.value + "\n" : "") + clip; ta.dispatchEvent(new Event("input")); return; }
+        }
+      } catch (e) {}
+      ta.focus();
+      alert("Long-press inside the answer box (or press Ctrl+V) to paste text from Google Lens.");
+    });
+    if (cBtn && ta) cBtn.addEventListener("click", () => { ta.value = ""; ta.dispatchEvent(new Event("input")); if (fbEl) fbEl.innerHTML = ""; });
+    if (eBtn && ta) eBtn.addEventListener("click", () => {
+      const ev = gradeDescriptiveAnswerOffline(ta.value, t);
+      const tryKey = `${uid}::${ti}`;
+      const existing = state.tryThese[tryKey] || null;
+      const nowTs = Date.now();
+      const firstScore = existing && existing.firstScore != null ? existing.firstScore : ev.marks;
+      const attCnt = existing ? ((Number(existing.attemptCount) || 1) + 1) : 1;
+      const pctPass = ev.pct >= 50 ? 1 : 0;
+      state.tryThese[tryKey] = {
+        topicId: uid, qNum: ti + 1, isDescriptive: true,
+        firstChoice: existing ? existing.firstChoice : pctPass,
+        finalChoice: pctPass,
+        correctAns: 1,
+        firstScore, finalScore: ev.marks, maxMarks: ev.maxMarks,
+        attemptCount: attCnt,
+        answerText: ta.value,
+        lastEval: ev,
+        firstTs: existing && existing.firstTs ? existing.firstTs : nowTs,
+        lastTs: nowTs,
+        updatedAt: new Date(nowTs).toLocaleString()
+      };
+      saveState();
+      if (fbEl) {
+        fbEl.innerHTML = renderBcomFeedbackHtml(ev, t.solution, t.keyFact, keySlug + '_r');
+        fbEl.querySelectorAll("[data-bcom-sol-toggle]").forEach(b => b.addEventListener("click", () => {
+          const box = document.getElementById(`bcom-sol-${b.dataset.bcomSolToggle}`);
+          if (box) box.classList.toggle("hidden");
+        }));
+      }
+      eBtn.textContent = "Re-evaluate Offline";
+    });
+  });
+}
+
+function renderBcomUnitCardHtml(unit, scopePrefix, openByDefault = false) {
+  const isDone = Boolean(state.topicsDone[`topic::${unit.id}`]);
+  return `
+    <details class="syl-acc" ${openByDefault ? "open" : ""}>
+      <summary style="cursor:pointer;list-style:none;">
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;width:100%;">
+          <div>
+            <div class="row" style="gap:5px;margin-bottom:4px;flex-wrap:wrap;">
+              <span class="badge b-blue">${escHtml(unit.subject)}</span>
+              <span class="badge b-amber">${escHtml(unit.paperCode)}</span>
+              <span class="badge b-slate">${unit.isMcq ? 'OMR MCQ' : 'Descriptive'}</span>
+              ${isDone ? '<span class="badge b-green-soft">Completed ✓</span>' : ''}
+            </div>
+            <div style="font-size:15px;font-weight:800;color:var(--ink);">${escHtml(unit.title)}</div>
+          </div>
+          <label class="btn btn-sm ${isDone ? 'btn-green-soft' : 'btn-outline'}" onclick="event.stopPropagation();" style="cursor:pointer;">
+            <input type="checkbox" data-bcom-udone="${escHtml(unit.id)}" ${isDone ? "checked" : ""} style="margin:0;accent-color:#15803d;" /> Done
+          </label>
+        </div>
+      </summary>
+      <div class="syl-body">
+        ${(unit.syllabusPoints || []).length ? `<div class="syl-section-block"><div class="syl-part-label">Syllabus Scope</div><ul style="margin:2px 0 0 18px;font-size:13.5px;color:var(--ink-2);line-height:1.55;">${unit.syllabusPoints.map(p => `<li>${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+        ${(unit.theoryPoints || []).length ? `<div class="syl-section-block"><div class="syl-part-label">Key Concepts &amp; Definitions (${unit.theoryPoints.length})</div><ul style="margin:2px 0 0 18px;font-size:14px;color:var(--ink);line-height:1.6;">${unit.theoryPoints.map(p => `<li style="margin-bottom:4px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+        ${(unit.flashCards || []).length ? `<div class="syl-section-block"><div class="syl-part-label">Quick Flash Cards</div><div class="fc-grid">${unit.flashCards.map(fc => `<div class="fc-card"><div class="fc-front">${escHtml(fc.front)}</div><div class="fc-back" style="border-top:none;padding-top:2px;margin-top:2px;color:var(--ink-2);">${renderGtseMathHtml(fc.back)}</div></div>`).join("")}</div></div>` : ""}
+        ${(unit.examples || []).length ? `<div class="syl-section-block"><div class="syl-part-label" style="color:var(--emerald);">Solved Examples (${unit.examples.length})</div>${unit.examples.map(ex => `<div class="gtse-ex-card"><strong>${escHtml(ex.title)}:</strong> ${renderGtseMathHtml(ex.question)}${ex.questionHi ? `<div style="color:var(--ink-2);margin-top:2px;">${escHtml(ex.questionHi)}</div>` : ""}<ul style="margin:4px 0 0 16px;padding:0;">${normalizeStepsList(ex.steps).map(st => `<li>${renderGtseMathHtml(st)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+        ${(unit.tryThese || []).length ? `<div class="syl-section-block"><div class="row-between" style="flex-wrap:wrap;gap:6px;"><div class="syl-part-label">Try These (${unit.tryThese.length} — ${unit.isMcq ? 'Instant MCQ' : 'Offline Descriptive Grader'})</div>${!unit.isMcq ? `<button type="button" class="btn btn-blue-soft btn-sm" data-bcom-open-guide="1">How to Write Answers</button>` : ''}</div>${unit.tryThese.map((t, ti) => renderBcomTryTheseCardHtml(unit, t, ti, scopePrefix)).join("")}</div>` : ""}
+      </div>
+    </details>`;
+}
+
+function renderBcomScheduleGrid(grid, filtered) {
+  const sylMap = new Map((APP_DATA.syllabus || []).map(u => [u.id, u]));
+  const papers = getSamplePapersDict();
+  grid.innerHTML = filtered.map(d => {
+    const qId = d.quizId || `day_${d.day}`;
+    const qAtt = state.attempts[qId] || null;
+    const pId = d.sample_paper_id || "";
+    const pObj = pId ? papers[pId] : null;
+    const pAtt = pId ? (state.attempts[pId] || null) : null;
+    const units = (d.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+    const doneUnits = units.filter(u => state.topicsDone[`topic::${u.id}`]).length;
+    const isTargetDay = Number(d.day) === 15;
+    const slotDefs = [
+      { k: `bcom_d${d.day}_s1`, label: "Fajr – 8:00 AM", cls: "c-emerald", text: String(d.fajr || "").replace(/^Fajr\s*[–\-]\s*8:00\s*AM\s*·\s*/i, "") },
+      { k: `bcom_d${d.day}_s2`, label: "Asr – Maghrib", cls: "c-blue", text: String(d.asr || "").replace(/^Asr\s*[–\-]\s*Maghrib\s*·\s*/i, "") },
+      { k: `bcom_d${d.day}_s3`, label: "Isha – 10:15 PM", cls: "c-indigo", text: String(d.isha || "").replace(/^Isha\s*[–\-]\s*10:15\s*PM\s*·\s*/i, "") }
+    ];
+    return `
+      <div class="card day-card ${isTargetDay ? 'examday-card' : (pObj ? 'exam-card' : '')}" style="cursor:pointer;" data-bcom-card-day="${d.day}">
+        <div>
+          <div class="row-between" style="margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <span class="badge ${isTargetDay ? 'b-emerald' : (pObj ? 'b-blue' : 'b-dark')}">Day ${d.day} · ${escHtml(d.date)}</span>
+            <span class="badge b-amber">${escHtml(d.subject)}</span>
+          </div>
+          <h3 style="margin:4px 0 8px;font-size:14.5px;font-weight:800;color:var(--ink);">${escHtml(d.title)}</h3>
+          <div class="stack-xs">
+            ${slotDefs.map(sl => `
+              <label class="slot-row">
+                <input type="checkbox" data-bcom-slot="${sl.k}" ${state.slotsChecked[sl.k] ? "checked" : ""} class="slot-cb" />
+                <div><span class="${sl.cls}">${sl.label}:</span> <span>${escHtml(sl.text)}</span></div>
+              </label>`).join("")}
+          </div>
+          ${units.length ? `<div style="margin-top:8px;font-size:11.5px;color:var(--muted);">Assigned Units: <strong>${doneUnits}/${units.length} done</strong></div>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+            <button type="button" data-bcom-open-day="${d.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Study Room</span></button>
+            <button type="button" data-bcom-quiz="${escHtml(qId)}" class="btn btn-primary btn-sm">${qAtt ? `Retake Quiz (${qAtt.score}/${qAtt.total})` : 'Nightly Quiz'}</button>
+          </div>
+          ${pObj ? `<button type="button" data-bcom-paper="${escHtml(pId)}" class="btn btn-emerald btn-sm" style="width:100%;">${svgIco("file", "ui-ico-sm")}<span>${pAtt ? `Review/Retake ${escHtml(pObj.title)} (${pAtt.score}/${pAtt.total})` : `Start ${escHtml(pObj.title)}`}</span></button>` : ''}
+        </div>
+      </div>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-bcom-card-day]").forEach(c => c.addEventListener("click", e => {
+    if (e.target.closest("button, input, label")) return;
+    openDayDetail(Number(c.dataset.bcomCardDay));
+  }));
+  grid.querySelectorAll("[data-bcom-open-day]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); openDayDetail(Number(b.dataset.bcomOpenDay)); }));
+  grid.querySelectorAll("[data-bcom-slot]").forEach(cb => cb.addEventListener("change", e => {
+    state.slotsChecked[e.target.dataset.bcomSlot] = e.target.checked; saveState(); updateProgressStats();
+  }));
+  grid.querySelectorAll("[data-bcom-quiz]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); startTest(b.dataset.bcomQuiz); }));
+  grid.querySelectorAll("[data-bcom-paper]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); startTest(b.dataset.bcomPaper); }));
+}
+
+function renderBcomDayDetail(d) {
+  const sylMap = new Map((APP_DATA.syllabus || []).map(u => [u.id, u]));
+  const units = (d.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+  const rev = (APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || null;
+  const papers = getSamplePapersDict();
+  const pObj = d.sample_paper_id ? papers[d.sample_paper_id] : null;
+  document.getElementById("dayDetailHeader").innerHTML = `
+    <div class="hero-top">
+      <div>
+        <div class="row" style="margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+          <span class="badge" style="background:#fbbf24;color:#0f172a;">Day ${d.day} of 15 · ${escHtml(d.date)}</span>
+          <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Target: By Jan 4</span>
+        </div>
+        <h2>${escHtml(d.title)}</h2>
+        <p>${escHtml(d.fajr)} · ${escHtml(d.asr)} · ${escHtml(d.isha)}</p>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;">
+        <button type="button" id="bcomDayGuideBtn" class="btn btn-outline btn-sm" style="background:#fff;">How to Write Answers</button>
+        <button type="button" id="bcomDayQuizBtn" class="btn btn-primary btn-sm">Start Nightly Quiz</button>
+        ${pObj ? `<button type="button" id="bcomDayPaperBtn" class="btn btn-emerald btn-sm">Start Sample Paper</button>` : ''}
+      </div>
+    </div>`;
+  const slotsEl = document.getElementById("dayDetailSlots");
+  const doneUnitsCnt = units.filter(u => state.topicsDone[`topic::${u.id}`]).length;
+  const allDayDone = units.length > 0 && doneUnitsCnt === units.length;
+  const recMins = getRecommendedRevisionMins(d);
+  const revDone = Boolean(state.revisionsDone[`day_${d.day}`]);
+  slotsEl.innerHTML = units.length
+    ? units.map((u, i) => renderBcomUnitCardHtml(u, `d${d.day}`, i === 0)).join("")
+    : `<div style="padding:12px 2px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--ink-2);">Sample Paper &amp; Mixed Recall Day — Complete today's sample paper and nightly quiz, then open your day's Revision Sheet below.</div>`;
+
+  // Revision prompt ONLY inside Day Plan (actual revision content lives in the Revision section)
+  const revCard = document.getElementById("dayDetailRevisionCard");
+  if (revCard) {
+    revCard.innerHTML = `
+      <div style="padding:14px 2px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : "Next Step After Day Plan"}</div>
+          <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink);">Now Start Revision</h3>
+          <div style="font-size:13px;color:var(--ink-2);">Recommended Revision Time for Day ${d.day}: <strong>${recMins} mins</strong>${revDone ? ' · <span style="color:var(--emerald);font-weight:700;">Completed ✓</span>' : ''}</div>
+        </div>
+        <button type="button" id="bcomNowStartRevBtn" class="btn ${allDayDone ? 'btn-emerald' : 'btn-primary'}">${svgIco("repeat", "ui-ico-sm")}<span>Now Start Revision (${recMins} min)</span></button>
+      </div>`;
+    document.getElementById("bcomNowStartRevBtn")?.addEventListener("click", () => openRevisionForDay(d.day, true));
+  }
+  const testCard = document.getElementById("dayDetailTestCard");
+  if (testCard) {
+    const qId = d.quizId || `day_${d.day}`;
+    const qObj = getTestById(qId);
+    const qCnt = (qObj && Array.isArray(qObj.questions)) ? qObj.questions.length : 15;
+    const qAtt = state.attempts[qId] || null;
+    const pAtt = pObj ? (state.attempts[pObj.id] || null) : null;
+    const itemCount = pObj ? 2 : 1;
+    testCard.innerHTML = `
+      <details class="quiz-folder">
+        <summary>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;">
+            <span style="color:var(--primary);display:inline-flex;flex-shrink:0;">${svgIco("folder")}</span>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px;font-weight:800;color:var(--ink);">Day ${d.day} Quizzes &amp; Tests</div>
+              <div style="font-size:12px;color:var(--muted);">Isha – 10:15 PM · ${pObj ? 'Nightly Quiz + Full Sample Paper' : 'Nightly Practice Quiz'}</div>
+            </div>
+          </div>
+          <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <span class="badge b-slate">${itemCount} ${itemCount === 1 ? 'Item' : 'Items'}</span>
+            <span class="badge b-blue">${qCnt} Qs</span>
+            ${qAtt ? `<span class="badge b-green-soft">${qAtt.score}/${qAtt.total}</span>` : `<span class="badge b-slate">Pending</span>`}
+            <span class="quiz-folder-cue"></span>
+          </div>
+        </summary>
+        <div class="quiz-folder-body">
+          <div class="quiz-card">
+            <div style="min-width:0;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge b-blue">Day ${d.day} · ${qCnt} Qs</span>
+                ${qAtt ? `<span class="badge b-green-soft">${qAtt.score}/${qAtt.total} (${qAtt.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
+              </div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);">${escHtml((qObj && qObj.title) || `Day ${d.day} Nightly Quiz`)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">15 MCQs · 15 Mins · Zero Negative Marking</div>
+            </div>
+            <div class="quiz-card-actions">
+              <button type="button" id="bcomFolderQuizKeyBtn" class="btn btn-outline btn-sm">${qAtt ? 'View Report' : 'Answer Key'}</button>
+              <button type="button" id="bcomFolderQuizStartBtn" class="btn btn-primary btn-sm">${qAtt ? 'Retake Quiz' : 'Start 15-Q Quiz'}</button>
+            </div>
+          </div>
+          ${pObj ? `
+          <div class="quiz-card">
+            <div style="min-width:0;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge b-slate">${pObj.is_omr ? 'OMR · 100 MCQs' : 'Descriptive · 75 Marks'}</span>
+                ${pAtt ? `<span class="badge b-green-soft">${pAtt.score}/${pAtt.total} (${pAtt.pct}%)</span>` : `<span class="badge b-slate">Target: Jan 4</span>`}
+              </div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);">${escHtml(pObj.title)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">${escHtml(pObj.scope || '')}</div>
+            </div>
+            <div class="quiz-card-actions">
+              ${pObj.is_descriptive
+                ? `<button type="button" id="bcomFolderPaperGuideBtn" class="btn btn-outline btn-sm">Writing Guide</button>`
+                : `<button type="button" id="bcomFolderPaperKeyBtn" class="btn btn-outline btn-sm">${pAtt ? 'View Report' : 'Answer Key'}</button>`}
+              <button type="button" id="bcomFolderPaperStartBtn" class="btn btn-emerald btn-sm">${pAtt ? 'Review / Retake' : 'Start Paper'}</button>
+            </div>
+          </div>` : ''}
+        </div>
+      </details>`;
+    document.getElementById("bcomFolderQuizStartBtn")?.addEventListener("click", () => startTest(qId));
+    document.getElementById("bcomFolderQuizKeyBtn")?.addEventListener("click", () => openReport(qId, null));
+    if (pObj) {
+      document.getElementById("bcomFolderPaperStartBtn")?.addEventListener("click", () => startTest(pObj.id));
+      document.getElementById("bcomFolderPaperGuideBtn")?.addEventListener("click", () => openBcomWritingGuideModal(null));
+      document.getElementById("bcomFolderPaperKeyBtn")?.addEventListener("click", () => openReport(pObj.id, null));
+    }
+  }
+  document.getElementById("bcomDayGuideBtn").addEventListener("click", () => openBcomWritingGuideModal(null));
+  document.getElementById("bcomDayQuizBtn").addEventListener("click", () => startTest(d.quizId || `day_${d.day}`));
+  const dp = document.getElementById("bcomDayPaperBtn");
+  if (dp && pObj) dp.addEventListener("click", () => startTest(pObj.id));
+  slotsEl.querySelectorAll("[data-bcom-udone]").forEach(cb => cb.addEventListener("change", () => {
+    state.topicsDone[`topic::${cb.dataset.bcomUdone}`] = cb.checked; saveState(); updateProgressStats();
+  }));
+  slotsEl.querySelectorAll("[data-bcom-open-guide]").forEach(b => b.addEventListener("click", () => openBcomWritingGuideModal(null)));
+  wireBcomTryTheseHandlers(slotsEl, units, `d${d.day}`);
+}
+
+function renderBcomSyllabusHub(syl, q) {
+  const listEl = document.getElementById("syllabusSubjectsList");
+  const filtered = q ? syl.filter(u => u.title.toLowerCase().includes(q) || u.subject.toLowerCase().includes(q) || (u.theoryPoints || []).some(p => p.toLowerCase().includes(q))) : syl;
+  const groups = new Map();
+  filtered.forEach(u => {
+    const key = `${u.paperNum}. ${u.subject} (${u.paperCode})`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(u);
+  });
+  const checklist = (APP_DATA.meta && APP_DATA.meta.examChecklist) || [];
+  const p5Days = (APP_DATA.meta && APP_DATA.meta.paper5QuickDays) || [];
+  const p5QA = (APP_DATA.meta && APP_DATA.meta.paper5OriginalQA) || [];
+  listEl.innerHTML = `
+    <div class="card" style="border-color:var(--gold-bd);background:var(--surface);">
+      <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong style="font-size:15px;">B.Com 3rd Semester · Complete 5-Subject Syllabus (21 Units)</strong>
+          <div style="font-size:12px;color:var(--muted);">Papers 1–4: Descriptive Offline Grader · Paper 5 (Z030301): OMR Bilingual MCQs · Complete by Jan 4</div>
+        </div>
+        <button type="button" id="bcomSylGuideBtn" class="btn btn-blue-soft btn-sm">How to Write Answers Guide</button>
+      </div>
+    </div>
+    ${Array.from(groups.entries()).map(([subjTitle, units]) => `
+      <div class="stack-sm">
+        <h3 style="margin:6px 0 0;font-size:15px;font-weight:800;color:var(--ink);">${escHtml(subjTitle)}</h3>
+        ${units.map(u => renderBcomUnitCardHtml(u, "syl", false)).join("")}
+      </div>`).join("")}
+    ${p5Days.length ? `<details class="card"><summary style="cursor:pointer;font-weight:800;font-size:14px;">Paper 5 (Z030301) Quick Revision: Important Days &amp; Full Forms (${p5Days.length})</summary><ul style="margin:8px 0 0 18px;font-size:12.5px;line-height:1.55;">${p5Days.map(x => `<li>${escHtml(x)}</li>`).join("")}</ul></details>` : ''}
+    ${p5QA.length ? `<details class="card"><summary style="cursor:pointer;font-weight:800;font-size:14px;">Paper 5 Original 8 Important Q&amp;A (Roman English)</summary><div class="stack-sm" style="margin-top:8px;">${p5QA.map((qa, i) => `<div style="font-size:12.5px;line-height:1.5;"><strong>Q${i+1}. ${escHtml(qa.q)}</strong><div style="color:var(--ink-2);">${escHtml(qa.a)}</div></div>`).join("")}</div></details>` : ''}
+    ${checklist.length ? `<details class="card" style="border-color:var(--emerald-bd);"><summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--emerald);">Final Quick Exam-Day Checklist (All 5 Papers)</summary><ul style="margin:8px 0 0 18px;font-size:12.5px;line-height:1.55;">${checklist.map(x => `<li style="margin-bottom:4px;">${escHtml(x)}</li>`).join("")}</ul></details>` : ''}`;
+  document.getElementById("bcomSylGuideBtn")?.addEventListener("click", () => openBcomWritingGuideModal(null));
+  listEl.querySelectorAll("[data-bcom-udone]").forEach(cb => cb.addEventListener("change", () => {
+    state.topicsDone[`topic::${cb.dataset.bcomUdone}`] = cb.checked; saveState(); updateProgressStats();
+  }));
+  listEl.querySelectorAll("[data-bcom-open-guide]").forEach(b => b.addEventListener("click", () => openBcomWritingGuideModal(null)));
+  wireBcomTryTheseHandlers(listEl, filtered, "syl");
+}
+
+function renderBcomExamsTab() {
+  const papers = Object.values(getSamplePapersDict());
+  const omrPapers = papers.filter(p => p.is_omr);
+  const descSet1 = papers.filter(p => !p.is_omr && p.set === 1);
+  const descSet2 = papers.filter(p => !p.is_omr && p.set === 2);
+  const exHead = document.querySelector("#tab-exams h2");
+  if (exHead) exHead.textContent = "B.Com 3rd Sem — Human Values & Env. (Z030301) OMR & Descriptive Papers";
+  document.getElementById("examsPageSub").textContent = "Complete Set 1 (1 paper per subject) by Jan 4. Includes BOTH Z030301 OMR Sample Papers (100 MCQs each, 75 Marks, +0.75 / 0 Negative) and 8 Descriptive Papers (offline rubric grading + Pre-Test Writing Guide).";
+  const cardFn = (p) => {
+    const att = state.attempts[p.id];
+    return `
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="row-between" style="margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <span class="badge b-slate">${p.is_omr ? 'Z030301 OMR · 100 MCQs' : `Set ${p.set} · Descriptive`}</span>
+            ${att ? `<span class="badge b-green-soft">${att.score}/${att.total} (${att.pct}%)</span>` : `<span class="badge b-slate">${p.max_marks || 75} Marks</span>`}
+          </div>
+          <h3 style="margin:0;font-size:15.5px;font-weight:800;color:var(--ink);">${escHtml(p.title)}</h3>
+          <p style="margin:6px 0;font-size:12.5px;color:var(--muted);line-height:1.45;">${escHtml(p.scope)}</p>
+        </div>
+        <div class="row-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap;">
+          ${p.is_descriptive
+            ? `<button type="button" data-bcom-guide-btn="1" class="btn btn-outline btn-sm">Writing Guide</button>`
+            : `<button type="button" data-bcom-prev="${escHtml(p.id)}" class="btn btn-outline btn-sm">${att ? 'View Report' : 'Answer Key'}</button>`}
+          <button type="button" data-bcom-go="${escHtml(p.id)}" class="btn ${p.is_omr ? 'btn-emerald' : 'btn-primary'} btn-sm">${att ? (p.is_omr ? 'Retake OMR' : 'Review / Retake') : (p.is_omr ? 'Start OMR Paper' : 'Start Paper')}</button>
+        </div>
+      </div>`;
+  };
+  const grid = document.getElementById("examsGrid");
+  const omrHeaderHtml = omrPapers.length ? `
+    <div style="grid-column:1 / -1;padding:6px 0 2px;border-bottom:1px solid var(--border);">
+      <div class="sec-kicker" style="border:none;padding:0;margin:0;">Human Values &amp; Environment Studies (Z030301) — OMR Sample Papers (${omrPapers.length})</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">100 bilingual MCQs each · 75 Marks (+0.75 per correct, zero negative marking) · Instant grading &amp; Answer Key</div>
+    </div>` : "";
+  const desc1HeaderHtml = descSet1.length ? `
+    <div style="grid-column:1 / -1;padding:10px 0 2px;border-bottom:1px solid var(--border);">
+      <div class="sec-kicker" style="border:none;padding:0;margin:0;">Descriptive Sample Papers — Set 1 (Target: Complete by Jan 4)</div>
+    </div>` : "";
+  grid.innerHTML = omrHeaderHtml + omrPapers.map(cardFn).join("") + desc1HeaderHtml + descSet1.map(cardFn).join("");
+
+  const spGrid = document.getElementById("samplePapersGrid");
+  const spWrap = spGrid ? spGrid.closest(".stack-sm") : null;
+  if (spWrap) {
+    spWrap.classList.remove("hidden");
+    const h = spWrap.querySelector("h2, h3");
+    if (h) h.textContent = "Bonus Practice: Descriptive Sample Papers — Set 2";
+    const sub = spWrap.querySelector("p");
+    if (sub) sub.textContent = "Extra full-length 75-mark descriptive practice papers for Company Law, Cost Accounting, Business Regulatory Framework, and Office Management.";
+  }
+  if (spGrid) spGrid.innerHTML = descSet2.map(cardFn).join("");
+  [grid, spGrid].filter(Boolean).forEach(el => {
+    el.querySelectorAll("[data-bcom-go]").forEach(b => b.addEventListener("click", () => startTest(b.dataset.bcomGo)));
+    el.querySelectorAll("[data-bcom-prev]").forEach(b => b.addEventListener("click", () => openReport(b.dataset.bcomPrev, null)));
+    el.querySelectorAll("[data-bcom-guide-btn]").forEach(b => b.addEventListener("click", () => openBcomWritingGuideModal(null)));
+  });
+}
+
 function renderScheduleGrid() {
   const grid = document.getElementById("scheduleGrid");
-  const filtered = APP_DATA.schedule.filter(d => state.weekFilter === "all" || String(d.week) === state.weekFilter);
+  const filtered = APP_DATA.schedule.filter(d => {
+    if (state.weekFilter === "all") return true;
+    if (currentClassId === "bcom_3rd_sem") {
+      const dn = Number(d.day) || 0;
+      if (state.weekFilter === "1") return dn >= 1 && dn <= 6;
+      if (state.weekFilter === "2") return dn >= 7 && dn <= 11;
+      return dn >= 12;
+    }
+    return String(d.week) === state.weekFilter;
+  });
+  if (currentClassId === "bcom_3rd_sem" && APP_DATA && APP_DATA.isBcom) {
+    renderBcomScheduleGrid(grid, filtered);
+    return;
+  }
   if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10") && APP_DATA && APP_DATA.isGtse) {
     renderGtseScheduleGrid(grid, filtered);
     return;
@@ -3970,29 +5177,72 @@ function renderScheduleGrid() {
 // --- WRITTEN-FORM SYLLABUS & THEORY SELECTION ---
 function renderGtseMathHtml(rawText) {
   let t = String(rawText == null ? "" : rawText);
-  // Safety-clean any stray LaTeX escapes BEFORE HTML escaping
+  // Safety-clean ALL raw LaTeX escapes & commands BEFORE HTML escaping
   t = t
-    .replace(/\\{1,3}(?:d?frac)\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+    .replace(/\\{1,3}(?:mathbf|mathrm|text|textit|textbf)\{([^{}]*)\}/g, "$1")
+    .replace(/\\{1,3}mathbb\{Z\}/g, "ℤ")
+    .replace(/\\{1,3}mathbb\{N\}/g, "ℕ")
+    .replace(/\\{1,3}mathbb\{R\}/g, "ℝ")
+    .replace(/\\{1,3}mathbb\{Q\}/g, "ℚ")
+    .replace(/\\{1,3}mathbb\{C\}/g, "ℂ")
+    .replace(/\\{1,3}mathbb\{W\}/g, "𝕎")
+    .replace(/\\{1,3}(?:bar|overline)\{([^{}]+)\}/g, "$1\u0304")
+    .replace(/\\{1,3}sqrt\[3\]\{([^{}]+)\}/g, "∛($1)")
+    .replace(/\\{1,3}sqrt\[([^\]]+)\]\{([^{}]+)\}/g, "($2)^(1/$1)")
+    .replace(/\\{1,3}(?:d?frac|tfrac)\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+    .replace(/\\{1,3}(?:d?frac|tfrac)\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+    .replace(/\\{1,3}notin\b/g, "∉")
+    .replace(/\\{1,3}in\b/g, "∈")
+    .replace(/\\{1,3}subseteq\b/g, "⊆")
+    .replace(/\\{1,3}subset\b/g, "⊂")
+    .replace(/\\{1,3}supseteq\b/g, "⊇")
+    .replace(/\\{1,3}supset\b/g, "⊃")
+    .replace(/\\{1,3}cup\b/g, "∪")
+    .replace(/\\{1,3}cap\b/g, "∩")
+    .replace(/\\{1,3}emptyset\b/g, "∅")
     .replace(/\\{1,3}times\b/g, "×")
     .replace(/\\{1,3}div\b/g, "÷")
     .replace(/\\{1,3}cdot\b/g, "·")
     .replace(/\\{1,3}pm\b/g, "±")
+    .replace(/\\{1,3}mp\b/g, "∓")
     .replace(/\\{1,3}leq?\b/g, "≤")
     .replace(/\\{1,3}geq?\b/g, "≥")
     .replace(/\\{1,3}neq?\b/g, "≠")
     .replace(/\\{1,3}approx\b/g, "≈")
-    .replace(/\\{1,3}circ\b/g, "°")
+    .replace(/\\{1,3}equiv\b/g, "≡")
+    .replace(/\\{1,3}propto\b/g, "∝")
+    .replace(/\\{1,3}cong\b/g, "≅")
+    .replace(/\\{1,3}sim\b/g, "∼")
+    .replace(/\\{1,3}sum\b/g, "∑")
+    .replace(/\\{1,3}prod\b/g, "∏")
+    .replace(/\\{1,3}infty\b/g, "∞")
+    .replace(/\\{1,3}(?:circ|degree)\b/g, "°")
+    .replace(/\\{1,3}triangle\b/g, "△")
+    .replace(/\\{1,3}angle\b/g, "∠")
+    .replace(/\\{1,3}perp\b/g, "⊥")
+    .replace(/\\{1,3}parallel\b/g, "∥")
+    .replace(/\\{1,3}forall\b/g, "∀")
+    .replace(/\\{1,3}exists\b/g, "∃")
     .replace(/\\{1,3}pi\b/g, "π")
     .replace(/\\{1,3}theta\b/g, "θ")
-    .replace(/\\{1,3}alpha/g, "α")
-    .replace(/\\{1,3}beta/g, "β")
-    .replace(/\\{1,3}gamma/g, "γ")
+    .replace(/\\{1,3}alpha\b/g, "α")
+    .replace(/\\{1,3}beta\b/g, "β")
+    .replace(/\\{1,3}gamma\b/g, "γ")
+    .replace(/\\{1,3}delta\b/g, "δ")
     .replace(/\\{1,3}Delta\b/g, "Δ")
-    .replace(/\\{1,3}Rightarrow\b/g, "⇒")
+    .replace(/\\{1,3}lambda\b/g, "λ")
+    .replace(/\\{1,3}mu\b/g, "μ")
+    .replace(/\\{1,3}phi\b/g, "φ")
+    .replace(/\\{1,3}sigma\b/g, "σ")
+    .replace(/\\{1,3}Sigma\b/g, "Σ")
+    .replace(/\\{1,3}omega\b/g, "ω")
+    .replace(/\\{1,3}Omega\b/g, "Ω")
+    .replace(/\\{1,3}(?:Rightarrow|implies)\b/g, "⇒")
+    .replace(/\\{1,3}(?:Leftrightarrow|iff)\b/g, "⇔")
     .replace(/\\{1,3}rightarrow\b/g, "→")
+    .replace(/\\{1,3}leftarrow\b/g, "←")
     .replace(/\\{1,3}sqrt\{([^{}]+)\}/g, "√($1)")
-    .replace(/\\{1,3}(?:left|right)\b/g, "")
-    .replace(/\\{1,3}text\{([^{}]*)\}/g, "$1")
+    .replace(/\\{1,3}(?:left|right|quad|qquad)\b/g, "")
     .replace(/\\+([%&:,;.!#$])/g, "$1")
     .replace(/\\{1,3}([=+\-−×÷≤≥≠()[\]])/g, "$1");
 
@@ -4047,7 +5297,7 @@ function renderGtseWorkedExamplesBlock(tp) {
       <div class="gtse-ex-card">
         <strong style="color:var(--subj-accent, var(--primary));">${escHtml(ex.label || "Example")}:</strong>
         <div style="font-weight:700;color:var(--ink);">${renderGtseMathHtml(ex.problem || "")}</div>
-        ${(ex.steps || []).map(st => `<div class="gtse-ex-step">${renderGtseMathHtml(st)}</div>`).join("")}
+        ${normalizeStepsList(ex.steps).map(st => `<div class="gtse-ex-step">${renderGtseMathHtml(st)}</div>`).join("")}
       </div>`).join("")}</div>`;
   }
   const exs = Array.isArray(tp.examples) ? tp.examples : [];
@@ -4398,6 +5648,12 @@ function renderSyllabusBrowser() {
   const q = (document.getElementById("syllabusSearchInput").value || "").trim().toLowerCase();
   const hFilter = document.getElementById("syllabusHeavinessFilter").value;
   const syl = APP_DATA.syllabus || [];
+  if (currentClassId === "bcom_3rd_sem" && APP_DATA && APP_DATA.isBcom) {
+    const remCnt = syl.filter(tp => !state.topicsDone[`topic::${tp.id}`]).length;
+    document.getElementById("syllabusTotalClock").textContent = `${remCnt} / ${syl.length} Units Left`;
+    renderBcomSyllabusHub(syl, q);
+    return;
+  }
   if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10") && APP_DATA && APP_DATA.isGtse) {
     const remCnt = syl.filter(tp => !state.topicsDone[`topic::${tp.id}`]).length;
     document.getElementById("syllabusTotalClock").textContent = `${remCnt} / ${syl.length} Modules Left`;
@@ -4753,6 +6009,7 @@ function openDayDetail(dayNum) {
   if (!d) return;
   const totalDays = (APP_DATA.schedule || []).length || 15;
   state.activeDayNum = dayNum;
+  state.lastActiveDayNum = dayNum;
   hideAllViews();
   replayOpenAnim(document.getElementById("view-day-detail"));
   document.getElementById("prevDayNavBtn").disabled = dayNum <= 1;
@@ -4767,7 +6024,7 @@ function renderGtseRevisionSheetHtml(d) {
   if (d.type === "exam_day") {
     const chk = (APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.revisionChecklist)) ? APP_DATA.meta.revisionChecklist : [];
     return `
-      <div class="syl-section-block gtse-math" style="border-left:4px solid var(--emerald);">
+      <div class="syl-section-block gtse-math">
         <div class="syl-part-label">${svgIco("check", "ui-ico-sm")} Exam-Day Standalone Checklist (Dec 27)</div>
         ${chk.map(item => `<p class="math-font" style="margin:5px 0;color:var(--ink);">${renderGtseMathHtml(item)}</p>`).join("")}
         <p class="math-font" style="margin:6px 0 0;color:var(--ink-2);"><strong>Marking Discipline:</strong> +4 Correct, −1 Wrong, 0 Unattempted — secure high-confidence MAT &amp; Science marks first, avoid blind guessing.</p>
@@ -4811,7 +6068,7 @@ function renderGtseRevisionSheetHtml(d) {
                 <div class="gtse-ex-card">
                   <strong style="color:var(--subj-accent, var(--primary));">${escHtml(ex.label || "Example")}:</strong>
                   <div style="font-weight:700;color:var(--ink);">${renderGtseMathHtml(ex.problem || "")}</div>
-                  ${(ex.steps || []).map(st => `<div class="gtse-ex-step">${renderGtseMathHtml(st)}</div>`).join("")}
+                  ${normalizeStepsList(ex.steps).map(st => `<div class="gtse-ex-step">${renderGtseMathHtml(st)}</div>`).join("")}
                 </div>`).join("")}
             </div>` : ""}
           ${takeaways.length ? `
@@ -4921,57 +6178,87 @@ function renderGtseDayDetail(d) {
     wireGtseTryTheseHandlers(slotsEl, dayChaps, "day");
   }
 
-  document.getElementById("dayDetailRevisionCard").innerHTML = `
-    <div class="card stack-sm" style="${revDone ? 'border-color:#34d399;background:var(--emerald-bg);' : ''}">
-      <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+  document.getElementById("dayDetailRevisionCard").innerHTML = (() => {
+    const recMins = getRecommendedRevisionMins(d);
+    const allDayDone = dayChaps.length > 0 && doneCount === dayChaps.length;
+    return `
+      <div style="padding:14px 2px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div>
-          <span class="badge b-indigo">Standalone Revision Sheet</span>
-          <h3 style="margin:6px 0 2px;font-size:16px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;">${svgIco("repeat", "ui-ico-sm")}<span>Day ${d.day} Revision — ${escHtml(d.label || d.date)}</span></h3>
-          <p style="margin:0;font-size:12.5px;color:var(--ink-2);">Self-contained concepts, formulas, worked examples &amp; Try These takeaways ready before your 15-Q Quiz${paperId ? " &amp; GTSE Sample Paper" : ""}.</p>
+          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : "Next Step After Day Plan"}</div>
+          <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink);">Now Start Revision</h3>
+          <div style="font-size:13px;color:var(--ink-2);">Recommended Revision Time for Day ${d.day}: <strong>${recMins} mins</strong>${revDone ? ' · <span style="color:var(--emerald);font-weight:700;">Completed ✓</span>' : ''}</div>
         </div>
-        <label class="btn btn-sm ${revDone ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
-          <input type="checkbox" id="gtseDayRevDoneCb" ${revDone ? "checked" : ""} style="margin:0;" /> ${revDone ? "Done ✓" : "Mark Done"}
-        </label>
-      </div>
-      <div>${renderGtseRevisionSheetHtml(d)}</div>
-    </div>`;
-  document.getElementById("gtseDayRevDoneCb")?.addEventListener("change", e => {
-    state.revisionsDone[`day_${d.day}`] = e.target.checked;
-    saveState(); renderGtseDayDetail(d);
-  });
+        <button type="button" id="gtseNowStartRevBtn" class="btn ${allDayDone ? 'btn-emerald' : 'btn-primary'}">${svgIco("repeat", "ui-ico-sm")}<span>Now Start Revision (${recMins} min)</span></button>
+      </div>`;
+  })();
+  document.getElementById("gtseNowStartRevBtn")?.addEventListener("click", () => openRevisionForDay(d.day, true));
 
-  document.getElementById("dayDetailTestCard").innerHTML = isExamDay ? "" : `
-    <div class="card stack-sm" style="border-color:var(--blue-bd);background:var(--blue-bg);">
-      <div class="row-between" style="flex-wrap:wrap;gap:8px;">
-        <div>
-          <span class="badge b-indigo">Separate Test Actions</span>
-          <h3 style="margin:6px 0 2px;font-size:16px;font-weight:800;color:var(--ink);">${escHtml(d.quiz_title || "15-Question Daily Quiz")}</h3>
-          <p style="margin:0;font-size:12.5px;color:var(--ink-2);">15 MCQs · 25 Mins · +4 Correct / -1 Wrong · Scoring below 10 marks triggers Mandatory Retake with fresh same-level questions.</p>
-        </div>
-        <div class="row" style="flex-wrap:wrap;gap:6px;">
-          ${qAtt ? `<button type="button" id="gdOpenQuizRevBtn" class="btn btn-amber-soft btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>Quiz Revised Syllabus</span></button>` : ""}
-          <button type="button" id="gdStartQuizBtn" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'}">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake 15-Q Quiz (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start 15-Q Quiz (+4/-1)</span>`)}</button>
-        </div>
-      </div>
-      ${paperId ? `
-        <div class="row-between" style="flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--blue-bd);">
-          <div>
-            <strong style="font-size:14.5px;color:var(--ink);">${paperId.endsWith("paper1") ? "GTSE Sample Paper 1" : "GTSE Sample Paper 2"} (60 Qs · 120 Mins · 240 Marks)</strong>
-            <div style="font-size:12px;color:var(--ink-2);">Automatically computes a Post-Sample-Paper Revised Syllabus after submission.</div>
+  document.getElementById("dayDetailTestCard").innerHTML = isExamDay ? "" : (() => {
+    const qObj = quizId ? getTestById(quizId) : null;
+    const qCnt = (qObj && Array.isArray(qObj.questions)) ? qObj.questions.length : 15;
+    const itemCount = paperId ? 2 : 1;
+    return `
+      <details class="quiz-folder">
+        <summary>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;">
+            <span style="color:var(--primary);display:inline-flex;flex-shrink:0;">${svgIco("folder")}</span>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px;font-weight:800;color:var(--ink);">Day ${d.day} Quizzes &amp; Tests</div>
+              <div style="font-size:12px;color:var(--muted);">Isha – 10:15 PM · ${paperId ? 'Daily Quiz + GTSE Sample Paper' : 'Daily 15-Q Quiz (+4 / -1)'}</div>
+            </div>
           </div>
-          <div class="row" style="flex-wrap:wrap;gap:6px;">
-            ${pAtt ? `<button type="button" id="gdOpenPaperRevBtn" class="btn btn-outline btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>Paper Revised Syllabus</span></button>` : ""}
-            <button type="button" id="gdStartPaperBtn" class="btn btn-emerald">${svgIco("file", "ui-ico-sm")}<span>${pAtt ? `Retake Paper (${pAtt.score}/${pAtt.total})` : "Start Sample Paper"}</span></button>
+          <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <span class="badge b-slate">${itemCount} ${itemCount === 1 ? 'Quiz' : 'Tests'}</span>
+            <span class="badge b-blue">${qCnt} Qs</span>
+            ${qAtt ? `<span class="badge ${qNeedsRetake ? 'b-rose-soft' : 'b-green-soft'}">${qAtt.score}/${qAtt.total}</span>` : `<span class="badge b-slate">Pending</span>`}
+            <span class="quiz-folder-cue"></span>
           </div>
-        </div>` : ""}
-    </div>`;
+        </summary>
+        <div class="quiz-folder-body">
+          <div class="quiz-card">
+            <div style="min-width:0;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge b-blue">${qCnt} Qs · +4 / -1</span>
+                ${qAtt ? `<span class="badge ${qNeedsRetake ? 'b-rose-soft' : 'b-green-soft'}">${qAtt.score}/${qAtt.total} (${qAtt.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
+              </div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);">${escHtml(d.quiz_title || "15-Question Daily Quiz")}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">15 MCQs · 25 Mins · Score &lt; 10 triggers fresh Retake.</div>
+            </div>
+            <div class="quiz-card-actions">
+              ${qAtt ? `<button type="button" id="gdOpenQuizRevBtn" class="btn btn-amber-soft btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>Revised Syllabus</span></button>` : `<button type="button" id="gdOpenQuizKeyBtn" class="btn btn-outline btn-sm">Answer Key</button>`}
+              <button type="button" id="gdStartQuizBtn" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `Retake Required` : (qAtt ? `Retake 15-Q Quiz` : `Start 15-Q Quiz`)}</button>
+            </div>
+          </div>
+          ${paperId ? `
+          <div class="quiz-card">
+            <div style="min-width:0;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge b-slate">60 Qs · 240 Marks</span>
+                ${pAtt ? `<span class="badge b-green-soft">${pAtt.score}/${pAtt.total} (${pAtt.pct}%)</span>` : `<span class="badge b-slate">120 Mins</span>`}
+              </div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);">${paperId.endsWith("paper1") ? "GTSE Sample Paper 1" : "GTSE Sample Paper 2"}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">Auto-computes Revised Syllabus after submission.</div>
+            </div>
+            <div class="quiz-card-actions">
+              ${pAtt ? `<button type="button" id="gdOpenPaperRevBtn" class="btn btn-outline btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>Revised Syllabus</span></button>` : ''}
+              <button type="button" id="gdStartPaperBtn" class="btn btn-emerald btn-sm">${pAtt ? `Retake Paper` : "Start Sample Paper"}</button>
+            </div>
+          </div>` : ''}
+        </div>
+      </details>`;
+  })();
   document.getElementById("gdStartQuizBtn")?.addEventListener("click", () => startTest(quizId));
   document.getElementById("gdOpenQuizRevBtn")?.addEventListener("click", () => openReport(quizId, null, "missed"));
+  document.getElementById("gdOpenQuizKeyBtn")?.addEventListener("click", () => openReport(quizId, null));
   document.getElementById("gdStartPaperBtn")?.addEventListener("click", () => startTest(paperId));
   document.getElementById("gdOpenPaperRevBtn")?.addEventListener("click", () => openReport(paperId, null, "missed"));
 }
 
 function renderDayDetailContent(d) {
+  if (currentClassId === "bcom_3rd_sem" && APP_DATA && APP_DATA.isBcom) {
+    renderBcomDayDetail(d);
+    return;
+  }
   if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10") && APP_DATA && APP_DATA.isGtse) {
     renderGtseDayDetail(d);
     return;
@@ -5107,60 +6394,23 @@ function renderDayDetailContent(d) {
     });
   });
 
-  // END-OF-DAY DAILY REVISION & EMBEDDED CUMULATIVE EXAM REVISION PLAN
+  // END-OF-DAY REVISION PROMPT ONLY (Actual revision content lives inside the Revision section)
   const revCard = document.getElementById("dayDetailRevisionCard");
-  const revObj = (APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || null;
-  if (revObj && d.type !== "exam_day") {
+  if (revCard && d.type !== "exam_day") {
     const revDone = Boolean(state.revisionsDone[`day_${d.day}`]);
-    const isCum = Boolean(revObj.isExamDayRevision || d.type === "exam");
-    const cumSubjects = Array.isArray(revObj.cumulativeSubjects) ? revObj.cumulativeSubjects : [];
-    const cumHtml = isCum && cumSubjects.length ? `
-      <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--blue-bd);">
-        <strong style="font-size:13px;color:var(--primary);">Cumulative Topics &amp; Questions Covered (${escHtml(revObj.coverageWindow || d.label)}):</strong>
-        <div class="stack-sm" style="margin-top:8px;">
-          ${cumSubjects.map(sb => `
-            <div>
-              <div style="font-size:13px;font-weight:800;color:var(--ink);">${escHtml(sb.subject)} <span style="font-weight:600;color:var(--muted);">(${sb.topicCount} topics · ${sb.pyqCount || 0} PYQs)</span></div>
-              <div class="rev-chip-grid">
-                ${(sb.topics || []).map(tpRef => `<button type="button" class="rev-chip" data-open-rev-topic="${escHtml(tpRef.id)}">${escHtml(tpRef.title)}</button>`).join("")}
-              </div>
-            </div>`).join("")}
-        </div>
-      </div>` : "";
+    const recMins = getRecommendedRevisionMins(d);
+    const allDayDone = totalCount > 0 && doneCount === totalCount;
     revCard.innerHTML = `
-      <div class="card" style="border-color:${revDone ? '#34d399' : (isCum ? '#f59e0b' : '#818cf8')};background:${revDone ? 'var(--emerald-bg)' : (isCum ? 'var(--amber-bg)' : 'var(--blue-bg)')};">
-        <div class="row-between" style="margin-bottom:8px;">
-          <div>
-            <span class="badge ${isCum ? 'b-amber' : 'b-indigo'}">${isCum ? "Embedded Same-Day Cumulative Exam Revision" : "Step Before Daily Quiz"}</span>
-            <h3 style="margin:6px 0 2px;font-size:clamp(16px, 4.2vw, 18.5px);font-weight:800;">🔁 ${escHtml(revObj.title)}</h3>
-          </div>
-          <label class="btn btn-sm ${revDone ? 'btn-green-soft' : 'btn-primary'}" style="cursor:pointer;">
-            <input type="checkbox" id="dayRevDoneCb" ${revDone ? "checked" : ""} style="margin:0;" />
-            ${revDone ? "Revision Completed ✓" : "Mark Revision Done"}
-          </label>
+      <div style="padding:14px 2px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : "Next Step After Day Plan"}</div>
+          <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink);">Now Start Revision</h3>
+          <div style="font-size:13px;color:var(--ink-2);">Recommended Revision Time for Day ${d.day}: <strong>${recMins} mins</strong>${revDone ? ' · <span style="color:var(--emerald);font-weight:700;">Completed ✓</span>' : ''}</div>
         </div>
-        <p style="margin:0 0 8px;font-size:clamp(14px, 3.6vw, 15.5px);color:var(--ink);font-weight:500;">${escHtml(revObj.summary)}</p>
-        ${cumHtml}
-        ${(revObj.keyConcepts && revObj.keyConcepts.length) ? `
-          <div style="margin:10px 0 8px;">
-            <strong style="font-size:13px;color:var(--primary);">Key Concepts &amp; Rules to Revise (${revObj.keyConcepts.length}):</strong>
-            <ul class="lesson-list math-font">${revObj.keyConcepts.map(c => `<li>${escHtml(c)}</li>`).join("")}</ul>
-          </div>` : ""}
-        ${(revObj.formulas && revObj.formulas.length) ? `
-          <div class="formula-box math-font">
-            <strong>Formulas &amp; High-Yield Shortcuts (${revObj.formulas.length}):</strong>
-            <ul style="margin:5px 0 0;padding-left:18px;">${revObj.formulas.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul>
-          </div>` : ""}
+        <button type="button" id="ampNowStartRevBtn" class="btn ${allDayDone ? 'btn-emerald' : 'btn-primary'}">${svgIco("repeat", "ui-ico-sm")}<span>Now Start Revision (${recMins} min)</span></button>
       </div>`;
-    document.getElementById("dayRevDoneCb").addEventListener("change", e => {
-      state.revisionsDone[`day_${d.day}`] = e.target.checked;
-      saveState();
-      renderDayDetailContent(d);
-    });
-    revCard.querySelectorAll("[data-open-rev-topic]").forEach(btn => {
-      btn.addEventListener("click", () => openTopicTheoryModal(btn.dataset.openRevTopic));
-    });
-  } else {
+    document.getElementById("ampNowStartRevBtn")?.addEventListener("click", () => openRevisionForDay(d.day, true));
+  } else if (revCard) {
     revCard.innerHTML = "";
   }
 
@@ -5189,34 +6439,64 @@ function renderDayDetailContent(d) {
     const attQ2 = quiz2Id ? state.attempts[quiz2Id] : null;
     const low1 = attQ1 && attQ1.score < 10;
     const low2 = attQ2 && attQ2.score < 10;
+    const q1Obj = getTestById(testId);
+    const q1Cnt = (q1Obj && Array.isArray(q1Obj.questions)) ? q1Obj.questions.length : (isExam ? 100 : 15);
+    const qCount = quiz2Id ? 2 : 1;
     testCard.innerHTML = `
-      <div class="hero">
-        <div class="row-between">
-          <div>
-            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fcd34d;">${isExam ? "9:00 PM – 10:30 PM · Cumulative Mock Exam" : (quiz2Id ? "2 Compulsory Daily Quizzes (UG)" : "Immediately After Daily Revision")}</span>
-            <h3 style="margin:6px 0 4px;font-size:18px;">${escHtml(d.quiz_title)}</h3>
-            <p style="margin:0;font-size:13.5px;color:#dbeafe;">
-              ${isExam
-                ? (attempt ? `Mock Exam Score: <strong>${attempt.score} / ${attempt.total} (${attempt.pct}%)</strong>` : "100 MCQs · Instant Score -> Answer Key -> Step-by-Step Explanations.")
-                : (attQ1 ? `Quiz 1: <strong>${attQ1.score}/${attQ1.total} (${attQ1.pct}%)</strong>${low1 ? " (Score < 10 — Retake recommended)" : ""}` : "15 Level-Calibrated PYQ & Topic MCQs · Instant Score -> Answer Key -> Explanations.")}
-              ${quiz2Id ? (attQ2 ? ` · Quiz 2: <strong>${attQ2.score}/${attQ2.total} (${attQ2.pct}%)</strong>${low2 ? " (Score < 10 — Retake)" : ""}` : " · Quiz 2 (Compulsory): 15 MCQs Pending") : ""}
-            </p>
+      <details class="quiz-folder">
+        <summary>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;">
+            <span style="color:var(--primary);display:inline-flex;flex-shrink:0;">${svgIco("folder")}</span>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px;font-weight:800;color:var(--ink);">Day ${d.day} ${isExam ? 'Mock Exam' : 'Quizzes'}</div>
+              <div style="font-size:12px;color:var(--muted);">${isExam ? '9:00 PM – 10:30 PM · Cumulative Mock Exam' : (quiz2Id ? '2 Compulsory Daily Quizzes (UG)' : 'Immediately After Daily Revision')}</div>
+            </div>
           </div>
-          <div class="row">
-            <button id="dayOpenReportBtn" class="btn btn-outline">${attempt ? "View Report" : "Answer Key"}</button>
-            <button id="dayStartTestBtn" class="btn ${(!isExam && low1) ? 'btn-rose-soft' : 'btn-amber'}">${attempt ? ((!isExam && low1) ? "🔄 Retake Quiz (< 10)" : (isExam ? "Retake 90-Min Exam" : "🔄 Retake Quiz 1")) : (isExam ? "Start 90-Min Exam" : (quiz2Id ? "Start Compulsory Quiz 1" : "Start Daily Quiz (15 Qs)"))}</button>
-            ${quiz2Id ? `<button id="dayStartQuiz2Btn" class="btn ${low2 ? 'btn-rose-soft' : 'btn-emerald'}">${attQ2 ? (low2 ? "🔄 Retake Quiz 2 (< 10)" : "🔄 Retake Quiz 2") : "Start Compulsory Quiz 2"}</button>` : ""}
-            ${quiz2Id && attQ2 ? `<button id="dayOpenReport2Btn" class="btn btn-outline">Quiz 2 Report</button>` : ""}
+          <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <span class="badge b-slate">${qCount} ${qCount === 1 ? (isExam ? 'Exam' : 'Quiz') : 'Quizzes'}</span>
+            <span class="badge b-blue">${isExam ? `${q1Cnt} Qs` : '15 Qs'}</span>
+            ${attempt ? `<span class="badge ${(!isExam && low1) ? 'b-rose-soft' : 'b-green-soft'}">${attempt.score}/${attempt.total}</span>` : `<span class="badge b-slate">Pending</span>`}
+            <span class="quiz-folder-cue"></span>
           </div>
+        </summary>
+        <div class="quiz-folder-body">
+          <div class="quiz-card">
+            <div style="min-width:0;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge b-blue">${isExam ? `${q1Cnt} MCQs · 90 Mins` : `${q1Cnt} Qs · 15 Mins`}</span>
+                ${attempt ? `<span class="badge ${(!isExam && low1) ? 'b-rose-soft' : 'b-green-soft'}">${attempt.score}/${attempt.total} (${attempt.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
+              </div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);">${escHtml(d.quiz_title || (isExam ? "Cumulative Mock Exam" : "Daily Quiz"))}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">${isExam ? "Instant Score → Answer Key → Explanations" : "15 Level-Calibrated PYQ & Topic MCQs"}</div>
+            </div>
+            <div class="quiz-card-actions">
+              <button id="dayOpenReportBtn" class="btn btn-outline btn-sm">${attempt ? "View Report" : "Answer Key"}</button>
+              <button id="dayStartTestBtn" class="btn ${(!isExam && low1) ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${attempt ? ((!isExam && low1) ? "Retake (< 10)" : (isExam ? "Retake Exam" : "Retake Quiz 1")) : (isExam ? "Start Exam" : (quiz2Id ? "Start Quiz 1" : "Start 15-Q Quiz"))}</button>
+            </div>
+          </div>
+          ${quiz2Id ? `
+          <div class="quiz-card">
+            <div style="min-width:0;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge b-blue">15 Qs · Compulsory</span>
+                ${attQ2 ? `<span class="badge ${low2 ? 'b-rose-soft' : 'b-green-soft'}">${attQ2.score}/${attQ2.total} (${attQ2.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
+              </div>
+              <div style="font-size:14px;font-weight:800;color:var(--ink);">Day ${d.day} Compulsory Quiz 2</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">15 MCQs · 15 Mins · PYQ-prioritized</div>
+            </div>
+            <div class="quiz-card-actions">
+              ${attQ2 ? `<button id="dayOpenReport2Btn" class="btn btn-outline btn-sm">Quiz 2 Report</button>` : `<button id="dayOpenKey2Btn" class="btn btn-outline btn-sm">Answer Key</button>`}
+              <button id="dayStartQuiz2Btn" class="btn ${low2 ? 'btn-rose-soft' : 'btn-emerald'} btn-sm">${attQ2 ? (low2 ? "Retake (< 10)" : "Retake Quiz 2") : "Start Quiz 2"}</button>
+            </div>
+          </div>` : ''}
         </div>
-      </div>`;
+      </details>`;
     document.getElementById("dayStartTestBtn").addEventListener("click", () => startTest(testId));
     document.getElementById("dayOpenReportBtn").addEventListener("click", () => openReport(testId));
-    if (quiz2Id && document.getElementById("dayStartQuiz2Btn")) {
-      document.getElementById("dayStartQuiz2Btn").addEventListener("click", () => startTest(quiz2Id));
-    }
-    if (quiz2Id && document.getElementById("dayOpenReport2Btn")) {
-      document.getElementById("dayOpenReport2Btn").addEventListener("click", () => openReport(quiz2Id));
+    if (quiz2Id) {
+      document.getElementById("dayStartQuiz2Btn")?.addEventListener("click", () => startTest(quiz2Id));
+      document.getElementById("dayOpenReport2Btn")?.addEventListener("click", () => openReport(quiz2Id));
+      document.getElementById("dayOpenKey2Btn")?.addEventListener("click", () => openReport(quiz2Id));
     }
     if (d.practice_papers) {
       const sampleList = Object.values(getSamplePapersDict());
@@ -5405,7 +6685,7 @@ function synthesizeSyllabusAiReply(question) {
   if (wantsDeep && best.example) {
     lines.push(`Step-by-Step Walkthrough (${best.example.label || "Example"}):`);
     lines.push(String(best.example.problem || ""));
-    (best.example.steps || []).forEach(st => lines.push(`• ${st}`));
+    normalizeStepsList(best.example.steps).forEach(st => lines.push(`• ${st}`));
   } else {
     lines.push(`Need a full worked breakdown? Just type "step by step ${best.title.replace(/^Chapter\s+\d+:\s*/i, "")}" and I will walk through it.`);
   }
@@ -5566,10 +6846,18 @@ function renderSavedDoubtsList() {
   }));
 }
 
-// --- TAB 3: DAILY REVISION PLAN ---
+// --- TAB 3: DAILY REVISION PLAN (ALL CLASSES WITH PER-DAY START/PAUSE/RESET TIMER) ---
 function renderRevisionTab() {
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10";
-  const revs = Object.values(APP_DATA.dailyRevisions || {}).sort((a, b) => a.day - b.day);
+  const isBcom = currentClassId === "bcom_3rd_sem";
+  const rawEntries = Object.entries(APP_DATA.dailyRevisions || {});
+  const revs = rawEntries.map(([k, val]) => {
+    const dm = String(k).match(/(\d+)/);
+    const dn = Number(val && val.day) || (dm ? Number(dm[1]) : 1);
+    const sch = (APP_DATA.schedule || []).find(s => Number(s.day) === dn) || {};
+    return Object.assign({ day: dn, label: sch.date || sch.label || `Day ${dn}`, quizId: sch.quizId || sch.exam_id || (isBcom ? `day_${dn}` : ""), samplePaperId: sch.sample_paper_id || "" }, val);
+  }).sort((a, b) => a.day - b.day);
+
   const doneCount = revs.filter(r => state.revisionsDone[`day_${r.day}`]).length;
   document.getElementById("revisionDoneBadge").textContent = `${doneCount} / ${revs.length} Done`;
   document.querySelectorAll("#revisionFilterBtns .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.rvf === state.revFilter));
@@ -5579,83 +6867,191 @@ function renderRevisionTab() {
     return state.revFilter === "all" || (state.revFilter === "done" ? done : !done);
   });
 
+  // Always select & mount a valid active day so Revision never opens blank
+  let selectedDay = Number(state.openRevDay) || 0;
+  if (!filtered.some(r => r.day === selectedDay)) {
+    const lastDay = Number(state.lastActiveDayNum) || 0;
+    if (lastDay && filtered.some(r => r.day === lastDay)) selectedDay = lastDay;
+    else {
+      const firstPending = filtered.find(r => !state.revisionsDone[`day_${r.day}`]);
+      selectedDay = firstPending ? firstPending.day : (filtered[0] ? filtered[0].day : 0);
+    }
+    state.openRevDay = selectedDay || null;
+  }
+
   const listEl = document.getElementById("revisionList");
-  if (isGtse) {
-    listEl.innerHTML = filtered.map(r => {
+  const dayPickerHtml = revs.length ? `
+    <div id="revDayPickerBar" class="rev-day-picker">
+      ${revs.map(r => {
+        const isSel = r.day === selectedDay;
+        const isD = Boolean(state.revisionsDone[`day_${r.day}`]);
+        return `<button type="button" data-rev-pick="${r.day}" class="pill-btn ${isSel ? 'active' : ''}">Day ${r.day}${isD ? ' ✓' : ''}</button>`;
+      }).join("")}
+    </div>` : "";
+
+  if (!filtered.length) {
+    listEl.innerHTML = dayPickerHtml + `<div style="padding:18px 4px;font-size:13.5px;color:var(--muted);text-align:center;">No revision days match this filter. Switch to <strong>All Days</strong> to view your full plan.</div>`;
+    listEl.querySelectorAll("[data-rev-pick]").forEach(b => b.addEventListener("click", () => {
+      state.revFilter = "all"; state.openRevDay = Number(b.dataset.revPick); renderRevisionTab();
+    }));
+    return;
+  }
+
+  const buildTimerBar = (dayNum, mins) => {
+    const isAct = activeRevTimer.day === dayNum && activeRevTimer.running;
+    const isPaused = activeRevTimer.day === dayNum && !activeRevTimer.running && activeRevTimer.remaining > 0 && activeRevTimer.remaining < activeRevTimer.total;
+    const disp = activeRevTimer.day === dayNum ? formatTime(activeRevTimer.remaining) : formatTime(mins * 60);
+    return `
+      <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="timer-chip">⏱ <span id="rev-timer-${dayNum}">${disp}</span></span>
+        <button type="button" data-rev-tstart="${dayNum}" data-rev-tmins="${mins}" class="btn btn-sm ${isAct ? 'btn-amber' : 'btn-primary'}">${isAct ? 'Pause' : (isPaused ? 'Resume' : 'Start Timer')}</button>
+        <button type="button" data-rev-treset="${dayNum}" data-rev-tmins="${mins}" class="btn btn-outline btn-sm">Reset</button>
+      </div>`;
+  };
+
+  if (isBcom) {
+    listEl.innerHTML = dayPickerHtml + filtered.map(r => {
+      const sch = (APP_DATA.schedule || []).find(s => Number(s.day) === Number(r.day)) || r;
+      const done = Boolean(state.revisionsDone[`day_${r.day}`]);
+      const mins = getRecommendedRevisionMins(sch);
+      const isOpen = Number(selectedDay) === Number(r.day);
+      const qAtt = r.quizId ? state.attempts[r.quizId] : null;
+      const pAtt = r.samplePaperId ? state.attempts[r.samplePaperId] : null;
+      return `
+        <details id="rev-day-${r.day}" class="syl-acc" ${isOpen ? "open" : ""}>
+          <summary style="cursor:pointer;list-style:none;">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;width:100%;">
+              <div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                  <span class="badge b-blue">Day ${r.day} · ${escHtml(r.date || r.label)}</span>
+                  <span class="badge b-amber">Recommended: ${mins} min</span>
+                  ${done ? '<span class="badge b-green-soft">Done ✓</span>' : ''}
+                </div>
+                <div style="font-size:15.5px;font-weight:800;color:var(--ink);">${escHtml(r.title || `Day ${r.day} Revision`)}</div>
+              </div>
+              <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" onclick="event.stopPropagation();" style="cursor:pointer;">
+                <input type="checkbox" data-rev-cb="day_${r.day}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Done ✓" : "Mark Done"}
+              </label>
+            </div>
+          </summary>
+          <div class="syl-body">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+              <div style="font-size:12.5px;color:var(--muted);">Revision Timer (Recommended: ${mins} mins)</div>
+              ${buildTimerBar(r.day, mins)}
+            </div>
+            ${(r.concepts || []).length ? `<div class="syl-section-block"><div class="syl-part-label">Assigned Units</div><div style="font-size:13.5px;font-weight:700;color:var(--ink);">${r.concepts.map(c => escHtml(c)).join(" · ")}</div></div>` : ""}
+            ${(r.keyTakeaways || []).length ? `<div class="syl-section-block"><div class="syl-part-label">Key Concepts &amp; Definitions</div><ul class="lesson-list" style="margin:0;">${r.keyTakeaways.map(x => `<li>${renderGtseMathHtml(x)}</li>`).join("")}</ul></div>` : ""}
+            ${(r.formulasAndTips || []).length ? `<div class="syl-section-block"><div class="syl-part-label">Formulas, Sections &amp; Exam Tips</div><ul class="lesson-list" style="margin:0;">${r.formulasAndTips.map(x => `<li>${renderGtseMathHtml(x)}</li>`).join("")}</ul></div>` : ""}
+            <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
+              <button type="button" data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">Open Day ${r.day} Plan</button>
+              <div class="row" style="gap:6px;flex-wrap:wrap;">
+                ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn btn-primary btn-sm">${qAtt ? `Retake Quiz (${qAtt.score}/${qAtt.total})` : 'Start Nightly Quiz'}</button>` : ""}
+                ${r.samplePaperId ? `<button type="button" data-rev-quiz="${escHtml(r.samplePaperId)}" class="btn btn-emerald btn-sm">${pAtt ? `Review Paper (${pAtt.score}/${pAtt.total})` : 'Start Sample Paper'}</button>` : ""}
+              </div>
+            </div>
+          </div>
+        </details>`;
+    }).join("");
+  } else if (isGtse) {
+    listEl.innerHTML = dayPickerHtml + filtered.map(r => {
       const d = (APP_DATA.schedule || []).find(x => Number(x.day) === Number(r.day)) || r;
       const done = Boolean(state.revisionsDone[`day_${r.day}`]);
+      const mins = getRecommendedRevisionMins(d);
+      const isOpen = Number(selectedDay) === Number(r.day);
       const qAtt = r.quizId ? state.attempts[r.quizId] : null;
       const qNeedsRetake = Boolean(qAtt && Number(qAtt.score) < 10);
       const pAtt = r.samplePaperId ? state.attempts[r.samplePaperId] : null;
       return `
-        <div class="card stack-sm" style="${done ? 'border-color:#34d399;background:var(--emerald-bg);' : (r.isExamDayRevision ? 'border-color:#f59e0b;background:var(--amber-bg);' : '')}">
-          <div class="row-between" style="flex-wrap:wrap;gap:8px;">
-            <div>
-              <div class="row" style="gap:6px;flex-wrap:wrap;">
-                <span class="badge ${r.isExamDayRevision ? 'b-amber' : 'b-blue'}">Day ${r.day} · ${escHtml(r.label)}</span>
-                <span class="badge b-indigo">${(d.modules || []).length ? `${(d.modules || []).length} Standalone Chapter Sheets` : "Final Exam Checklist"}</span>
+        <details id="rev-day-${r.day}" class="syl-acc" ${isOpen ? "open" : ""}>
+          <summary style="cursor:pointer;list-style:none;">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;width:100%;">
+              <div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                  <span class="badge ${r.isExamDayRevision ? 'b-amber' : 'b-blue'}">Day ${r.day} · ${escHtml(r.label)}</span>
+                  <span class="badge b-amber">Recommended: ${mins} min</span>
+                  ${done ? '<span class="badge b-green-soft">Done ✓</span>' : ''}
+                </div>
+                <div style="font-size:15.5px;font-weight:800;color:var(--ink);">${escHtml(r.title || "Day Revision Sheet")}</div>
               </div>
-              <h3 style="margin:6px 0 2px;font-size:16px;font-weight:800;color:var(--ink);">${escHtml(r.title || "Day Revision Sheet")}</h3>
-              <p style="margin:0;font-size:13px;color:var(--ink-2);">${escHtml(r.summary || "")}</p>
+              <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" onclick="event.stopPropagation();" style="cursor:pointer;">
+                <input type="checkbox" data-rev-cb="day_${r.day}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Done ✓" : "Mark Done"}
+              </label>
             </div>
-            <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
-              <input type="checkbox" data-rev-cb="day_${r.day}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Done ✓" : "Mark Done"}
-            </label>
-          </div>
-          <div>${renderGtseRevisionSheetHtml(d)}</div>
-          <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
-            <button type="button" data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Day ${r.day} Plan</span></button>
-            <div class="row" style="flex-wrap:wrap;gap:6px;">
-              ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake 15-Q Quiz (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start 15-Q Quiz (+4/-1)</span>`)}</button>` : ""}
-              ${r.samplePaperId ? `<button type="button" data-rev-quiz="${escHtml(r.samplePaperId)}" class="btn btn-emerald btn-sm">${svgIco("file", "ui-ico-sm")}<span>${pAtt ? `Retake GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"} (${pAtt.score}/${pAtt.total})` : `Start GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"}`}</span></button>` : ""}
+          </summary>
+          <div class="syl-body">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+              <div style="font-size:12.5px;color:var(--muted);">${escHtml(r.summary || `Recommended Revision Time: ${mins} mins`)}</div>
+              ${buildTimerBar(r.day, mins)}
+            </div>
+            <div>${renderGtseRevisionSheetHtml(d)}</div>
+            <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
+              <button type="button" data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Day ${r.day} Plan</span></button>
+              <div class="row" style="flex-wrap:wrap;gap:6px;">
+                ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake 15-Q Quiz (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start 15-Q Quiz (+4/-1)</span>`)}</button>` : ""}
+                ${r.samplePaperId ? `<button type="button" data-rev-quiz="${escHtml(r.samplePaperId)}" class="btn btn-emerald btn-sm">${svgIco("file", "ui-ico-sm")}<span>${pAtt ? `Retake GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"} (${pAtt.score}/${pAtt.total})` : `Start GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"}`}</span></button>` : ""}
+              </div>
             </div>
           </div>
-        </div>`;
+        </details>`;
     }).join("");
-    listEl.querySelectorAll("[data-rev-cb]").forEach(cb => cb.addEventListener("change", () => {
-      state.revisionsDone[cb.dataset.revCb] = cb.checked; saveState(); renderRevisionTab();
-    }));
-    listEl.querySelectorAll("[data-rev-open-day]").forEach(b => b.addEventListener("click", () => openDayDetail(Number(b.dataset.revOpenDay))));
-    listEl.querySelectorAll("[data-rev-quiz]").forEach(b => b.addEventListener("click", () => startTest(b.dataset.revQuiz)));
-    return;
+  } else {
+    listEl.innerHTML = dayPickerHtml + filtered.map(r => {
+      const d = (APP_DATA.schedule || []).find(x => Number(x.day) === Number(r.day)) || r;
+      const done = Boolean(state.revisionsDone[`day_${r.day}`]);
+      const mins = getRecommendedRevisionMins(d);
+      const isOpen = Number(selectedDay) === Number(r.day);
+      const qAtt = r.quizId ? state.attempts[r.quizId] : null;
+      const qAtt2 = r.quiz2Id ? state.attempts[r.quiz2Id] : null;
+      return `
+        <details id="rev-day-${r.day}" class="syl-acc" ${isOpen ? "open" : ""}>
+          <summary style="cursor:pointer;list-style:none;">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;width:100%;">
+              <div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                  <span class="badge ${r.isExamDayRevision ? 'b-amber' : 'b-blue'}">Day ${r.day}${r.isExamDayRevision ? ' · Cumulative Exam Rev' : ''}</span>
+                  <span class="badge b-amber">Recommended: ${mins} min</span>
+                  ${done ? '<span class="badge b-green-soft">Done ✓</span>' : ''}
+                </div>
+                <strong style="font-size:15px;">${escHtml(r.label)} — ${escHtml(r.title || "Daily Revision Plan")}</strong>
+              </div>
+              <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" onclick="event.stopPropagation();" style="cursor:pointer;">
+                <input type="checkbox" data-rev-cb="day_${r.day}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Done ✓" : "Mark Done"}
+              </label>
+            </div>
+          </summary>
+          <div class="syl-body">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+              <p style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);color:var(--ink-2);">${renderGtseMathHtml(r.summary || "")}</p>
+              ${buildTimerBar(r.day, mins)}
+            </div>
+            ${(r.keyConcepts && r.keyConcepts.length) ? `<div class="syl-section-block"><div class="syl-part-label">Key Concepts &amp; Rules (${r.keyConcepts.length})</div><ul class="lesson-list math-font gtse-math" style="margin:0;">${r.keyConcepts.map(c => `<li>${renderGtseMathHtml(c)}</li>`).join("")}</ul></div>` : ""}
+            ${(r.formulas && r.formulas.length) ? `<div class="syl-section-block"><div class="syl-part-label">Formulas &amp; Rules (${r.formulas.length})</div><ul class="lesson-list math-font gtse-math" style="margin:0;">${r.formulas.map(f => `<li>${renderGtseMathHtml(f)}</li>`).join("")}</ul></div>` : ""}
+            <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
+              <button data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">Open Day ${r.day} Study Room</button>
+              <div class="row">
+                ${r.quizId ? `<button data-rev-quiz="${r.quizId}" class="btn ${(qAtt && qAtt.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt ? `${r.quiz2Id ? 'Q1: ' : ''}${qAtt.score}/${qAtt.total}${qAtt.score < 10 ? ' (<10)' : ''} · Retake` : (r.quiz2Id ? "Take Compulsory Quiz 1" : "Finish Revision → Daily Quiz")}</button>` : ""}
+                ${r.quiz2Id ? `<button data-rev-quiz="${r.quiz2Id}" class="btn ${(qAtt2 && qAtt2.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt2 ? `Q2: ${qAtt2.score}/${qAtt2.total}${qAtt2.score < 10 ? ' (<10)' : ''} · Retake` : "Take Compulsory Quiz 2"}</button>` : ""}
+              </div>
+            </div>
+          </div>
+        </details>`;
+    }).join("");
   }
 
-  listEl.innerHTML = filtered.map(r => {
-    const done = Boolean(state.revisionsDone[`day_${r.day}`]);
-    const qAtt = r.quizId ? state.attempts[r.quizId] : null;
-    const qAtt2 = r.quiz2Id ? state.attempts[r.quiz2Id] : null;
-    return `
-      <div class="card stack-sm" style="${done ? 'border-color:#34d399;background:var(--emerald-bg);' : (r.isExamDayRevision ? 'border-color:#f59e0b;background:var(--amber-bg);' : '')}">
-        <div class="row-between">
-          <div class="row">
-            <span class="badge ${r.isExamDayRevision ? 'b-amber' : 'b-blue'}">Day ${r.day}${r.isExamDayRevision ? ' · Cumulative Exam Rev' : ''}</span>
-            <strong style="font-size:15px;">${escHtml(r.label)} — ${escHtml(r.title || "Daily Revision Plan")}</strong>
-          </div>
-          <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
-            <input type="checkbox" data-rev-cb="day_${r.day}" ${done ? "checked" : ""} style="margin:0;" />
-            ${done ? "Done ✓" : "Mark Done"}
-          </label>
-        </div>
-        <p style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);color:var(--ink-2);">${escHtml(r.summary)}</p>
-        ${(r.keyConcepts && r.keyConcepts.length) ? `
-          <ul class="lesson-list math-font" style="margin:0;">${r.keyConcepts.map(c => `<li>${escHtml(c)}</li>`).join("")}</ul>` : ""}
-        ${(r.formulas && r.formulas.length) ? `<div class="formula-box math-font"><strong>Formulas / Rules (${r.formulas.length}):</strong><ul style="margin:4px 0 0;padding-left:18px;">${r.formulas.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul></div>` : ""}
-        <div class="row-between" style="padding-top:6px;border-top:1px solid var(--border);">
-          <button data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">Open Day ${r.day} Study Room</button>
-          <div class="row">
-            ${r.quizId ? `<button data-rev-quiz="${r.quizId}" class="btn ${(qAtt && qAtt.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt ? `${r.quiz2Id ? 'Q1: ' : ''}${qAtt.score}/${qAtt.total}${qAtt.score < 10 ? ' (<10)' : ''} · 🔄 Retake` : (r.quiz2Id ? "Take Compulsory Quiz 1" : "Finish Revision → Daily Quiz")}</button>` : ""}
-            ${r.quiz2Id ? `<button data-rev-quiz="${r.quiz2Id}" class="btn ${(qAtt2 && qAtt2.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt2 ? `Q2: ${qAtt2.score}/${qAtt2.total}${qAtt2.score < 10 ? ' (<10)' : ''} · 🔄 Retake` : "Take Compulsory Quiz 2"}</button>` : ""}
-          </div>
-        </div>
-      </div>`;
-  }).join("");
-
+  listEl.querySelectorAll("[data-rev-pick]").forEach(b => b.addEventListener("click", () => {
+    const dn = Number(b.dataset.revPick);
+    state.revFilter = "all";
+    state.openRevDay = dn;
+    renderRevisionTab();
+    document.getElementById(`rev-day-${dn}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
   listEl.querySelectorAll("[data-rev-cb]").forEach(cb => cb.addEventListener("change", () => {
-    state.revisionsDone[cb.dataset.revCb] = cb.checked;
-    saveState(); renderRevisionTab();
+    state.revisionsDone[cb.dataset.revCb] = cb.checked; saveState(); renderRevisionTab();
   }));
   listEl.querySelectorAll("[data-rev-open-day]").forEach(b => b.addEventListener("click", () => openDayDetail(Number(b.dataset.revOpenDay))));
   listEl.querySelectorAll("[data-rev-quiz]").forEach(b => b.addEventListener("click", () => startTest(b.dataset.revQuiz)));
+  listEl.querySelectorAll("[data-rev-tstart]").forEach(b => b.addEventListener("click", () => startOrResumeRevTimer(Number(b.dataset.revTstart), Number(b.dataset.revTmins), false)));
+  listEl.querySelectorAll("[data-rev-treset]").forEach(b => b.addEventListener("click", () => resetRevTimer(Number(b.dataset.revTreset), Number(b.dataset.revTmins))));
 }
 
 // --- TAB 4: QUIZZES & TAB 5: FULL EXAMS ---
@@ -5821,14 +7217,19 @@ function buildDistinctRetakeTest(baseTest) {
 function renderQuizzes() {
   const quizzes = getAllQuizzesList();
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10";
-  document.getElementById("quizzesPageTitle").textContent = isGtse
+  const isBcom = currentClassId === "bcom_3rd_sem";
+  document.getElementById("quizzesPageTitle").textContent = isBcom
+    ? `B.Com 3rd Sem — 15-Day Nightly Quizzes (Isha – 10:15 PM)`
+    : (isGtse
     ? `GTSE Daily 15-Question Quizzes (${quizzes.length} Total · +4 / -1 Marking)`
     : (currentClassId === "ug"
     ? `UG Daily Compulsory Quizzes (${quizzes.length} Total · 2/Day)`
-    : `Level-Calibrated Daily Quizzes (${quizzes.length})`);
+    : `Level-Calibrated Daily Quizzes (${quizzes.length})`));
   const subEl = document.getElementById("quizzesPageSub");
   if (subEl) {
-    subEl.textContent = isGtse
+    subEl.textContent = isBcom
+      ? "Dec 21 – Jan 4 Namaz Study Plan: 225 MCQs (15 MCQs/Day × 15 Days) across all 5 subjects (50-MCQ Master Bank + Paper 5 Z030301). Zero negative marking."
+      : (isGtse
       ? "Dec 22 (Evening) – Dec 26 compressed sprint: Each 15-Q quiz automatically opens a full-window Revision & Revised Syllabus view on submission."
       : (currentClassId === "ug"
       ? "UG Study Plan: 2 compulsory 15-MCQ quizzes every day across Dec 2 – Dec 16 (30 quizzes total, PYQ-prioritized)."
@@ -5836,38 +7237,99 @@ function renderQuizzes() {
       ? `${currentClassId === "class9_hindi" ? "कक्षा 9" : "कक्षा 8"} (हिंदी माध्यम) · Dec 10–17 पाठ्यक्रम व Dec 18 सैंपल पेपर विशेष क्विज़ (PYQs प्राथमिकता) · 10 से कम अंक पर नया Retake सेट।`
       : (currentClassId === "class8"
       ? "11-day daily quizzes calibrated to your level (PYQs prioritized first). Score < 10 unlocks a fresh Retake set."
-      : "15-day daily quizzes calibrated to your level (PYQs prioritized first). Score < 10 unlocks a fresh Retake set.")));
+      : "15-day daily quizzes calibrated to your level (PYQs prioritized first). Score < 10 unlocks a fresh Retake set."))));
   }
   const grid = document.getElementById("quizzesGrid");
-  grid.innerHTML = quizzes.map(qz => {
-    const att = state.attempts[qz.id];
-    const isNeg = isGtse || (Number(qz.negMarks) || 0) > 0;
-    const lowScore = Boolean(att && Number(att.score) < 10);
-    const scoreBadgeText = att ? `${att.score}/${att.total}${isNeg ? ' M' : ''} (${att.pct}%)${lowScore ? ' · Retake Required' : ' · Passed ✓'}` : "";
+  const folderMap = new Map();
+  quizzes.forEach(qz => {
+    const key = qz.is_custom ? "custom" : `day_${Number(qz.day) || 0}`;
+    if (!folderMap.has(key)) {
+      folderMap.set(key, {
+        key,
+        day: qz.is_custom ? 9999 : (Number(qz.day) || 0),
+        title: qz.is_custom ? "Custom Practice Quizzes" : `Day ${qz.day}${qz.date ? " · " + qz.date : ""}`,
+        items: []
+      });
+    }
+    folderMap.get(key).items.push(qz);
+  });
+  const folders = Array.from(folderMap.values()).sort((a, b) => a.day - b.day);
+  let openKey = state.openQuizDay ? `day_${Number(state.openQuizDay)}` : "";
+  if (!folders.some(f => f.key === openKey)) {
+    const lastKey = state.lastActiveDayNum ? `day_${Number(state.lastActiveDayNum)}` : "";
+    if (folders.some(f => f.key === lastKey)) openKey = lastKey;
+    else {
+      const firstPend = folders.find(f => f.items.some(q => !state.attempts[q.id]));
+      openKey = firstPend ? firstPend.key : (folders[0] ? folders[0].key : "");
+    }
+  }
+
+  grid.innerHTML = folders.map(folder => {
+    const doneCnt = folder.items.filter(q => Boolean(state.attempts[q.id])).length;
+    const totalCnt = folder.items.length;
+    const qPerQuiz = (folder.items[0] && Array.isArray(folder.items[0].questions)) ? folder.items[0].questions.length : 15;
+    const allDone = doneCnt === totalCnt && totalCnt > 0;
+    const isOpen = folder.key === openKey;
     return `
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;${lowScore ? 'border-color:var(--rose-bd);background:var(--rose-bg);' : ''}">
-        <div>
-          <div class="row-between" style="margin-bottom:8px;">
-            <span class="badge b-blue">${qz.is_custom ? 'Custom Quiz' : `Day ${qz.day} · ${escHtml(qz.date)}`}</span>
-            ${qz.compulsory ? `<span class="badge b-amber">${isNeg ? '+4 / -1' : 'Compulsory'}</span>` : ""}
-            ${att ? `<span class="badge ${lowScore ? 'b-rose-soft' : 'b-green-soft'}">${scoreBadgeText}</span>` : `<span class="badge b-slate">Pending</span>`}
+      <details class="quiz-folder" data-qfolder="${escHtml(folder.key)}" ${isOpen ? "open" : ""}>
+        <summary>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 180px;">
+            <span style="color:var(--primary);display:inline-flex;flex-shrink:0;">${svgIco("folder")}</span>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;">${escHtml(folder.title)}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${doneCnt}/${totalCnt} completed</div>
+            </div>
           </div>
-          <h3 style="margin:0;font-size:clamp(15.5px, 4vw, 17px);font-weight:800;">${escHtml(qz.title)}</h3>
-          <p style="margin:6px 0;font-size:clamp(13px, 3.5vw, 14px);color:var(--muted);">${escHtml(qz.scope)}</p>
-          <div style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${(qz.questions || []).length} MCQs · ${qz.duration_mins || 15} Mins${isNeg ? ' · +4 Correct / -1 Wrong' : ''}</div>
-          ${lowScore ? `<div style="margin-top:6px;font-size:12.5px;font-weight:700;color:var(--rose);display:flex;align-items:center;gap:5px;">${svgIco("alert", "ui-ico-sm")}<span>Retake Required (Score &lt; 10 Marks) — Next attempt loads 15 fresh same-level questions!</span></div>` : ""}
+          <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <span class="badge b-slate">${totalCnt} ${totalCnt === 1 ? "Quiz" : "Quizzes"}</span>
+            <span class="badge b-blue">${qPerQuiz} Qs</span>
+            <span class="badge ${allDone ? 'b-green-soft' : 'b-slate'}">${allDone ? 'Done ✓' : `${doneCnt}/${totalCnt}`}</span>
+            <span class="quiz-folder-cue"></span>
+          </div>
+        </summary>
+        <div class="quiz-folder-body">
+          ${folder.items.map(qz => {
+            const att = state.attempts[qz.id];
+            const isNeg = isGtse || (Number(qz.negMarks) || 0) > 0;
+            const lowScore = Boolean(att && Number(att.score) < 10);
+            const scoreBadgeText = att ? `${att.score}/${att.total}${isNeg ? ' M' : ''} (${att.pct}%)${lowScore ? ' · Retake' : ' · Passed ✓'}` : "";
+            return `
+              <div class="quiz-card">
+                <div style="min-width:0;">
+                  <div class="row" style="margin-bottom:6px;gap:5px;flex-wrap:wrap;align-items:center;">
+                    <span class="badge b-blue">${(qz.questions || []).length} Qs</span>
+                    ${qz.compulsory ? `<span class="badge b-amber">${isNeg ? '+4 / -1' : 'Compulsory'}</span>` : ""}
+                    ${att ? `<span class="badge ${lowScore ? 'b-rose-soft' : 'b-green-soft'}">${scoreBadgeText}</span>` : `<span class="badge b-slate">Pending</span>`}
+                  </div>
+                  <h3 style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;">${escHtml(qz.title)}</h3>
+                  <p style="margin:5px 0;font-size:clamp(12px, 3.2vw, 13px);color:var(--muted);line-height:1.45;overflow-wrap:anywhere;">${escHtml(qz.scope)}</p>
+                  <div style="font-size:12px;font-weight:600;color:var(--ink-2);">${(qz.questions || []).length} MCQs · ${qz.duration_mins || 15} Mins${isNeg ? ' · +4 / -1' : ''}</div>
+                  ${lowScore ? `<div style="margin-top:5px;font-size:11.5px;font-weight:700;color:var(--rose);display:flex;align-items:flex-start;gap:4px;">${svgIco("alert", "ui-ico-sm")}<span>Score &lt; 10 — Retake loads 15 fresh questions.</span></div>` : ""}
+                </div>
+                <div class="quiz-card-actions">
+                  <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? (isGtse ? `${svgIco("repeat", "ui-ico-sm")}<span>Report &amp; Rev</span>` : "View Report") : "Answer Key"}</button>
+                  <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")}</button>
+                </div>
+              </div>`;
+          }).join("")}
         </div>
-        <div class="row-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap;">
-          <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? (isGtse ? `${svgIco("repeat", "ui-ico-sm")}<span>Revised Syllabus &amp; Report</span>` : "View Report") : "Answer Key"}</button>
-          <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")}</button>
-        </div>
-      </div>`;
+      </details>`;
   }).join("");
+  grid.querySelectorAll("[data-qfolder]").forEach(det => det.addEventListener("toggle", () => {
+    if (det.open) {
+      const m = String(det.dataset.qfolder || "").match(/^day_(\d+)$/);
+      if (m) state.openQuizDay = Number(m[1]);
+    }
+  }));
   grid.querySelectorAll(".start-test-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.start)));
   grid.querySelectorAll(".preview-key-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.preview, null)));
 }
 
 function renderExams() {
+  if (currentClassId === "bcom_3rd_sem" && APP_DATA && APP_DATA.isBcom) {
+    renderBcomExamsTab();
+    return;
+  }
   const exams = Object.values(APP_DATA.full_exams || {}).sort((a, b) => {
     const order = { exam1: 1, exam2: 2, exam3: 3 };
     const oa = order[a.id] ?? 99;
@@ -5987,6 +7449,10 @@ function renderExams() {
 function startTest(testId) {
   const baseTest = getTestById(testId);
   if (!baseTest) return;
+  if (baseTest.is_descriptive) {
+    openBcomDescriptivePaper(testId, false, false);
+    return;
+  }
   const test = (!baseTest.is_full_exam && Boolean(state.attempts[testId])) ? buildDistinctRetakeTest(baseTest) : baseTest;
   stopTimer(); stopTopicTimer();
   state.runner = {
@@ -6329,6 +7795,11 @@ function renderRevisedSyllabusCard(test, attempt) {
 
 function openReport(testId, attemptIdxOpt = null, initialFilterOpt = null) {
   stopTimer(); stopTopicTimer();
+  const baseDesc = getTestById(testId);
+  if (baseDesc && baseDesc.is_descriptive) {
+    openBcomDescriptivePaper(testId, true, true);
+    return;
+  }
   const attemptMeta = state.attempts[testId] || null;
   const hist = getTestAttemptHistoryList(attemptMeta);
   const resolvedIdx = (typeof attemptIdxOpt === "number" && attemptIdxOpt >= 0 && attemptIdxOpt < hist.length)
@@ -6552,7 +8023,7 @@ const _openedTryDayKeys = new Set();
 const _selectedAttemptHistoryIdx = {};
 
 function isTargetReportClass(cid = currentClassId) {
-  return cid === "class8" || cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "class10" || cid === "ug";
+  return cid === "class8" || cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "bcom_3rd_sem" || cid === "class10" || cid === "ug";
 }
 
 function formatReportShortDate(rawDate, dayNum, classId) {
@@ -6566,6 +8037,7 @@ function formatReportShortDate(rawDate, dayNum, classId) {
   const monM = s.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})/i);
   if (monM) return `${monM[1].slice(0, 3)} ${Number(monM[2])}`;
   if (Number(dayNum) >= 1 && Number(dayNum) < 900) {
+    if (classId === "bcom_3rd_sem") return Number(dayNum) <= 11 ? `Dec ${20 + Number(dayNum)}` : `Jan ${Number(dayNum) - 11}`;
     if (classId === "gtse_class8" || classId === "gtse_class10") return `Dec ${21 + Number(dayNum)}`;
     const startCal = classId === "class8" ? 6 : (classId === "class8_hindi" || classId === "class9_hindi") ? 10 : 2;
     return `Dec ${startCal + Number(dayNum) - 1}`;
@@ -6738,7 +8210,9 @@ function renderReportsDashboard() {
               }).join("")}
             </div>` : "";
 
-          const qSeqHtml = isExp && orderedQs.length ? `
+          const qSeqHtml = isExp && orderedQs.length ? (a.is_descriptive
+            ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--gold-bg);border:1px solid var(--gold-bd);font-size:12px;color:var(--ink);">Descriptive Paper evaluated 100% offline: <strong>${activeAttempt.score}/${activeAttempt.total} (${activeAttempt.pct}%)</strong> · Tap <strong>Open Report</strong> to inspect keyword/heading/word-limit rubric feedback &amp; model answers.</div>`
+            : `
             <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:5px;">
               <div style="font-size:11.5px;font-weight:800;color:var(--primary);">Questions in Canonical Sequence — ${activeIdx === finalIdx ? `Attempt ${activeIdx + 1} (Final)` : `Attempt ${activeIdx + 1}`}:</div>
               ${orderedQs.map(({ q, qi }) => {
@@ -6761,7 +8235,7 @@ function renderReportsDashboard() {
                     </div>
                   </div>`;
               }).join("")}
-            </div>` : "";
+            </div>`) : "";
 
           return `
             <div style="padding:9px 11px;border:1px solid ${lowScore ? 'var(--rose-bd)' : 'var(--border)'};border-radius:12px;background:${lowScore ? 'var(--rose-bg)' : 'var(--surface)'};">
@@ -6989,7 +8463,21 @@ function renderTryTheseReport() {
           const finalTs = (state.showTryHistory && (rawHist[rawHist.length - 1]?.timestamp || r.updatedAt))
             ? ` · ${new Date(rawHist[rawHist.length - 1]?.timestamp || r.updatedAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}` : "";
 
-          const firstFinalSummaryHtml = `
+          const firstFinalSummaryHtml = r.isDescriptive ? `
+            <div class="try-hist-summary">
+              <div style="padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--border);">
+                <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">First Attempt${escHtml(firstTs)}</div>
+                <div style="font-weight:700;color:var(--ink);">${r.firstScore != null ? r.firstScore : 0} / ${r.maxMarks || 7} Marks (Offline)</div>
+              </div>
+              <div style="padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid ${isRight ? 'var(--emerald-bd)' : 'var(--gold-bd)'};">
+                <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">Final Attempt${escHtml(finalTs)}</div>
+                <div style="font-weight:700;color:${isRight ? 'var(--emerald)' : 'var(--amber)'};">${r.finalScore != null ? r.finalScore : 0} / ${r.maxMarks || 7} Marks · ${isRight ? 'Pass (≥50%)' : 'Revise'}</div>
+              </div>
+              <div style="padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--gold-bd);display:flex;flex-direction:column;justify-content:center;">
+                <div style="font-size:11px;font-weight:800;color:var(--amber);text-transform:uppercase;margin-bottom:2px;">Total Attempts</div>
+                <div style="font-size:15px;font-weight:800;color:var(--ink);">${Number(r.attemptCount) || rawHist.length} ${(Number(r.attemptCount) || rawHist.length) === 1 ? "Attempt" : "Attempts"}</div>
+              </div>
+            </div>` : `
             <div class="try-hist-summary">
               <div style="padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--border);">
                 <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">First Attempt${escHtml(firstTs)}</div>
@@ -7223,6 +8711,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!state.runner) return;
     state.runner.paused = !state.runner.paused;
     document.getElementById("pauseTimerBtn").textContent = state.runner.paused ? "Resume" : "Pause";
+  });
+  document.getElementById("resetRunnerTimerBtn")?.addEventListener("click", () => {
+    if (!state.runner) return;
+    state.runner.remainingSecs = state.runner.totalSecs;
+    state.runner.paused = false;
+    document.getElementById("pauseTimerBtn").textContent = "Pause";
+    const td = document.getElementById("timerDisplay");
+    if (td) td.textContent = formatTime(state.runner.remainingSecs);
   });
   document.getElementById("markReviewBtn").addEventListener("click", () => {
     if (!state.runner) return;
@@ -8941,8 +10437,15 @@ const REMOTE_CLASS8_HINDI_PREFIX = "hi8__";
 const REMOTE_CLASS9_HINDI_PREFIX = "hi9__";
 const REMOTE_GTSE8_PREFIX = "gtse8__";
 const REMOTE_GTSE10_PREFIX = "gtse10__";
+const REMOTE_BCOM3_PREFIX = "bcom3__";
 function encodeRemoteClassAndChild(localClassId, localChildId) {
   const sid = String(localChildId || "");
+  if (localClassId === "bcom_3rd_sem") {
+    return {
+      remoteClassId: "ug",
+      remoteChildId: sid.startsWith(REMOTE_BCOM3_PREFIX) ? sid : (REMOTE_BCOM3_PREFIX + sid)
+    };
+  }
   if (localClassId === "class8_hindi") {
     return {
       remoteClassId: "class8",
@@ -8993,6 +10496,12 @@ function decodeRemoteClassAndChild(remoteClassId, remoteChildId, progressDataOpt
     return {
       localClassId: "gtse_class10",
       localChildId: rid.startsWith(REMOTE_GTSE10_PREFIX) ? rid.slice(REMOTE_GTSE10_PREFIX.length) : rid
+    };
+  }
+  if (remoteClassId === "ug" && (rid.startsWith(REMOTE_BCOM3_PREFIX) || (progressDataOpt && progressDataOpt.__ampClassId === "bcom_3rd_sem"))) {
+    return {
+      localClassId: "bcom_3rd_sem",
+      localChildId: rid.startsWith(REMOTE_BCOM3_PREFIX) ? rid.slice(REMOTE_BCOM3_PREFIX.length) : rid
     };
   }
   return { localClassId: remoteClassId, localChildId: rid };
@@ -9052,7 +10561,7 @@ function applyCloudRecordsToLocal(children, reports, uid = null) {
     : [];
 
   // Ensure any deleted profiles are cleanly purged locally
-  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "class10", "ug"].forEach(cid => {
+  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
     const localList = getProfiles(cid);
     const activeFiltered = localList.filter(p => {
       if (!p || !p.id) return false;
@@ -9220,7 +10729,7 @@ async function syncAllToCloud(isAuto = false) {
   const childRows = [];
   const reportRows = [];
   const nowIso = new Date().toISOString();
-  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "class10", "ug"].forEach(cid => {
+  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
     getProfiles(cid).forEach(p => {
       if (!p || !p.id || getProfileDeletedAt(meta, cid, p.id) > 0) return;
       const enc = encodeRemoteClassAndChild(cid, p.id);
@@ -9229,7 +10738,7 @@ async function syncAllToCloud(isAuto = false) {
         const raw = localStorage.getItem(getProfileKey(cid, p.id));
         if (raw) {
           const parsedPayload = JSON.parse(raw);
-          if ((cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10") && parsedPayload && typeof parsedPayload === "object") {
+          if ((cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "bcom_3rd_sem") && parsedPayload && typeof parsedPayload === "object") {
             parsedPayload.__ampClassId = cid;
           }
           reportRows.push({
@@ -9509,5 +11018,10 @@ function initCloudAutoSyncScheduler() {
   setTimeout(handleOnlineOrResume, 1200);
 }
 </script>
+  <!-- Dedicated B.Com Descriptive Paper Runner Overlay (100% Offline Rubric Grader) -->
+  <div id="bcomDescOverlay" class="hidden no-print" style="position:fixed;inset:0;z-index:94;background:var(--bg);overflow-y:auto;padding:12px 14px 40px;">
+    <div id="bcomDescInner" class="container stack-sm" style="max-width:920px;margin:0 auto;"></div>
+  </div>
+
 </body>
 </html>

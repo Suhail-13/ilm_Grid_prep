@@ -60,7 +60,7 @@ jobs:
 
       - name: Verify Offline Class Data Assets
         run: |
-          for f in class8_data.js class8_hindi_data.js class9_hindi_data.js gtse_class8_data.js gtse_class10_data.js class10_data.js ug_data.js; do
+          for f in class8_data.js class8_hindi_data.js class9_hindi_data.js gtse_class8_data.js gtse_class10_data.js bcom_3rd_sem_data.js class10_data.js ug_data.js; do
             if [ ! -s "app/src/main/assets/data/$f" ]; then
               echo "Missing or empty asset: app/src/main/assets/data/$f"
               exit 1
@@ -124,8 +124,8 @@ jobs:
               TAG="v${VERSION_NAME}"
               TITLE="v${VERSION_NAME}"
             else
-              TAG="v2.0-b2"
-              TITLE="v2.0 (Build 2)"
+              TAG="v2.0-b3"
+              TITLE="v2.0 (Build 3)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"

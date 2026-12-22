@@ -41,6 +41,7 @@ jobs:
           if (-not (Test-Path "desktop/assets/data/class9_hindi_data.js") -or ((Get-Item "desktop/assets/data/class9_hindi_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/class9_hindi_data.js" }
           if (-not (Test-Path "desktop/assets/data/gtse_class8_data.js") -or ((Get-Item "desktop/assets/data/gtse_class8_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/gtse_class8_data.js" }
           if (-not (Test-Path "desktop/assets/data/gtse_class10_data.js") -or ((Get-Item "desktop/assets/data/gtse_class10_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/gtse_class10_data.js" }
+          if (-not (Test-Path "desktop/assets/data/bcom_3rd_sem_data.js") -or ((Get-Item "desktop/assets/data/bcom_3rd_sem_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/bcom_3rd_sem_data.js" }
           if (-not (Test-Path "desktop/node_modules/electron/dist/ffmpeg.dll")) { throw "Missing Electron ffmpeg.dll runtime dependency" }
           $exe = "desktop/dist/ilm-Grid-prep-Desktop.exe"
           if (-not (Test-Path $exe)) { throw "Missing $exe" }
@@ -57,13 +58,13 @@ jobs:
         shell: bash
         run: |
           VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'2.0.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
-          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||2)")
+          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||3)")
           if [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ]; then
             TAG="v${VERSION_NAME}-b${VERSION_CODE}-win"
             TITLE="ilm Grid prep Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
           else
-            TAG="v2.0-b2-win"
-            TITLE="ilm Grid prep Desktop v2.0 (Build 2)"
+            TAG="v2.0-b3-win"
+            TITLE="ilm Grid prep Desktop v2.0 (Build 3)"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"
