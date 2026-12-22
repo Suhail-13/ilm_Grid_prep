@@ -6,7 +6,7 @@
   "description": "ilm Grid prep — Offline Study Companion (AMP & GTSE)",
   "main": "main.js",
   "scripts": {
-    "prepare:assets": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('assets',{recursive:true,force:true});fs.cpSync(p.join('..','app','src','main','assets'),'assets',{recursive:true});\"",
+    "prepare:assets": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('assets',{recursive:true,force:true});fs.cpSync(p.join('..','app','src','main','assets'),'assets',{recursive:true});const sp=p.join('..','sample_papers_hindi','sample_papers_apm','class_9'),dst=p.join('assets','sample_papers','class9_hindi');if(fs.existsSync(sp)){fs.mkdirSync(dst,{recursive:true});for(const yr of ['2023','2024','2025']){const f=p.join(sp,'AMP NTS '+yr+' School - 9th Paper (Hindi).pdf');if(fs.existsSync(f))fs.copyFileSync(f,p.join(dst,'amp_nts_'+yr+'_class9_hindi.pdf'));}}\"",
     "start": "npm run prepare:assets && electron .",
     "build:win": "npm run prepare:assets && electron-builder --win portable"
   },

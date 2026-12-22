@@ -45,9 +45,22 @@ jobs:
             printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > app/release-key.jks
           fi
 
+      - name: Stage Class 9 Hindi PDF Papers from Source Folder (Build-Time Only)
+        run: |
+          SRC_DIR="sample_papers_hindi/sample_papers_apm/class_9"
+          DST_DIR="app/src/main/assets/sample_papers/class9_hindi"
+          if [ -d "$SRC_DIR" ]; then
+            mkdir -p "$DST_DIR"
+            for yr in 2023 2024 2025; do
+              if [ -f "$SRC_DIR/AMP NTS ${yr} School - 9th Paper (Hindi).pdf" ]; then
+                cp -f "$SRC_DIR/AMP NTS ${yr} School - 9th Paper (Hindi).pdf" "$DST_DIR/amp_nts_${yr}_class9_hindi.pdf"
+              fi
+            done
+          fi
+
       - name: Verify Offline Class Data Assets
         run: |
-          for f in class8_data.js class8_hindi_data.js gtse_class8_data.js gtse_class10_data.js class10_data.js ug_data.js; do
+          for f in class8_data.js class8_hindi_data.js class9_hindi_data.js gtse_class8_data.js gtse_class10_data.js class10_data.js ug_data.js; do
             if [ ! -s "app/src/main/assets/data/$f" ]; then
               echo "Missing or empty asset: app/src/main/assets/data/$f"
               exit 1

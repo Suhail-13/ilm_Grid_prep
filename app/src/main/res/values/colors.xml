@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FAF7F0</color>
+    <color name="ic_launcher_background">#FAF7EE</color>
     <color name="brand_gold">#C59B38</color>
     <color name="brand_teal">#1D4ED8</color>
     <color name="brand_ivory">#FFFFFF</color>

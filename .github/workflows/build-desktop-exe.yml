@@ -6,6 +6,7 @@ on:
     paths:
       - 'desktop/**'
       - 'app/src/main/assets/**'
+      - 'sample_papers_hindi/sample_papers_apm/class_9/**'
       - '.github/workflows/build-desktop-exe.yml'
   workflow_dispatch:
 
@@ -37,6 +38,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path "desktop/assets/data/class8_hindi_data.js") -or ((Get-Item "desktop/assets/data/class8_hindi_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/class8_hindi_data.js" }
+          if (-not (Test-Path "desktop/assets/data/class9_hindi_data.js") -or ((Get-Item "desktop/assets/data/class9_hindi_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/class9_hindi_data.js" }
           if (-not (Test-Path "desktop/assets/data/gtse_class8_data.js") -or ((Get-Item "desktop/assets/data/gtse_class8_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/gtse_class8_data.js" }
           if (-not (Test-Path "desktop/assets/data/gtse_class10_data.js") -or ((Get-Item "desktop/assets/data/gtse_class10_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/gtse_class10_data.js" }
           if (-not (Test-Path "desktop/node_modules/electron/dist/ffmpeg.dll")) { throw "Missing Electron ffmpeg.dll runtime dependency" }
