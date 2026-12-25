@@ -14,7 +14,7 @@ if (-not (Test-Path $manifestSrc))  { throw "Missing MSIX manifest template: $ma
 if (-not (Test-Path $assetsSrc))    { throw "Missing MSIX visual assets folder: $assetsSrc" }
 
 $pkg = Get-Content -Path $pkgJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$msixCfg = $pkg.build.msix
+$msixCfg = if ($pkg.msix) { $pkg.msix } elseif ($pkg.build -and $pkg.build.msix) { $pkg.build.msix } else { $null }
 $artifactName = if ($msixCfg -and $msixCfg.artifactName) { [string]$msixCfg.artifactName } else { "ilm-Grid-prep-Desktop.msix" }
 if (-not $artifactName.EndsWith(".msix")) {
   throw "artifactName must end with .msix, got: $artifactName"
@@ -88,11 +88,12 @@ Write-Host "Using makeappx.exe: $makeAppx"
 $makePri = Find-WinSdkTool "makepri.exe"
 if ($makePri) {
   Write-Host "Using makepri.exe: $makePri"
-  $priCfg = Join-Path $priStageDir "priconfig.xml"
+  $priCfg = Join-Path $desktopDir "dist\priconfig.xml"
   & $makePri createconfig /cf $priCfg /dq en-US /pv 10.0.0 /o
   if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed with exit code $LASTEXITCODE" }
   & $makePri new /pr $priStageDir /cf $priCfg /mn (Join-Path $priStageDir "AppxManifest.xml") /of (Join-Path $stageDir "resources.pri") /in $expectedName /o
   if ($LASTEXITCODE -ne 0) { throw "makepri new failed with exit code $LASTEXITCODE" }
+  Remove-Item -Force $priCfg -ErrorAction SilentlyContinue
 } else {
   Write-Warning "makepri.exe not found; packing base visual assets without resources.pri."
 }

@@ -42,21 +42,21 @@
       ],
       "icon": "icon.ico",
       "signAndEditExecutable": false
-    },
-    "msix": {
-      "identityName": "TechieVerse.ilmGridprep",
-      "publisher": "CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D",
-      "publisherDisplayName": "Techie Verse",
-      "packageFamilyName": "TechieVerse.ilmGridprep_wgwt8jwptxg1t",
-      "displayName": "ilm Grid prep",
-      "applicationId": "App",
-      "backgroundColor": "#FFFFFF",
-      "version": "2.0.3.0",
-      "minVersion": "10.0.17763.0",
-      "maxVersionTested": "10.0.22621.0",
-      "assetsDir": "msix/Assets",
-      "manifest": "msix/AppxManifest.xml",
-      "artifactName": "ilm-Grid-prep-Desktop.msix"
     }
+  },
+  "msix": {
+    "identityName": "TechieVerse.ilmGridprep",
+    "publisher": "CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D",
+    "publisherDisplayName": "Techie Verse",
+    "packageFamilyName": "TechieVerse.ilmGridprep_wgwt8jwptxg1t",
+    "displayName": "ilm Grid prep",
+    "applicationId": "App",
+    "backgroundColor": "#FFFFFF",
+    "version": "2.0.3.0",
+    "minVersion": "10.0.17763.0",
+    "maxVersionTested": "10.0.22621.0",
+    "assetsDir": "msix/Assets",
+    "manifest": "msix/AppxManifest.xml",
+    "artifactName": "ilm-Grid-prep-Desktop.msix"
   }
 }
