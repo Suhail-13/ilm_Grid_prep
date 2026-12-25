@@ -3,12 +3,13 @@
   "version": "2.0.0",
   "codeVersion": 3,
   "buildVersion": 3,
-  "description": "ilm Grid prep — Offline Study Companion (AMP & GTSE)",
+  "description": "ilm Grid prep — Offline Study Companion (AMP, GTSE & B.Com 3rd Sem)",
   "main": "main.js",
   "scripts": {
     "prepare:assets": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('assets',{recursive:true,force:true});fs.cpSync(p.join('..','app','src','main','assets'),'assets',{recursive:true});const sp=p.join('..','sample_papers_hindi','sample_papers_apm','class_9'),dst=p.join('assets','sample_papers','class9_hindi');if(fs.existsSync(sp)){fs.mkdirSync(dst,{recursive:true});for(const yr of ['2023','2024','2025']){const f=p.join(sp,'AMP NTS '+yr+' School - 9th Paper (Hindi).pdf');if(fs.existsSync(f))fs.copyFileSync(f,p.join(dst,'amp_nts_'+yr+'_class9_hindi.pdf'));}}\"",
     "start": "npm run prepare:assets && electron .",
-    "build:win": "npm run prepare:assets && electron-builder --win portable"
+    "build:msix": "npm run prepare:assets && electron-builder --win dir && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pack-msix.ps1",
+    "build:win": "npm run build:msix"
   },
   "devDependencies": {
     "electron": "^29.4.0",
@@ -17,7 +18,7 @@
   "build": {
     "appId": "com.techieverse.ilmgridprep",
     "productName": "ilm Grid prep",
-    "buildVersion": "2.0.0.3",
+    "buildVersion": "2.0.3.0",
     "asar": true,
     "compression": "normal",
     "electronLanguages": [
@@ -32,12 +33,30 @@
     ],
     "win": {
       "target": [
-        "portable"
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
-      "icon": "icon.ico"
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
     },
-    "portable": {
-      "artifactName": "ilm-Grid-prep-Desktop.exe"
+    "msix": {
+      "identityName": "TechieVerse.ilmGridprep",
+      "publisher": "CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D",
+      "publisherDisplayName": "Techie Verse",
+      "packageFamilyName": "TechieVerse.ilmGridprep_wgwt8jwptxg1t",
+      "displayName": "ilm Grid prep",
+      "applicationId": "App",
+      "backgroundColor": "#FFFFFF",
+      "version": "2.0.3.0",
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.22621.0",
+      "assetsDir": "msix/Assets",
+      "manifest": "msix/AppxManifest.xml",
+      "artifactName": "ilm-Grid-prep-Desktop.msix"
     }
   }
 }

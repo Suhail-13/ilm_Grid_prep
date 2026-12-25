@@ -1,9 +1,7 @@
 name: Build ilm Grid prep Offline APK
 
 on:
-  push:
-    branches: [ main, master ]
-    tags: [ 'v*' ]
+  # Disabled automatic push/tag builds while MSIX-only release mode is active
   workflow_dispatch:
 
 permissions:
