@@ -56,10 +56,19 @@ jobs:
             if ($names -notcontains "ilmGridprep.exe") { throw "MSIX missing ilmGridprep.exe entry" }
             if ($names | Where-Object { $_ -like "*%20*.exe" -or $_ -like "* *.exe" }) { throw "MSIX contains executable entry with spaces" }
             if ($names | Where-Object { $_ -like "*BadgeLogo.png" }) { throw "MSIX still contains unreferenced BadgeLogo.png" }
+            if ($names | Where-Object { $_ -like "*AppxSignature*" }) { throw "MSIX must remain unsigned for Microsoft Store submission" }
+            if ($names | Where-Object { $_ -match '^resources\..+\.pri$' }) { throw "MSIX contains split PRI file(s) meant for bundles" }
+            foreach ($reqXml in @("AppxManifest.xml", "AppxBlockMap.xml", "[Content_Types].xml")) {
+              $xEntry = $zip.GetEntry($reqXml)
+              if (-not $xEntry) { throw "MSIX missing required $reqXml" }
+              $xsr = New-Object IO.StreamReader($xEntry.Open())
+              $xText = $xsr.ReadToEnd(); $xsr.Close()
+              [void][xml]$xText
+            }
             $mEntry = $zip.GetEntry("AppxManifest.xml")
             $sr = New-Object IO.StreamReader($mEntry.Open())
             $mText = $sr.ReadToEnd(); $sr.Close()
-            foreach ($needle in @('Name="TechieVerse.ilmGridprep"', 'Publisher="CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"', '<PublisherDisplayName>Techie Verse</PublisherDisplayName>', 'Version="2.0.4.0"', 'Executable="ilmGridprep.exe"', 'DisplayName="ilm Grid prep"', 'ShortName="ilm Grid prep"')) {
+            foreach ($needle in @('Name="TechieVerse.ilmGridprep"', 'Publisher="CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"', '<PublisherDisplayName>Techie Verse</PublisherDisplayName>', 'Version="2.0.5.0"', 'ProcessorArchitecture="x64"', 'Executable="ilmGridprep.exe"', 'DisplayName="ilm Grid prep"', 'ShortName="ilm Grid prep"')) {
               if (-not $mText.Contains($needle)) { throw "Embedded AppxManifest.xml missing: $needle" }
             }
           } finally { $zip.Dispose() }
@@ -74,14 +83,14 @@ jobs:
             TAG="${{ github.ref_name }}"
             TITLE="ilm Grid prep MSIX ${{ github.ref_name }}"
           else
-            MSIX_VERSION=$(node -p "const p=require('./desktop/package.json');String((p.msix&&p.msix.version)||'2.0.4.0')")
+            MSIX_VERSION=$(node -p "const p=require('./desktop/package.json');String((p.msix&&p.msix.version)||'2.0.5.0')")
             VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||3)")
             if [ -n "$MSIX_VERSION" ]; then
               TAG="v${MSIX_VERSION}-msix"
               TITLE="ilm Grid prep Windows MSIX v${MSIX_VERSION} (Build ${VERSION_CODE})"
             else
-              TAG="v2.0.4.0-msix"
-              TITLE="ilm Grid prep Windows MSIX v2.0.4.0 (Build 3)"
+              TAG="v2.0.5.0-msix"
+              TITLE="ilm Grid prep Windows MSIX v2.0.5.0 (Build 3)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"

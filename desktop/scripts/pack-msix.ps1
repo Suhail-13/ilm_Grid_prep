@@ -26,7 +26,7 @@ $expectedName = "TechieVerse.ilmGridprep"
 $expectedPub  = "CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"
 $expectedPDN  = "Techie Verse"
 $manifestXml  = Get-Content -Path $manifestSrc -Raw -Encoding UTF8
-$expectedVersion = if ($msixCfg -and $msixCfg.version) { [string]$msixCfg.version } else { "2.0.4.0" }
+$expectedVersion = if ($msixCfg -and $msixCfg.version) { [string]$msixCfg.version } else { "2.0.5.0" }
 if ($manifestXml -notmatch [regex]::Escape("Name=`"$expectedName`"")) { throw "Manifest Identity Name mismatch" }
 if ($manifestXml -notmatch [regex]::Escape("Publisher=`"$expectedPub`"")) { throw "Manifest Identity Publisher mismatch" }
 if ($manifestXml -notmatch [regex]::Escape("<PublisherDisplayName>$expectedPDN</PublisherDisplayName>")) { throw "Manifest PublisherDisplayName mismatch" }
@@ -105,9 +105,18 @@ if ($makePri) {
   $priCfg = Join-Path $desktopDir "dist\priconfig.xml"
   & $makePri createconfig /cf $priCfg /dq en-US /pv 10.0.0 /o
   if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed with exit code $LASTEXITCODE" }
+  # Strip autoResourcePackage split rules so standalone .msix keeps a single unified resources.pri (no orphaned resources.scale-*.pri)
+  [xml]$priXml = Get-Content -Path $priCfg -Raw -Encoding UTF8
+  $packagingNodes = @($priXml.SelectNodes("//*[local-name()='packaging']"))
+  foreach ($pkgNode in $packagingNodes) {
+    [void]$pkgNode.ParentNode.RemoveChild($pkgNode)
+  }
+  $priXml.Save($priCfg)
   & $makePri new /pr $priStageDir /cf $priCfg /mn (Join-Path $priStageDir "AppxManifest.xml") /of (Join-Path $stageDir "resources.pri") /in $expectedName /o
   if ($LASTEXITCODE -ne 0) { throw "makepri new failed with exit code $LASTEXITCODE" }
   Remove-Item -Force $priCfg -ErrorAction SilentlyContinue
+  $splitPris = Get-ChildItem -Path $stageDir -Filter "resources.*.pri" -File -ErrorAction SilentlyContinue
+  if ($splitPris) { throw ("Unexpected split PRI file(s) found for standalone MSIX: " + ($splitPris.Name -join ", ")) }
 } else {
   Write-Warning "makepri.exe not found; packing base visual assets without resources.pri."
 }

@@ -8,13 +8,13 @@
   <Identity
     Name="TechieVerse.ilmGridprep"
     Publisher="CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"
-    Version="2.0.4.0"
+    Version="2.0.5.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>ilm Grid prep</DisplayName>
     <PublisherDisplayName>Techie Verse</PublisherDisplayName>
-    <Description>ilm Grid prep — Offline Study Companion (AMP, GTSE &amp; B.Com 3rd Semester)</Description>
+    <Description>ilm Grid prep - Offline Study Companion (AMP, GTSE &amp; B.Com 3rd Semester)</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -33,7 +33,7 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="ilm Grid prep"
-        Description="ilm Grid prep — Offline Study Companion (AMP, GTSE &amp; B.Com 3rd Semester)"
+        Description="ilm Grid prep - Offline Study Companion (AMP, GTSE &amp; B.Com 3rd Semester)"
         BackgroundColor="#FFFFFF"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
