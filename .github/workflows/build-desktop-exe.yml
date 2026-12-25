@@ -48,7 +48,23 @@ jobs:
           $disallowed = Get-ChildItem -Path "desktop/dist" -File | Where-Object { $_.Extension -in @(".exe", ".apk", ".aab", ".msi") }
           if ($disallowed) { throw ("Disallowed non-MSIX output(s) found: " + ($disallowed.Name -join ", ")) }
           $sizeMb = [Math]::Round((Get-Item $msix).Length / 1048576.0, 2)
+          $sha256 = (Get-FileHash -Path $msix -Algorithm SHA256).Hash
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $msix).Path)
+          try {
+            $names = $zip.Entries | ForEach-Object { $_.FullName }
+            if ($names -notcontains "ilmGridprep.exe") { throw "MSIX missing ilmGridprep.exe entry" }
+            if ($names | Where-Object { $_ -like "*%20*.exe" -or $_ -like "* *.exe" }) { throw "MSIX contains executable entry with spaces" }
+            if ($names | Where-Object { $_ -like "*BadgeLogo.png" }) { throw "MSIX still contains unreferenced BadgeLogo.png" }
+            $mEntry = $zip.GetEntry("AppxManifest.xml")
+            $sr = New-Object IO.StreamReader($mEntry.Open())
+            $mText = $sr.ReadToEnd(); $sr.Close()
+            foreach ($needle in @('Name="TechieVerse.ilmGridprep"', 'Publisher="CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"', '<PublisherDisplayName>Techie Verse</PublisherDisplayName>', 'Version="2.0.4.0"', 'Executable="ilmGridprep.exe"', 'DisplayName="ilm Grid prep"', 'ShortName="ilm Grid prep"')) {
+              if (-not $mText.Contains($needle)) { throw "Embedded AppxManifest.xml missing: $needle" }
+            }
+          } finally { $zip.Dispose() }
           Write-Host "MSIX verified: $msix ($sizeMb MB)"
+          Write-Host "MSIX SHA256: $sha256"
           Get-Item $msix | Select-Object Name, Length
 
       - name: Extract MSIX Release Version Tag
@@ -58,14 +74,14 @@ jobs:
             TAG="${{ github.ref_name }}"
             TITLE="ilm Grid prep MSIX ${{ github.ref_name }}"
           else
-            VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'2.0.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
+            MSIX_VERSION=$(node -p "const p=require('./desktop/package.json');String((p.msix&&p.msix.version)||'2.0.4.0')")
             VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||3)")
-            if [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ]; then
-              TAG="v${VERSION_NAME}-b${VERSION_CODE}-msix"
-              TITLE="ilm Grid prep Windows MSIX v${VERSION_NAME} (Build ${VERSION_CODE})"
+            if [ -n "$MSIX_VERSION" ]; then
+              TAG="v${MSIX_VERSION}-msix"
+              TITLE="ilm Grid prep Windows MSIX v${MSIX_VERSION} (Build ${VERSION_CODE})"
             else
-              TAG="v2.0-b3-msix"
-              TITLE="ilm Grid prep Windows MSIX v2.0 (Build 3)"
+              TAG="v2.0.4.0-msix"
+              TITLE="ilm Grid prep Windows MSIX v2.0.4.0 (Build 3)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"

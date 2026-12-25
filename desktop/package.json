@@ -18,7 +18,7 @@
   "build": {
     "appId": "com.techieverse.ilmgridprep",
     "productName": "ilm Grid prep",
-    "buildVersion": "2.0.3.0",
+    "buildVersion": "2.0.4.0",
     "asar": true,
     "compression": "normal",
     "electronLanguages": [
@@ -28,7 +28,6 @@
       "main.js",
       "preload.js",
       "icon.ico",
-      "icon.png",
       "assets/**/*"
     ],
     "win": {
@@ -40,6 +39,7 @@
           ]
         }
       ],
+      "executableName": "ilmGridprep",
       "icon": "icon.ico",
       "signAndEditExecutable": false
     }
@@ -52,7 +52,7 @@
     "displayName": "ilm Grid prep",
     "applicationId": "App",
     "backgroundColor": "#FFFFFF",
-    "version": "2.0.3.0",
+    "version": "2.0.4.0",
     "minVersion": "10.0.17763.0",
     "maxVersionTested": "10.0.22621.0",
     "assetsDir": "msix/Assets",

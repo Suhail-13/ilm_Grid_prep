@@ -8,7 +8,7 @@
   <Identity
     Name="TechieVerse.ilmGridprep"
     Publisher="CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"
-    Version="2.0.3.0"
+    Version="2.0.4.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
@@ -29,7 +29,7 @@
   <Applications>
     <Application
       Id="App"
-      Executable="ilm Grid prep.exe"
+      Executable="ilmGridprep.exe"
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="ilm Grid prep"

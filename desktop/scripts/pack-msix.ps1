@@ -26,17 +26,26 @@ $expectedName = "TechieVerse.ilmGridprep"
 $expectedPub  = "CN=5FDF23E9-1231-43C7-8A9B-EDBFEA4AFB8D"
 $expectedPDN  = "Techie Verse"
 $manifestXml  = Get-Content -Path $manifestSrc -Raw -Encoding UTF8
+$expectedVersion = if ($msixCfg -and $msixCfg.version) { [string]$msixCfg.version } else { "2.0.4.0" }
 if ($manifestXml -notmatch [regex]::Escape("Name=`"$expectedName`"")) { throw "Manifest Identity Name mismatch" }
 if ($manifestXml -notmatch [regex]::Escape("Publisher=`"$expectedPub`"")) { throw "Manifest Identity Publisher mismatch" }
 if ($manifestXml -notmatch [regex]::Escape("<PublisherDisplayName>$expectedPDN</PublisherDisplayName>")) { throw "Manifest PublisherDisplayName mismatch" }
+if ($manifestXml -notmatch [regex]::Escape("Version=`"$expectedVersion`"")) { throw "Manifest Identity Version mismatch (expected $expectedVersion)" }
 
-# Verify executable exists inside win-unpacked
-$exeName = "ilm Grid prep.exe"
-if (-not (Test-Path (Join-Path $unpackedDir $exeName))) {
+# Verify executable name has no spaces (avoids %20 ZIP entry vs AppxBlockMap mismatch)
+$exeName = "ilmGridprep.exe"
+if ($exeName -match '\s') { throw "Executable name must not contain spaces: $exeName" }
+if ($manifestXml -notmatch [regex]::Escape("Executable=`"$exeName`"")) { throw "Manifest Executable mismatch (expected $exeName)" }
+
+$sourceExe = Join-Path $unpackedDir $exeName
+$renameStagedExeFrom = $null
+if (Test-Path $sourceExe) {
+  Write-Host "Using native executable: $exeName"
+} else {
   $foundExe = Get-ChildItem -Path $unpackedDir -Filter "*.exe" -File | Select-Object -First 1
   if (-not $foundExe) { throw "No Electron executable found inside $unpackedDir" }
-  $exeName = $foundExe.Name
-  $manifestXml = $manifestXml -replace 'Executable="[^"]+"', ('Executable="' + $exeName + '"')
+  Write-Host "Staging rename: '$($foundExe.Name)' -> '$exeName'"
+  $renameStagedExeFrom = $foundExe.Name
 }
 
 # Remove any stray non-MSIX installer artifacts at dist root
@@ -55,8 +64,13 @@ New-Item -ItemType Directory -Force -Path (Join-Path $priStageDir "Assets") | Ou
 
 # Stage unpacked Electron app + Assets + AppxManifest.xml
 Copy-Item -Path (Join-Path $unpackedDir "*") -Destination $stageDir -Recurse -Force
+if ($renameStagedExeFrom) {
+  Rename-Item -Path (Join-Path $stageDir $renameStagedExeFrom) -NewName $exeName -Force
+}
 Copy-Item -Path (Join-Path $assetsSrc "*")   -Destination (Join-Path $stageDir "Assets") -Recurse -Force
 Copy-Item -Path (Join-Path $assetsSrc "*")   -Destination (Join-Path $priStageDir "Assets") -Recurse -Force
+$badgePath = Join-Path $stageDir "Assets\BadgeLogo.png"
+if (Test-Path $badgePath) { throw "Unreferenced Assets/BadgeLogo.png must not be staged." }
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText((Join-Path $stageDir "AppxManifest.xml"), $manifestXml, $utf8NoBom)
@@ -109,4 +123,6 @@ if (-not (Test-Path $outMsix) -or ((Get-Item $outMsix).Length -le 0)) {
 Remove-Item -Recurse -Force $stageDir, $priStageDir -ErrorAction SilentlyContinue
 
 $info = Get-Item $outMsix
+$sha256 = (Get-FileHash -Path $outMsix -Algorithm SHA256).Hash
 Write-Host ("SUCCESS: Built {0} ({1} bytes / {2} MB)" -f $info.FullName, $info.Length, [Math]::Round($info.Length / 1048576.0, 2))
+Write-Host ("SHA256: {0}" -f $sha256)
