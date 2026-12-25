@@ -122,7 +122,31 @@ if (-not (Test-Path $outMsix) -or ((Get-Item $outMsix).Length -le 0)) {
 # Clean temporary staging directories
 Remove-Item -Recurse -Force $stageDir, $priStageDir -ErrorAction SilentlyContinue
 
+# Compute SHA256 hex digest with Utility cmdlet + pure .NET fallback (guards against restricted PSModulePath in CI)
+function Get-Sha256Hex {
+  param([Parameter(Mandatory = $true)][string]$Path)
+  $fullPath = [System.IO.Path]::GetFullPath($Path)
+  try {
+    Import-Module Microsoft.PowerShell.Utility -ErrorAction SilentlyContinue
+    $hashObj = Microsoft.PowerShell.Utility\Get-FileHash -Path $fullPath -Algorithm SHA256 -ErrorAction Stop
+    if ($hashObj -and $hashObj.Hash) {
+      return ([string]$hashObj.Hash).ToUpperInvariant()
+    }
+  } catch {
+    Write-Warning ("Get-FileHash unavailable ({0}); using .NET SHA256 fallback." -f $_.Exception.Message)
+  }
+  $sha = [System.Security.Cryptography.SHA256]::Create()
+  $stream = [System.IO.File]::OpenRead($fullPath)
+  try {
+    $bytes = $sha.ComputeHash($stream)
+    return ([System.BitConverter]::ToString($bytes) -replace "-", "").ToUpperInvariant()
+  } finally {
+    $stream.Dispose()
+    $sha.Dispose()
+  }
+}
+
 $info = Get-Item $outMsix
-$sha256 = (Get-FileHash -Path $outMsix -Algorithm SHA256).Hash
+$sha256 = Get-Sha256Hex -Path $outMsix
 Write-Host ("SUCCESS: Built {0} ({1} bytes / {2} MB)" -f $info.FullName, $info.Length, [Math]::Round($info.Length / 1048576.0, 2))
 Write-Host ("SHA256: {0}" -f $sha256)
