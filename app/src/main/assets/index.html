@@ -6325,6 +6325,63 @@ function renderJeeDeepUnitRevisionHtml(ch) {
     </div>`;
 }
 
+function renderJeeUnitSummaryCardHtml(ch) {
+  const sm = ch && ch.unitSummary;
+  if (!sm) return "";
+  const lines = (arr, colorStyle = "") => Array.isArray(arr) && arr.length
+    ? `<div style="margin:2px 0 6px 14px;">${arr.map(x => `<p class="math-font jee-clean-line" style="margin:2px 0;font-size:12.5px;line-height:1.54;${colorStyle || "color:var(--ink);"}">${renderGtseMathHtml(x)}</p>`).join("")}</div>`
+    : "";
+  const tSvgs = (Array.isArray(ch.topics) ? ch.topics : []).map((t, ti) => ({
+    label: (sm.diagramLabels && sm.diagramLabels[ti]) || `Diagram ${t.code || (ti + 1)} — ${t.title || ""}`,
+    svg: (Array.isArray(t.svgs) && t.svgs[0]) || ""
+  })).filter(x => x.svg);
+
+  return `
+    <section class="jee-unit-summary" data-jee-unit-summary="${escHtml(ch.id)}" style="padding:10px 0 8px;border-bottom:2px solid var(--gold-bd, #e5d5a7);margin-bottom:10px;">
+      <div class="row-between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+        <div style="font-size:14px;font-weight:800;color:var(--ink);">
+          <span class="badge b-blue" style="margin-right:5px;">Unit Summary · ${escHtml(sm.unitCode || "")}</span>
+          ${renderGtseMathHtml(sm.title || ch.title || "")}
+        </div>
+        <span class="badge b-amber">Recall: ${Number(sm.estRevMins) || 12} min</span>
+      </div>
+
+      ${(sm.coreConcepts || []).length ? `
+        <div class="jee-bullet-head" style="font-size:12px;font-weight:800;color:var(--primary);margin-top:4px;">• Core Concepts &amp; Definitions:</div>
+        <div style="margin:2px 0 6px 14px;">
+          ${(sm.coreConcepts || []).map(cc => `
+            <div style="margin-bottom:5px;">
+              <strong style="font-size:12.5px;color:var(--ink);">Topic ${escHtml(cc.topicCode || "")} — ${renderGtseMathHtml(cc.topicTitle || "")}</strong>
+              ${(cc.lines || []).map(ln => `<p class="math-font jee-clean-line" style="margin:1px 0;font-size:12.5px;line-height:1.5;color:var(--ink-2);">${renderGtseMathHtml(ln)}</p>`).join("")}
+            </div>`).join("")}
+        </div>` : ""}
+
+      ${(sm.keyFormulas || []).length ? `
+        <div class="jee-bullet-head" style="font-size:12px;font-weight:800;color:var(--ink);">• Key Formulas &amp; Conditions:</div>
+        ${lines(sm.keyFormulas)}` : ""}
+
+      ${(sm.traps || []).length ? `
+        <div class="jee-bullet-head" style="font-size:12px;font-weight:800;color:var(--rose);">• Common Mistakes / Exam Traps:</div>
+        ${lines(sm.traps, "color:var(--ink-2);")}` : ""}
+
+      ${(sm.shortcuts || []).length ? `
+        <div class="jee-bullet-head" style="font-size:12px;font-weight:800;color:var(--emerald);">• Quick Shortcuts:</div>
+        ${lines(sm.shortcuts, "color:var(--ink-2);")}` : ""}
+
+      ${tSvgs.length ? `
+        <div class="jee-bullet-head" style="font-size:12px;font-weight:800;color:var(--primary);">• Key Diagrams / Takeaways (${tSvgs.length}):</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:4px 0 6px 14px;">
+          ${tSvgs.map(dItem => `
+            <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;overflow:auto;">
+              <div style="font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">${renderGtseMathHtml(dItem.label)}</div>
+              <div class="jee-rev-mini-svg">${dItem.svg}</div>
+            </div>`).join("")}
+        </div>` : ""}
+
+      ${sm.oneLinerTakeaway ? `<p class="math-font jee-clean-line" style="margin:4px 0 0 14px;font-size:12px;font-weight:700;color:var(--ink-2);">${renderGtseMathHtml(sm.oneLinerTakeaway)}</p>` : ""}
+    </section>`;
+}
+
 function renderGtseRevisionSheetHtml(d) {
   const sylMap = new Map((APP_DATA && APP_DATA.syllabus || []).map(ch => [ch.id, ch]));
   const revObj = (APP_DATA && APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || {};
@@ -6346,7 +6403,7 @@ function renderGtseRevisionSheetHtml(d) {
     return `
       <div class="syl-section-block" data-cum-rev-bundle="${rStart}-${rEnd}" style="margin-bottom:8px;">
         <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-          <strong style="color:var(--primary);font-size:14px;">Cumulative Standalone Deep Revision · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
+          <strong style="color:var(--primary);font-size:14px;">Cumulative Unit Summaries &amp; Deep Revision · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
           <span class="badge b-amber">Realistic Budget: ${totalMins} min (~${totalUnits ? Math.max(4, Math.round(totalMins / totalUnits)) : 5} min/unit)</span>
         </div>
         ${schDays.map(sd => {
@@ -6355,14 +6412,20 @@ function renderGtseRevisionSheetHtml(d) {
           return `
             <details class="syl-acc" style="margin-bottom:6px;" ${Number(sd.day) === Number(rEnd) ? "open" : ""}>
               <summary>
-                <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Units · Formulas, Traps, Shortcuts &amp; Diagrams</span>
+                <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Unit Summaries</span>
                 <span class="badge b-slate">${dayMin} min</span>
               </summary>
               <div class="syl-body gtse-math">
                 ${dUnits.map(ch => (isJeeRev && ch.isPerTopicJee) ? `
-                  <details class="syl-acc" style="margin-bottom:6px;">
-                    <summary><span style="flex:1;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-slate">${(ch.topics||[]).length} Topics</span></summary>
-                    <div class="syl-body">${renderJeeDeepUnitRevisionHtml(ch)}</div>
+                  <details class="syl-acc" style="margin-bottom:6px;" ${Number(sd.day) === Number(rEnd) ? "open" : ""}>
+                    <summary><span style="flex:1;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-blue">Summary + ${(ch.topics||[]).length} Topics</span></summary>
+                    <div class="syl-body">
+                      ${renderJeeUnitSummaryCardHtml(ch)}
+                      <details style="margin-top:6px;">
+                        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Per-Topic Checkpoints &amp; Deep Notes</summary>
+                        ${renderJeeDeepUnitRevisionHtml(ch)}
+                      </details>
+                    </div>
                   </details>` : `
                   <div style="padding:6px 0;border-bottom:1px dashed var(--border);">
                     <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
@@ -6387,9 +6450,15 @@ function renderGtseRevisionSheetHtml(d) {
       <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" style="margin-bottom:10px;" open>
         <summary>
           <span style="min-width:0;flex:1;"><span class="badge b-indigo" style="margin-right:6px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span>
-          <span class="badge b-slate">Standalone Deep Sheet · ${(ch.topics||[]).length} Topics</span>
+          <span class="badge b-blue">Unit Summary + ${(ch.topics||[]).length} Topics</span>
         </summary>
-        <div class="syl-body gtse-math">${renderJeeDeepUnitRevisionHtml(ch)}</div>
+        <div class="syl-body gtse-math">
+          ${renderJeeUnitSummaryCardHtml(ch)}
+          <details style="margin-top:6px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Per-Topic Checkpoints &amp; Deep Notes</summary>
+            ${renderJeeDeepUnitRevisionHtml(ch)}
+          </details>
+        </div>
       </details>`).join("");
   }
   return dayChaps.map(ch => {
@@ -7358,7 +7427,7 @@ function renderRevisionTab() {
               <div style="font-size:12.5px;color:var(--muted);">${escHtml(r.summary || `Recommended Revision Time: ${mins} mins`)}</div>
               ${buildTimerBar(r.day, mins)}
             </div>
-            <div>${renderGtseRevisionSheetHtml(d)}</div>
+            <div data-rev-sheet-host="${r.day}">${(!isJeeRev || isOpen) ? renderGtseRevisionSheetHtml(d) : ""}</div>
             <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
               <button type="button" data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Day ${r.day} Plan</span></button>
               <div class="row" style="flex-wrap:wrap;gap:6px;">
@@ -7426,6 +7495,22 @@ function renderRevisionTab() {
   listEl.querySelectorAll("[data-rev-cp]").forEach(cb => cb.addEventListener("change", () => {
     state.revisionsDone[cb.dataset.revCp] = cb.checked; saveState();
   }));
+  if (currentClassId === "jee_main") {
+    listEl.querySelectorAll("details[id^='rev-day-']").forEach(det => det.addEventListener("toggle", () => {
+      if (!det.open) return;
+      const dn = Number(det.id.replace("rev-day-", ""));
+      const host = det.querySelector(`[data-rev-sheet-host="${dn}"]`);
+      if (host && !host.innerHTML.trim()) {
+        const dObj = (APP_DATA.schedule || []).find(x => Number(x.day) === dn);
+        if (dObj) {
+          host.innerHTML = renderGtseRevisionSheetHtml(dObj);
+          host.querySelectorAll("[data-rev-cp]").forEach(cb => cb.addEventListener("change", () => {
+            state.revisionsDone[cb.dataset.revCp] = cb.checked; saveState();
+          }));
+        }
+      }
+    }));
+  }
   listEl.querySelectorAll("[data-rev-open-day]").forEach(b => b.addEventListener("click", () => openDayDetail(Number(b.dataset.revOpenDay))));
   listEl.querySelectorAll("[data-rev-quiz]").forEach(b => b.addEventListener("click", () => startTest(b.dataset.revQuiz)));
   listEl.querySelectorAll("[data-rev-tstart]").forEach(b => b.addEventListener("click", () => startOrResumeRevTimer(Number(b.dataset.revTstart), Number(b.dataset.revTmins), false)));
