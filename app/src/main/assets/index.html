@@ -1165,7 +1165,7 @@
           <div style="text-align:left;">
             <span class="badge b-slate">GTSE-Parity · 6 Sections</span>
             <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">JEE (Main) 2027</div>
-            <div style="font-size:12px; color:var(--muted);">54 Units · 17-Day Namaz Plan (Jan 2–18) · 14 Daily 75-Q Quizzes · 3 Cumulative 75-Q Mocks (+4 / -1)</div>
+            <div style="font-size:12px; color:var(--muted);">54 Units · 17-Day Namaz Plan (Jan 2–18) · 17 Daily 75-Q Quizzes · 3 Cumulative 75-Q Mocks (+4 / -1)</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
@@ -1246,7 +1246,7 @@
         <button type="button" data-pick-class="jee_main" class="class-gateway-card">
           <div style="text-align:left;">
             <div style="font-size:15.5px; font-weight:800; color:var(--ink);">JEE (Main) 2027 — Full PCM (6 Sections)</div>
-            <div style="font-size:12px; color:var(--ink-2);">75 MCQs · 300 Marks · 180 Mins (+4 / -1) · Consolidated 54-Unit Hub (P:20 · C:20 · M:14) · 14 Daily 75-Q Quizzes + 3 Cumulative PYQ Mocks · Cloud Sync</div>
+            <div style="font-size:12px; color:var(--ink-2);">75 MCQs · 300 Marks · 180 Mins (+4 / -1) · Consolidated 54-Unit Hub (P:20 · C:20 · M:14) · 17 Daily 75-Q Quizzes + 3 Cumulative PYQ Mocks · Cloud Sync</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span id="gwCount-jee_main" class="badge b-blue">Open</span>
@@ -1846,6 +1846,7 @@ function stopRevTimer() {
 }
 function getRecommendedRevisionMins(d) {
   if (!d) return 25;
+  if (Number(d.revisionMins) > 0) return Number(d.revisionMins);
   if (d.type === "exam_day") return 20;
   if (d.type === "exam" || Boolean(d.sample_paper_id)) return 40;
   const modCnt = Array.isArray(d.modules) ? d.modules.length : 0;
@@ -2098,11 +2099,25 @@ function getTryTheseRecord(topicId, qIdx) {
   return state.tryThese[getTryTheseKey(topicId, qIdx)] || null;
 }
 
+function getChapterMcqAt(tp, qIdx) {
+  if (!tp) return null;
+  const idx = Number(qIdx);
+  if (Array.isArray(tp.mcqs) && tp.mcqs[idx]) return tp.mcqs[idx];
+  if (Array.isArray(tp.topics) && tp.topics.length) {
+    const ti = Math.floor(idx / 15);
+    const li = idx % 15;
+    if (tp.topics[ti] && Array.isArray(tp.topics[ti].tryThese) && tp.topics[ti].tryThese[li]) {
+      return tp.topics[ti].tryThese[li];
+    }
+  }
+  return null;
+}
+
 function recordTryTheseSelection(topicId, qIdx, choiceIdx, ansIdx) {
   if (!state.tryThese || typeof state.tryThese !== "object") state.tryThese = {};
   const key = getTryTheseKey(topicId, qIdx);
   const tp = (typeof getLessonById === "function" ? getLessonById(topicId) : null) || ((APP_DATA && APP_DATA.syllabus) || []).find(x => x.id === topicId) || null;
-  const mq = tp && Array.isArray(tp.mcqs) ? tp.mcqs[qIdx] : null;
+  const mq = getChapterMcqAt(tp, qIdx);
   const existing = state.tryThese[key] || {
     key,
     topicId,
@@ -2426,7 +2441,7 @@ function normalizeLegacyStudentPayload(rawPayload, classId, classDataOpt = null)
     if (canonKey !== rawKey) changed = true;
 
     const tp = getLessonByIdFromData(effectiveData, topicId);
-    const mq = tp && Array.isArray(tp.mcqs) ? tp.mcqs[qIdx] : null;
+    const mq = getChapterMcqAt(tp, qIdx);
     const correctAns = (baseObj.correctAns !== undefined && !Number.isNaN(Number(baseObj.correctAns)))
       ? Number(baseObj.correctAns)
       : ((mq && mq.ans !== undefined) ? Number(mq.ans) : 0);
@@ -3181,6 +3196,7 @@ function getLessonById(lid) {
         formulas: (tp.formulas || []).join(" • "),
         examples: tp.examples || [],
         mcqs: tp.mcqs || [],
+        topics: tp.topics || [],
         estMins: tp.estMins,
         heaviness: tp.heaviness,
         cardImg: tp.cardImg
@@ -4165,14 +4181,21 @@ function renderGtseScheduleGrid(grid, filtered) {
     const isJeeCard = currentClassId === "jee_main";
     const paperTitle = (pid) => pid.includes("mock_") ? `Mock Exam ${pid.split("_").pop()}` : (pid.endsWith("paper1") ? "GTSE Sample Paper 1" : "GTSE Sample Paper 2");
     const qLbl = isJeeCard ? "75-Q Quiz" : "15-Q Quiz";
+    const revMinsCard = getRecommendedRevisionMins(d);
+    const isCumRevCard = Boolean(d.isCumulativeRev && Array.isArray(d.cumRevRange) && d.cumRevRange.length === 2);
+    const revBtnLabel = isCumRevCard
+      ? `Start Revision (D${d.cumRevRange[0]}–${d.cumRevRange[1]} · ${revMinsCard}m)`
+      : `Start Revision (${revMinsCard}m)`;
     const footerHtml = isExamDay
       ? `<div class="row-between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--emerald-bd);flex-wrap:wrap;gap:6px;">
            <button type="button" data-gtse-open-day="${d.day}" class="btn btn-green-soft btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Exam-Day Plan</span></button>
+           <button type="button" data-gtse-start-rev="${d.day}" class="btn btn-outline btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>Start Revision (${revMinsCard}m)</span></button>
            <button type="button" data-gtse-go-exams="1" class="btn btn-emerald btn-sm">Open Mock Papers</button>
          </div>`
       : `<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
            <div class="row-between" style="flex-wrap:wrap;gap:6px;">
              <button type="button" data-gtse-open-day="${d.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Day Plan / Syllabus</span></button>
+             <button type="button" data-gtse-start-rev="${d.day}" class="btn ${isCumRevCard ? 'btn-amber-soft' : 'btn-outline'} btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>${escHtml(revBtnLabel)}</span></button>
              ${quizId ? `<button type="button" data-gtse-start-quiz="${escHtml(quizId)}" class="btn ${qNeedsRetake && !isJeeCard ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake && !isJeeCard ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake ${qLbl} (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start ${qLbl} (+4/-1)</span>`)}</button>` : ""}
            </div>
            ${qAtt ? `<div class="row" style="gap:6px;"><button type="button" data-gtse-rev-report="${escHtml(quizId)}" class="btn btn-amber-soft btn-sm">${svgIco("repeat", "ui-ico-sm")}<span>Quiz Revised Syllabus</span></button></div>` : ""}
@@ -4206,6 +4229,10 @@ function renderGtseScheduleGrid(grid, filtered) {
   grid.querySelectorAll("[data-gtse-open-day]").forEach(btn => btn.addEventListener("click", e => {
     e.stopPropagation();
     openDayDetail(Number(btn.dataset.gtseOpenDay));
+  }));
+  grid.querySelectorAll("[data-gtse-start-rev]").forEach(btn => btn.addEventListener("click", e => {
+    e.stopPropagation();
+    openRevisionForDay(Number(btn.dataset.gtseStartRev), true);
   }));
   grid.querySelectorAll("[data-gtse-slot]").forEach(cb => cb.addEventListener("change", e => {
     state.slotsChecked[e.target.dataset.gtseSlot] = e.target.checked;
@@ -5485,7 +5512,7 @@ function renderGtseTableHtml(tbl) {
     </div>`;
 }
 
-function renderGtseTryTheseCardHtml(tp, mq, qi, scopePrefix) {
+function renderGtseTryTheseCardHtml(tp, mq, qi, scopePrefix, displayNumOpt = null) {
   const tryKey = getTryTheseKey(tp.id, qi);
   const saved = getTryTheseRecord(tp.id, qi);
   const hasSaved = Boolean(saved && typeof saved.finalChoice === "number");
@@ -5501,11 +5528,12 @@ function renderGtseTryTheseCardHtml(tp, mq, qi, scopePrefix) {
       ? `<strong>Correct ✓</strong> — Your choice (${selLet}) matches the answer.${attCnt > 1 ? ` <span style="font-size:12px;color:var(--muted);">(${attCnt} attempts)</span>` : ""}`
       : `<strong>Incorrect ✗</strong> — Your choice: (${selLet}) · Correct Answer: (${corrLet}) ${renderGtseMathHtml(corrText)}${attCnt > 1 ? ` <span style="font-size:12px;color:var(--muted);">(${attCnt} attempts)</span>` : ""}`)
     : "";
+  const shownNum = displayNumOpt != null ? Number(displayNumOpt) : (qi + 1);
   return `
     <div class="try-q-card" data-gtse-qcard="${escHtml(tryKey)}" data-gtse-scope="${escHtml(scopePrefix)}" data-retrying="0">
       <div class="row-between" style="margin-bottom:4px;gap:6px;flex-wrap:wrap;">
         <div class="row" style="gap:6px;">
-          <strong style="font-size:14px;color:var(--ink);">Q${qi + 1}.</strong>
+          <strong style="font-size:14px;color:var(--ink);">Q${shownNum}.</strong>
           ${attCnt > 0 ? `<span class="badge b-slate" data-gtse-attcnt="1">${attCnt} ${attCnt === 1 ? "Attempt" : "Attempts"}</span>` : `<span class="badge b-slate hidden" data-gtse-attcnt="1"></span>`}
         </div>
         ${hasSaved
@@ -5556,7 +5584,7 @@ function wireGtseTryTheseHandlers(rootEl, syllabusList, scopePrefix) {
         const isRetrying = card.dataset.retrying === "1";
         if (getTryTheseRecord(tid, qi) && !isRetrying) return;
         const tp = (syllabusList || []).find(x => x.id === tid);
-        const mq = tp && Array.isArray(tp.mcqs) ? tp.mcqs[qi] : null;
+        const mq = getChapterMcqAt(tp, qi);
         if (!tp || !mq) return;
         const ansIdx = Number(mq.ans);
         const rec = recordTryTheseSelection(tid, qi, oi, ansIdx);
@@ -5621,6 +5649,74 @@ function wireGtseTryTheseHandlers(rootEl, syllabusList, scopePrefix) {
       });
     }
   });
+}
+
+function renderJeeUnitTopicsHtml(unit, scopePrefix) {
+  const topics = Array.isArray(unit && unit.topics) ? unit.topics : [];
+  if (!topics.length) return "";
+  const ueCnt = Number(unit.unitEndCount) || 40;
+  return `
+    <div class="jee-topics-seq" data-jee-unit-topics="${escHtml(unit.id)}" style="display:flex;flex-direction:column;gap:14px;">
+      ${topics.map((t, tIdx) => {
+        const svgs = Array.isArray(t.svgs) ? t.svgs : [];
+        const exs = Array.isArray(t.examples) ? t.examples : [];
+        const tts = Array.isArray(t.tryThese) ? t.tryThese : [];
+        const explParas = String(t.explanation || "").split(/\n{2,}/).filter(Boolean);
+        return `
+          <article class="jee-topic-card" data-jee-topic-code="${escHtml(t.code)}" style="padding:12px 0;border-top:2px solid var(--gold-bd, #e5d5a7);">
+            <div class="jee-tp-step-head row-between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <h4 style="margin:0;font-size:15.5px;font-weight:800;color:var(--ink);flex:1 1 220px;">Topic ${escHtml(t.code)}: ${escHtml(t.title)}</h4>
+              <div class="row" style="gap:5px;flex-wrap:wrap;">
+                <span class="badge b-blue" data-jee-ts="${escHtml(t.code)}">⏱ ${escHtml(t.startTime)} – ${escHtml(t.endTime)}</span>
+                <span class="badge b-amber">${Number(t.durationMins) || 18} min</span>
+                ${t.slotLabel ? `<span class="badge b-slate">${escHtml(t.slotLabel)}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="jee-tp-step-explain syl-section-block" style="margin-bottom:8px;">
+              ${t.hook ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Daily-Life Hook &amp; Intuition</div><p class="math-font" style="margin:4px 0 8px;color:var(--ink);line-height:1.6;">${renderGtseMathHtml(t.hook)}</p>` : ""}
+              ${explParas.length ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Step-by-Step Explanation</div>${explParas.map(p => `<p class="math-font" style="margin:4px 0;color:var(--ink);line-height:1.6;">${renderGtseMathHtml(p)}</p>`).join("")}` : ""}
+              ${t.formulas ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Formulas, Symbols &amp; Conditions</div><p class="math-font" style="margin:3px 0;color:var(--ink);line-height:1.55;">${renderGtseMathHtml(t.formulas)}</p></div>` : ""}
+              ${t.traps ? `<div style="margin-top:6px;"><strong style="font-size:12px;color:var(--rose);">Common Mistakes &amp; Traps:</strong> <span class="math-font" style="font-size:13px;color:var(--ink-2);">${renderGtseMathHtml(t.traps)}</span></div>` : ""}
+              ${t.shortcuts ? `<div style="margin-top:4px;"><strong style="font-size:12px;color:var(--emerald);">Speed Shortcuts:</strong> <span class="math-font" style="font-size:13px;color:var(--ink-2);">${renderGtseMathHtml(t.shortcuts)}</span></div>` : ""}
+            </div>
+
+            ${svgs.length ? `
+              <div class="jee-tp-step-svg syl-section-block" style="margin-bottom:8px;">
+                <div class="syl-part-label">${svgIco("chart", "ui-ico-sm")} Inline Concept Diagram (${svgs.length})</div>
+                ${svgs.map(sv => `<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;overflow-x:auto;margin:4px 0;">${sv}</div>`).join("")}
+              </div>` : ""}
+
+            ${exs.length ? `
+              <div class="jee-tp-step-examples syl-section-block" style="margin-bottom:8px;">
+                <div class="syl-part-label" style="color:var(--emerald);">${svgIco("calc", "ui-ico-sm")} ${exs.length} Solved Examples</div>
+                ${exs.map((ex, ei) => `
+                  <div class="gtse-ex-card" style="padding:8px 0;border-bottom:1px dashed var(--border);">
+                    <strong style="color:var(--primary);">Example ${ei + 1} · ${escHtml(ex.title || "")}:</strong>
+                    <div class="math-font" style="margin-top:3px;color:var(--ink);line-height:1.55;">${renderGtseMathHtml(ex.body || "")}</div>
+                  </div>`).join("")}
+              </div>` : ""}
+
+            ${tts.length ? `
+              <div class="jee-tp-step-try syl-section-block">
+                <div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs)</div>
+                ${tts.map((mq, li) => renderGtseTryTheseCardHtml(unit, mq, Number(mq.flatIdx ?? (tIdx * 15 + li)), scopePrefix, li + 1)).join("")}
+                <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface-2);">
+                  <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--primary);">Topic ${escHtml(t.code)} Answer Key &amp; Solutions (${tts.length})</summary>
+                  <div style="display:flex;flex-direction:column;gap:5px;margin-top:6px;">
+                    ${tts.map((mq, li) => {
+                      const al = LETTERS[Number(mq.ans)] || "A";
+                      return `<div class="math-font" style="font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px dashed var(--border);"><strong style="color:var(--emerald);">Q${li + 1} → (${al})</strong> ${renderGtseMathHtml(mq.exp || "")}</div>`;
+                    }).join("")}
+                  </div>
+                </details>
+              </div>` : ""}
+          </article>`;
+      }).join("")}
+      <div style="font-size:12px;color:var(--muted);padding:8px 10px;border:1px dashed var(--border);border-radius:8px;background:var(--surface-2);">
+        Unit-End <strong>${ueCnt}-Q Practice Bank</strong> is stored separately in the non-overlapping question pool (not stacked as Try These here).
+      </div>
+    </div>`;
 }
 
 function renderGtseClass8Hub(syl, q, hFilter) {
@@ -5733,13 +5829,18 @@ function renderGtseClass8Hub(syl, q, hFilter) {
       const pts = Array.isArray(tp.theoryPoints) ? tp.theoryPoints : [];
       const tbls = Array.isArray(tp.tables) ? tp.tables : [];
       const exs = Array.isArray(tp.examples) ? tp.examples : [];
+      const isPerTopicJee = Boolean(tp.isPerTopicJee && Array.isArray(tp.topics) && tp.topics.length);
       const mcqs = Array.isArray(tp.mcqs) ? tp.mcqs : [];
 
-      const mcqsBlock = mcqs.length ? `
-        <div class="syl-section-block syl-mcq-block">
-          <div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These Practice MCQs (${mcqs.length})</div>
-          ${mcqs.map((mq, qi) => renderGtseTryTheseCardHtml(tp, mq, qi, "hub")).join("")}
-        </div>` : "";
+      const bodyInnerHtml = isPerTopicJee
+        ? renderJeeUnitTopicsHtml(tp, "hub")
+        : `
+            ${pts.length ? `<div class="syl-section-block syl-theory-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Concept Summary</div>${pts.map(p => `<p class="math-font" style="margin:6px 0;color:var(--ink);">${renderGtseMathHtml(p)}</p>`).join("")}</div>` : ""}
+            ${(Array.isArray(tp.keyFormulas) && tp.keyFormulas.length) ? `<div class="gtse-formula-block"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Key Formulas &amp; Shortcuts (${tp.keyFormulas.length})</div><ul class="lesson-list" style="margin:2px 0 0;">${tp.keyFormulas.map(f => `<li class="math-font">${renderGtseMathHtml(f)}</li>`).join("")}</ul></div>` : ""}
+            ${(Array.isArray(tp.svgs) && tp.svgs.length) ? `<div class="syl-section-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Inline Concept Diagrams (${tp.svgs.length})</div>${tp.svgs.map(sv => `<div style="margin:8px 0;overflow-x:auto;">${sv}</div>`).join("")}</div>` : ""}
+            ${tbls.map(t => renderGtseTableHtml(t)).join("")}
+            ${renderGtseWorkedExamplesBlock(tp)}
+            ${mcqs.length ? `<div class="syl-section-block syl-mcq-block"><div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These Practice MCQs (${mcqs.length})</div>${mcqs.map((mq, qi) => renderGtseTryTheseCardHtml(tp, mq, qi, "hub")).join("")}</div>` : ""}`;
 
       const subjCls = getSubjectAccentClass(tp.subject);
       return `
@@ -5748,7 +5849,7 @@ function renderGtseClass8Hub(syl, q, hFilter) {
             <span style="min-width:0;flex:1;">
               <span class="badge b-indigo" style="margin-right:6px;">${escHtml(tp.subject)}</span>
               <strong>${escHtml(tp.title)}</strong>
-              ${mcqs.length ? `<span style="font-size:12px;color:var(--muted);margin-left:6px;">(${mcqs.length} MCQs)</span>` : ""}
+              ${isPerTopicJee ? `<span style="font-size:12px;color:var(--muted);margin-left:6px;">(${tp.topics.length} Topics · ${escHtml(tp.estMins || "")} min)</span>` : (mcqs.length ? `<span style="font-size:12px;color:var(--muted);margin-left:6px;">(${mcqs.length} MCQs)</span>` : "")}
             </span>
             <span class="row" style="gap:6px;flex-shrink:0;">
               <span class="badge ${hCls}">${escHtml(tp.heaviness)}</span>
@@ -5756,17 +5857,12 @@ function renderGtseClass8Hub(syl, q, hFilter) {
             </span>
           </summary>
           <div class="syl-body gtse-math">
-            ${pts.length ? `<div class="syl-section-block syl-theory-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Concept Summary</div>${pts.map(p => `<p class="math-font" style="margin:6px 0;color:var(--ink);">${renderGtseMathHtml(p)}</p>`).join("")}</div>` : ""}
-            ${(Array.isArray(tp.keyFormulas) && tp.keyFormulas.length) ? `<div class="gtse-formula-block"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Key Formulas &amp; Shortcuts (${tp.keyFormulas.length})</div><ul class="lesson-list" style="margin:2px 0 0;">${tp.keyFormulas.map(f => `<li class="math-font">${renderGtseMathHtml(f)}</li>`).join("")}</ul></div>` : ""}
-            ${(Array.isArray(tp.svgs) && tp.svgs.length) ? `<div class="syl-section-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Inline Concept Diagrams (${tp.svgs.length})</div>${tp.svgs.map(sv => `<div style="margin:8px 0;overflow-x:auto;">${sv}</div>`).join("")}</div>` : ""}
-            ${tbls.map(t => renderGtseTableHtml(t)).join("")}
-            ${renderGtseWorkedExamplesBlock(tp)}
-            ${mcqsBlock}
+            ${bodyInnerHtml}
             <hr class="syl-section-divider" />
             <div class="row-between" style="flex-wrap:wrap;gap:8px;">
               <button type="button" data-save-doubt="${escHtml(tp.id)}" class="btn btn-blue-soft btn-sm">${svgIco("help", "ui-ico-sm")}<span>Save to Doubts</span></button>
               <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
-                <input type="checkbox" data-syl-done="${escHtml(tp.id)}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Completed ✓" : "Mark Chapter Done"}
+                <input type="checkbox" data-syl-done="${escHtml(tp.id)}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Completed ✓" : (isPerTopicJee ? "Mark Unit Done" : "Mark Chapter Done")}
               </label>
             </div>
           </div>
@@ -5808,7 +5904,7 @@ function renderSyllabusBrowser() {
   }
   if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main") && APP_DATA && APP_DATA.isGtse) {
     const remCnt = syl.filter(tp => !state.topicsDone[`topic::${tp.id}`]).length;
-    document.getElementById("syllabusTotalClock").textContent = `${remCnt} / ${syl.length} Modules Left`;
+    document.getElementById("syllabusTotalClock").textContent = `${remCnt} / ${syl.length} ${currentClassId === "jee_main" ? "Units" : "Modules"} Left`;
     renderGtseClass8Hub(syl, q, hFilter);
     return;
   }
@@ -6172,7 +6268,7 @@ function openDayDetail(dayNum) {
 
 function renderGtseRevisionSheetHtml(d) {
   const sylMap = new Map((APP_DATA && APP_DATA.syllabus || []).map(ch => [ch.id, ch]));
-  const dayChaps = (d.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+  const revObj = (APP_DATA && APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || {};
   if (d.type === "exam_day") {
     const chk = (APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.revisionChecklist)) ? APP_DATA.meta.revisionChecklist : [];
     return `
@@ -6180,6 +6276,50 @@ function renderGtseRevisionSheetHtml(d) {
         <div class="syl-part-label">${svgIco("check", "ui-ico-sm")} Exam-Day Standalone Checklist (${currentClassId === "jee_main" ? "Jan 21" : "Dec 27"})</div>
         ${chk.map(item => `<p class="math-font" style="margin:5px 0;color:var(--ink);">${renderGtseMathHtml(item)}</p>`).join("")}
         <p class="math-font" style="margin:6px 0 0;color:var(--ink-2);"><strong>Marking Discipline:</strong> +4 Correct, −1 Wrong, 0 Unattempted — secure high-confidence ${currentClassId === "jee_main" ? "Physics, Chemistry &amp; Maths" : "MAT &amp; Science"} marks first, avoid blind guessing.</p>
+      </div>`;
+  }
+  if (revObj && revObj.isCumulative && Array.isArray(revObj.cumulativeRange) && revObj.cumulativeRange.length === 2) {
+    const [rStart, rEnd] = revObj.cumulativeRange;
+    const totalMins = getRecommendedRevisionMins(d);
+    const schDays = (APP_DATA && APP_DATA.schedule || []).filter(s => Number(s.day) >= rStart && Number(s.day) <= rEnd);
+    const totalUnits = schDays.reduce((acc, s) => acc + ((s.modules || []).length), 0);
+    return `
+      <div class="syl-section-block" data-cum-rev-bundle="${rStart}-${rEnd}" style="margin-bottom:8px;">
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <strong style="color:var(--primary);font-size:14px;">Cumulative Revision Bundle · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
+          <span class="badge b-amber">Realistic Budget: ${totalMins} min (~${totalUnits ? Math.max(4, Math.round(totalMins / totalUnits)) : 5} min/unit)</span>
+        </div>
+        ${schDays.map(sd => {
+          const dUnits = (sd.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+          const dayMin = Math.max(8, Math.round((totalMins * dUnits.length) / Math.max(1, totalUnits)));
+          return `
+            <details class="syl-acc" style="margin-bottom:6px;" ${Number(sd.day) === Number(rEnd) ? "open" : ""}>
+              <summary>
+                <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Units</span>
+                <span class="badge b-slate">${dayMin} min</span>
+              </summary>
+              <div class="syl-body gtse-math">
+                ${dUnits.map(ch => `
+                  <div style="padding:6px 0;border-bottom:1px dashed var(--border);">
+                    <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                      <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
+                      <span style="font-size:11.5px;color:var(--muted);">${Array.isArray(ch.topics) ? `${ch.topics.length} Topics` : ""}</span>
+                    </div>
+                    ${(Array.isArray(ch.theoryPoints) && ch.theoryPoints.length) ? `<ul class="lesson-list" style="margin:4px 0 0;">${ch.theoryPoints.slice(0, 5).map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul>` : ""}
+                    ${(Array.isArray(ch.keyFormulas) && ch.keyFormulas.length) ? `<div style="margin-top:3px;font-size:12px;color:var(--ink-2);"><strong>Key Formulas:</strong> ${ch.keyFormulas.slice(0, 2).map(f => renderGtseMathHtml(f)).join(" · ")}</div>` : ""}
+                  </div>`).join("")}
+              </div>
+            </details>`;
+        }).join("")}
+      </div>`;
+  }
+  const dayChaps = (d.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+  if (!dayChaps.length && Array.isArray(revObj.keyConcepts) && revObj.keyConcepts.length) {
+    return `
+      <div class="syl-section-block gtse-math">
+        <div class="syl-part-label">${svgIco("repeat", "ui-ico-sm")} Light Revision Checklist (${getRecommendedRevisionMins(d)} min)</div>
+        ${revObj.keyConcepts.map(c => `<p class="math-font" style="margin:4px 0;color:var(--ink);">${renderGtseMathHtml(c)}</p>`).join("")}
+        ${(Array.isArray(revObj.formulas) && revObj.formulas.length) ? `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2);"><strong>Reminders:</strong> ${revObj.formulas.map(f => renderGtseMathHtml(f)).join(" · ")}</div>` : ""}
       </div>`;
   }
   return dayChaps.map(ch => {
@@ -6291,33 +6431,33 @@ function renderGtseDayDetail(d) {
       const done = Boolean(state.topicsDone[`topic::${ch.id}`]);
       const pts = Array.isArray(ch.theoryPoints) ? ch.theoryPoints : [];
       const exs = Array.isArray(ch.examples) ? ch.examples : [];
+      const isPerTopicJee = Boolean(ch.isPerTopicJee && Array.isArray(ch.topics) && ch.topics.length);
       const mcqs = Array.isArray(ch.mcqs) ? ch.mcqs : [];
-      const mcqsHtml = mcqs.length ? `
-        <div class="stack-sm" style="margin-top:8px;">
-          <div class="sec-kicker" style="margin:0;">Practice MCQs (${mcqs.length})</div>
-          ${mcqs.map((mq, qi) => renderGtseTryTheseCardHtml(ch, mq, qi, "day")).join("")}
-        </div>` : "";
+      const dayUnitBody = isPerTopicJee
+        ? renderJeeUnitTopicsHtml(ch, "day")
+        : `
+            ${pts.length ? `<div class="syl-section-block syl-theory-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Concept Summary</div>${pts.map(p => `<p class="math-font" style="margin:6px 0;color:var(--ink);">${renderGtseMathHtml(p)}</p>`).join("")}</div>` : ""}
+            ${(Array.isArray(ch.keyFormulas) && ch.keyFormulas.length) ? `<div class="gtse-formula-block"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Key Formulas &amp; Shortcuts (${ch.keyFormulas.length})</div><ul class="lesson-list" style="margin:2px 0 0;">${ch.keyFormulas.map(f => `<li class="math-font">${renderGtseMathHtml(f)}</li>`).join("")}</ul></div>` : ""}
+            ${(Array.isArray(ch.svgs) && ch.svgs.length) ? `<div class="syl-section-block"><div class="syl-part-label">${svgIco("chart", "ui-ico-sm")} Concept Diagrams (${ch.svgs.length})</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">${ch.svgs.map(sv => `<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;overflow:auto;">${sv}</div>`).join("")}</div></div>` : ""}
+            ${renderGtseWorkedExamplesBlock(ch)}
+            ${mcqs.length ? `<div class="syl-section-block syl-mcq-block"><div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These Practice MCQs (${mcqs.length})</div><div class="stack-sm" style="margin-top:8px;"><div class="sec-kicker" style="margin:0;">Practice MCQs (${mcqs.length})</div>${mcqs.map((mq, qi) => renderGtseTryTheseCardHtml(ch, mq, qi, "day")).join("")}</div></div>` : ""}`;
       return `
         <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" ${cIdx === 0 ? "open" : ""}>
           <summary style="${done ? 'background:var(--emerald-bg);' : ''}">
             <span style="min-width:0;flex:1;">
               <span class="badge b-indigo" style="margin-right:6px;">${escHtml(ch.subject)}</span>
               <strong>${escHtml(ch.title)}</strong>
-              <span style="font-size:12px;color:var(--muted);margin-left:6px;">(${mcqs.length} MCQs)</span>
+              <span style="font-size:12px;color:var(--muted);margin-left:6px;">${isPerTopicJee ? `(${ch.topics.length} Topics · ${escHtml(ch.estMins || "")} min)` : `(${mcqs.length} MCQs)`}</span>
             </span>
             <span class="badge ${done ? 'b-green-soft' : 'b-slate'}">${done ? 'Done ✓' : 'Study'}</span>
           </summary>
           <div class="syl-body gtse-math">
-            ${pts.length ? `<div class="syl-section-block syl-theory-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Concept Summary</div>${pts.map(p => `<p class="math-font" style="margin:6px 0;color:var(--ink);">${renderGtseMathHtml(p)}</p>`).join("")}</div>` : ""}
-            ${(Array.isArray(ch.keyFormulas) && ch.keyFormulas.length) ? `<div class="gtse-formula-block"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Key Formulas &amp; Shortcuts (${ch.keyFormulas.length})</div><ul class="lesson-list" style="margin:2px 0 0;">${ch.keyFormulas.map(f => `<li class="math-font">${renderGtseMathHtml(f)}</li>`).join("")}</ul></div>` : ""}
-            ${(Array.isArray(ch.svgs) && ch.svgs.length) ? `<div class="syl-section-block"><div class="syl-part-label">${svgIco("chart", "ui-ico-sm")} Concept Diagrams (${ch.svgs.length})</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">${ch.svgs.map(sv => `<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;overflow:auto;">${sv}</div>`).join("")}</div></div>` : ""}
-            ${renderGtseWorkedExamplesBlock(ch)}
-            ${mcqsHtml ? `<div class="syl-section-block syl-mcq-block"><div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These Practice MCQs (${mcqs.length})</div>${mcqsHtml}</div>` : ""}
+            ${dayUnitBody}
             <hr class="syl-section-divider" />
             <div class="row-between" style="flex-wrap:wrap;gap:8px;">
               <button type="button" data-gd-doubt="${escHtml(ch.id)}" class="btn btn-blue-soft btn-sm">${svgIco("help", "ui-ico-sm")}<span>Save to Doubts</span></button>
               <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
-                <input type="checkbox" data-gd-done="${escHtml(ch.id)}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Completed ✓" : "Mark Chapter Done"}
+                <input type="checkbox" data-gd-done="${escHtml(ch.id)}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Completed ✓" : (isPerTopicJee ? "Mark Unit Done" : "Mark Chapter Done")}
               </label>
             </div>
           </div>
@@ -6335,14 +6475,16 @@ function renderGtseDayDetail(d) {
   document.getElementById("dayDetailRevisionCard").innerHTML = (() => {
     const recMins = getRecommendedRevisionMins(d);
     const allDayDone = dayChaps.length > 0 && doneCount === dayChaps.length;
+    const isCumDay = Boolean(d.isCumulativeRev && Array.isArray(d.cumRevRange) && d.cumRevRange.length === 2);
+    const revTitleTxt = isCumDay ? `Now Start Cumulative Revision (Days ${d.cumRevRange[0]}–${d.cumRevRange[1]})` : "Now Start Revision";
     return `
       <div style="padding:14px 2px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div>
-          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : "Next Step After Day Plan"}</div>
-          <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink);">Now Start Revision</h3>
+          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : (isCumDay ? `Cumulative Mock Prep · Days ${d.cumRevRange[0]}–${d.cumRevRange[1]}` : "Next Step After Day Plan")}</div>
+          <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink);">${escHtml(revTitleTxt)}</h3>
           <div style="font-size:13px;color:var(--ink-2);">Recommended Revision Time for Day ${d.day}: <strong>${recMins} mins</strong>${revDone ? ' · <span style="color:var(--emerald);font-weight:700;">Completed ✓</span>' : ''}</div>
         </div>
-        <button type="button" id="gtseNowStartRevBtn" class="btn ${allDayDone ? 'btn-emerald' : 'btn-primary'}">${svgIco("repeat", "ui-ico-sm")}<span>Now Start Revision (${recMins} min)</span></button>
+        <button type="button" id="gtseNowStartRevBtn" class="btn ${allDayDone ? 'btn-emerald' : 'btn-primary'}">${svgIco("repeat", "ui-ico-sm")}<span>${escHtml(revTitleTxt)} (${recMins} min)</span></button>
       </div>`;
   })();
   document.getElementById("gtseNowStartRevBtn")?.addEventListener("click", () => openRevisionForDay(d.day, true));
@@ -7394,7 +7536,7 @@ function renderQuizzes() {
   const subEl = document.getElementById("quizzesPageSub");
   if (subEl) {
     subEl.textContent = isJee
-      ? "Jan 2 – Jan 18 Namaz Study Plan: 14 daily 75-Q JEE-pattern quizzes (1,050 authentic unused PYQs, +4 / -1 / 0, 300 Marks). Zero overlap with Try These, Unit-End sets, or the 3 Cumulative Mocks."
+      ? "Jan 2 – Jan 18 Namaz Study Plan: 17 daily 75-Q JEE-pattern quizzes (1,275 authentic unused PYQs, +4 / -1 / 0, 300 Marks) + 3 Cumulative Mocks + 2,160 Unit-End & 288 surplus PYQs parked cleanly in overflow pool."
       : (isBcom
       ? "Dec 21 – Jan 4 Namaz Study Plan: 225 MCQs (15 MCQs/Day × 15 Days) across all 5 subjects (50-MCQ Master Bank + Paper 5 Z030301). Zero negative marking."
       : (isGtse
@@ -8691,7 +8833,7 @@ function renderTryTheseReport() {
             </details>` : "";
 
           const chRef = sylMap.get(r.topicId);
-          const mqRef = (chRef && Array.isArray(chRef.mcqs)) ? chRef.mcqs[Math.max(0, (Number(r.qNum) || 1) - 1)] : null;
+          const mqRef = getChapterMcqAt(chRef, Math.max(0, (Number(r.qNum) || 1) - 1));
           const expHtml = (isGtse && mqRef && mqRef.exp)
             ? `<div style="margin-top:8px;">
                  <button type="button" class="btn btn-blue-soft btn-sm try-rep-sol-btn" data-try-rep-sol="${escHtml(r.key || `${r.topicId}::q_${r.qNum}`)}" aria-expanded="false">${svgIco("book", "ui-ico-sm")}<span>Show Solution</span></button>
