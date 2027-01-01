@@ -5379,14 +5379,14 @@ function renderGtseMathHtml(rawText) {
     .replace(/\\{1,3}emptyset\b/g, "∅")
     .replace(/\\{1,3}times\b/g, "×")
     .replace(/\\{1,3}div\b/g, "÷")
-    .replace(/\\{1,3}cdot\b/g, "·")
+    .replace(/\\{1,3}cdot(?![sp])/g, " · ")
     .replace(/\\{1,3}pm\b/g, "±")
     .replace(/\\{1,3}mp\b/g, "∓")
     .replace(/\\{1,3}leq?\b/g, "≤")
     .replace(/\\{1,3}geq?\b/g, "≥")
     .replace(/\\{1,3}neq?\b/g, "≠")
     .replace(/\\{1,3}approx\b/g, "≈")
-    .replace(/\\{1,3}equiv\b/g, "≡")
+    .replace(/\\{1,3}equiv/g, " ≡ ")
     .replace(/\\{1,3}propto\b/g, "∝")
     .replace(/\\{1,3}cong\b/g, "≅")
     .replace(/\\{1,3}sim\b/g, "∼")
@@ -5424,6 +5424,17 @@ function renderGtseMathHtml(rawText) {
     .replace(/\\{1,3}([=+\-−×÷≤≥≠()[\]])/g, "$1");
 
   let h = escHtml(t);
+  // Stash **bold** and *italic* BEFORE inserting fraction/sup/sub HTML tags so **x^2** never breaks!
+  const emSlots = [];
+  const stashEm = (tag, body) => {
+    const idx = emSlots.length;
+    emSlots.push(`<${tag}>${body}</${tag}>`);
+    return `\u0003E${idx}\u0004`;
+  };
+  h = h.replace(/\*\*([^*\n]+?)\*\*/g, (_, b) => stashEm("strong", b));
+  h = h.replace(/(?<![A-Za-z0-9\*])\*([A-Za-z][A-Za-z0-9 ,\-]{0,28})\*(?![A-Za-z0-9\*])/g, (_, b) => stashEm("em", b));
+  // Strip any stray unmatched double-asterisk token after paired bold conversion
+  h = h.replace(/\*\*/g, "");
   const fracs = [];
   const stashFrac = (n, d) => {
     const idx = fracs.length;
@@ -5452,10 +5463,11 @@ function renderGtseMathHtml(rawText) {
   h = h.replace(/\(((?:[^()\u0001\u0002]|\([^()\u0001\u0002]*\)){1,56})\)\s*\/\s*([−\-]?(?:[√∛]?\d+(?:\.\d+)?°?|[a-zA-ZθπαβγΔ°]+)(?:\^(?:\([^)]+\)|[−\-]?[A-Za-z0-9]+))?)/g, (full, n, d) => shouldSkipFrac(n, d) ? full : stashFrac(n, d));
   // C) token / (expr) (e.g. 3/(x + 1), 23 / (2^4 × 5^3), 600/(v − 200))
   h = h.replace(/(^|[\s=(,;:[+−\-×÷^<>])([−\-]?(?:[√∛]?\d+(?:\.\d+)?°?|[a-zA-ZθπαβγΔ°]+)(?:\^(?:\([^)]+\)|[−\-]?[A-Za-z0-9]+))?)\s*\/\s*\(((?:[^()\u0001\u0002]|\([^()\u0001\u0002]*\)){1,56})\)/g, (full, lead, n, d) => shouldSkipFrac(n, d) ? full : (lead + stashFrac(n, d)));
-  // D) standalone numeric / algebraic slash fractions (e.g. −5/7, 3/4, x^2/16, R/n^2, 25/√3, 5n/9, 360° / 40°, 9000/600)
+  // D) standalone numeric / algebraic slash fractions (e.g. −5/7, 3/4, x^2/16, R/n^2, 25/√3, 5n/9, 360° / 40°, 9000/600, E/B)
+  const physRatios = /^(E\/B|V\/I|F\/A|F\/q|P\/V|Q\/V|W\/q|W\/Q|P\/T|B\/H|I\/A|V\/R|V\/d|F\/m|m\/V|Q\/t|W\/t|E\/t)$/;
   h = h.replace(/(^|[\s=(,;:[+−\-×÷^<>])([−\-]?(?:\d+(?:\.\d+)?°?(?:[a-zA-ZθπαβγΔ])?(?:\^[−\-]?[A-Za-z0-9]+)?|[√∛]\d+|[√∛][a-zA-Z]|[a-zA-ZθπαβγΔ]{1,3}(?:\^[−\-]?[A-Za-z0-9]+)?))\s*\/\s*([−\-]?(?:\d+(?:\.\d+)?°?(?:[a-zA-ZθπαβγΔ])?(?:\^[−\-]?[A-Za-z0-9]+)?|[√∛]\d+|[√∛][a-zA-Z]|[a-zA-ZθπαβγΔ]{1,3}(?:\^[−\-]?[A-Za-z0-9]+)?))(?=[\s).,;:\]?!+−\-×÷^=<>]|$)/g, (full, lead, n, d) => {
     if (shouldSkipFrac(n, d)) return full;
-    if (/^[A-Z]$/.test(n) && /^[A-Z]$/.test(d)) return full;
+    if (/^[A-Z]$/.test(n) && /^[A-Z]$/.test(d) && !physRatios.test(`${n}/${d}`)) return full;
     return lead + stashFrac(n, d);
   });
 
@@ -5464,20 +5476,26 @@ function renderGtseMathHtml(rawText) {
   h = h.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
   h = h.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>");
   h = h.replace(/\^([−\-]?[A-Za-z0-9]+)/g, "<sup>$1</sup>");
-  // Format subscripts (_{...}, n_1, u_2, R_eq, H_2O), **bold**, and *italic* safely outside HTML tags
-  h = h.split(/(<[^>]+>)/g).map(seg => {
-    if (!seg || seg.charAt(0) === "<") return seg;
-    return seg
-      .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
-      .replace(/(?<![a-z]{2}_?)(?<![0-9_])([A-Za-zθπαβγΔμρσωη])_(\d+)(?![0-9_])/g, (full, ch, num, off, str) => {
-        const prev = str.slice(Math.max(0, off - 3), off);
-        if (/[a-z]{2}$/.test(prev)) return full;
-        return `${ch}<sub>${num}</sub>`;
-      })
-      .replace(/(?<![A-Za-z0-9_])([A-Za-zθπαβγΔμρσωη])_([A-Za-z]{1,4})(?![A-Za-z0-9_])/g, "$1<sub>$2</sub>")
-      .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/(?<![A-Za-z0-9\*])\*([A-Za-z][A-Za-z0-9 ,\-]{0,28})\*(?![A-Za-z0-9\*])/g, "<em>$1</em>");
-  }).join("");
+  // Format subscripts safely outside HTML tags, then restore bold/italic slots (and recurse once inside <strong>/<em> for nested ^/_!)
+  const fmtSub = (s) => s
+    .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+    .replace(/(?<![a-z]{2}_?)(?<![0-9_])([A-Za-zθπαβγΔμρσωη])_(\d+)(?![0-9_])/g, (full, ch, num, off, str) => {
+      const prev = str.slice(Math.max(0, off - 3), off);
+      if (/[a-z]{2}$/.test(prev)) return full;
+      return `${ch}<sub>${num}</sub>`;
+    })
+    .replace(/(?<![A-Za-z0-9_])([A-Za-zθπαβγΔμρσωη])_([A-Za-z]{1,4})(?![A-Za-z0-9_])/g, "$1<sub>$2</sub>");
+  h = h.split(/(<[^>]+>)/g).map(seg => (!seg || seg.charAt(0) === "<") ? seg : fmtSub(seg)).join("");
+  h = h.replace(/\u0003E(\d+)\u0004/g, (_, idx) => {
+    const rawEm = emSlots[Number(idx)] || "";
+    return rawEm.replace(/^<(strong|em)>([\s\S]*)<\/\1>$/, (__, tag, body) => {
+      const b2 = body
+        .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
+        .replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
+        .replace(/\^([−\-]?[A-Za-z0-9]+)/g, "<sup>$1</sup>");
+      return `<${tag}>${fmtSub(b2)}</${tag}>`;
+    });
+  });
   return h;
 }
 
@@ -5714,9 +5732,10 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
                 <div class="syl-part-label jee-bullet-head" style="color:var(--emerald);">• ${exs.length} Solved Examples (Step-by-Step):</div>
                 ${exs.map((ex, ei) => {
                   const steps = Array.isArray(ex.steps) && ex.steps.length ? ex.steps : (ex.body ? [ex.body] : []);
+                  const cleanExTitle = String(ex.title || "").replace(/^Example\s+\d+\s*[·:\-–]?\s*/i, "").trim();
                   return `
                     <div class="gtse-ex-card" style="padding:8px 0;border-bottom:1px dashed var(--border);">
-                      <strong class="jee-bullet-head" style="color:var(--primary);">• Example ${ei + 1} · ${renderGtseMathHtml(ex.title || "")}:</strong>
+                      <strong class="jee-bullet-head" style="color:var(--primary);">• Example ${ei + 1}${cleanExTitle ? ` · ${renderGtseMathHtml(cleanExTitle)}` : ""}:</strong>
                       ${linesHtml(steps)}
                     </div>`;
                 }).join("")}
