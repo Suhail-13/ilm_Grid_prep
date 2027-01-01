@@ -551,7 +551,7 @@ Every IUPAC name is just **5 LEGO blocks glued together in exact order**:
        - **1,2-positions:** *ortho* (*o*-) — adjacent carbons.
        - **1,3-positions:** *meta* (*m*-) — separated by 1 carbon.
        - **1,4-positions:** *para* (*p*-) — directly opposite carbons.
-       - **Accepted parent IUPAC base names for benzene:** **toluene** (methylbenzene), **phenol** (hydroxybenzene), **aniline** (**aminobenzene** — literally the *same* compound!), **anisole** (methoxybenzene), **benzaldehyde**, **benzoic acid**, **acetophenone** ($\text{C}_6\text{H}_5\text{COCH}_3$), **styrene** (vinylbenzene / phenylethene).
+       - **Accepted parent IUPAC base names for benzene:** **toluene** (methylbenzene), **phenol** (hydroxybenzene), **aniline** (**aminobenzene** — literally the **same** compound!), **anisole** (methoxybenzene), **benzaldehyde**, **benzoic acid**, **acetophenone** ($\text{C}_6\text{H}_5\text{COCH}_3$), **styrene** (vinylbenzene / phenylethene).
        - In polysubstituted benzenes like **3-bromo-2-hydroxy-5-nitrobenzoic acid**, the highest-priority group (`–COOH`) fixes **C1**, then travel to give the lowest locant set (`2, 3, 5` beats `3, 5, 6`!), and list prefixes alphabetically (`bromo` before `hydroxy` before `nitro`).
 
 2. **Must-Know Trivial / Common Names Tested Directly in JEE Main:**

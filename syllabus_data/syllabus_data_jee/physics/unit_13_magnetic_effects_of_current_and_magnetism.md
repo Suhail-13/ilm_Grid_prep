@@ -211,7 +211,7 @@ b) $\mu_0 I/(2\pi a)$
 c) $\mu_0 I/(\pi a)$
 d) $2\mu_0 I/(\pi a)$
 
-10. **[Conceptual]** A single turn circular loop carries $I$ and creates $B_0$ at its center. If the *same* wire is rewound tightly into a $2$-turn coil of radius $R/2$ carrying the same $I$, the new center field is:
+10. **[Conceptual]** A single turn circular loop carries $I$ and creates $B_0$ at its center. If the **same** wire is rewound tightly into a $2$-turn coil of radius $R/2$ carrying the same $I$, the new center field is:
 a) $2B_0$
 b) $4B_0$
 c) $B_0$
@@ -275,7 +275,7 @@ d) $25$
 6. **c:** $\theta = \pi/2 \implies B = \frac{\mu_0 I(\pi/2)}{4\pi R} = \frac{\mu_0 I}{8R}$.
 7. **c:** $(1 + x^2/R^2)^{3/2} = 8 \implies 1 + x^2/R^2 = 4 \implies x = \sqrt{3}\,R$.
 8. **c:** $1\text{ T} = 10^4\text{ G}$.
-9. **c:** Opposite currents create fields in the *same* direction midway between them: $2\times \frac{\mu_0 I}{2\pi a} = \frac{\mu_0 I}{\pi a}$.
+9. **c:** Opposite currents create fields in the **same** direction midway between them: $2\times \frac{\mu_0 I}{2\pi a} = \frac{\mu_0 I}{\pi a}$.
 10. **b:** $B \propto N/R$ (since $N=2, R'=R/2$), so $B' = \frac{2}{1/2}B_0 = 4B_0$ ($N^2$ rule!).
 11. **c:** Centroid distance $d = \frac{a}{2\sqrt{3}} = \frac{4\sqrt{3}}{2\sqrt{3}} = 2\text{ cm} = 0.02\text{ m}$. Each side ($\theta_1 = \theta_2 = 60^\circ$) gives $B_1 = \frac{10^{-7}(2)}{0.02}\sqrt{3} = \sqrt{3}\times 10^{-5}\text{ T}$. Total $= 3B_1 = 3\sqrt{3}\times 10^{-5}\text{ T} \implies \alpha = 3\sqrt{3}$.
 12. **b:** At $x = \sqrt{3}R$: $B = \frac{16}{(1 + 3)^{3/2}} = \frac{16}{8} = 2\mu\text{T}$.

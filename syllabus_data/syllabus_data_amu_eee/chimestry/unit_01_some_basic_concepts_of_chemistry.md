@@ -232,7 +232,7 @@ John Dalton united all the mass laws with five bold postulates:
 **Where Dalton's Theory Needed Updating (Exam Favorite!):**
 
 - **Atoms are divisible:** They contain subatomic particles—protons, neutrons, and electrons.
-- **Isotopes break postulate 2:** Atoms of the *same* element can have different masses (for example, $^{12}\text{C}$, $^{13}\text{C}$, and $^{14}\text{C}$, or $^{35}\text{Cl}$ and $^{37}\text{Cl}$).
+- **Isotopes break postulate 2:** Atoms of the **same** element can have different masses (for example, $^{12}\text{C}$, $^{13}\text{C}$, and $^{14}\text{C}$, or $^{35}\text{Cl}$ and $^{37}\text{Cl}$).
 - **Isobars break the other half of postulate 2:** Atoms of *different* elements can have the same mass number (for example, $^{40}\text{Ar}$ and $^{40}\text{Ca}$).
 - **Atoms of the same element can form different solids (allotropes):** Graphite and diamond are both pure carbon yet behave very differently.
 - **Could not explain Gay-Lussac's law of gaseous volumes** or distinguish cleanly between an **atom** (smallest unit of an element taking part in a reaction) and a **molecule** (smallest unit capable of independent existence in gases like $\text{O}_2$, $\text{H}_2$, $\text{N}_2$).
@@ -276,11 +276,11 @@ John Dalton united all the mass laws with five bold postulates:
 - **Swapping Precision and Accuracy:** Tightly grouped wrong readings = *precise but not accurate*.
 - **Counting leading zeros as significant figures:** In $0.00253$, the three leading zeros are **not** significant—it has $3$ sig figs, NOT $5$ or $6$.
 - **Assuming Law of Conservation of Mass fails when gas escapes:** If you burn wood in an *open* bowl, the ash weighs less only because $\text{CO}_2$ and $\text{H}_2\text{O}$ vapour escaped into the room! In a closed container, total mass stays identical.
-- **Forgetting Dalton's Law of Multiple Proportions vs Law of Definite Proportions:** *One* compound from two different sources = Definite Proportions. *Two or more* different compounds made from the *same* two elements (like $\text{CO}$ and $\text{CO}_2$, or $\text{NO}$ and $\text{NO}_2$) = Multiple Proportions.
+- **Forgetting Dalton's Law of Multiple Proportions vs Law of Definite Proportions:** *One* compound from two different sources = Definite Proportions. *Two or more* different compounds made from the **same** two elements (like $\text{CO}$ and $\text{CO}_2$, or $\text{NO}$ and $\text{NO}_2$) = Multiple Proportions.
 
 #### AMUEEE / JEE Speed Shortcuts
 
-- **3-Second Law Identifier:** Spot 2 sources of the *same* formula → **Definite Proportions**. Spot 2+ different formulas of the *same* pair of elements → **Multiple Proportions**. Spot gas volumes ($\text{mL}$ or $\text{L}$) at constant $T, P$ → **Gay-Lussac / Avogadro**. Spot reactants weight = products weight → **Conservation of Mass**.
+- **3-Second Law Identifier:** Spot 2 sources of the **same** formula → **Definite Proportions**. Spot 2+ different formulas of the **same** pair of elements → **Multiple Proportions**. Spot gas volumes ($\text{mL}$ or $\text{L}$) at constant $T, P$ → **Gay-Lussac / Avogadro**. Spot reactants weight = products weight → **Conservation of Mass**.
 - **Multiple Proportions Ratio Trick:** If compound 1 has $p_1\%$ of $A$ and compound 2 has $p_2\%$ of $A$, instantly compute $\dfrac{100 - p_1}{p_1} : \dfrac{100 - p_2}{p_2}$. No need to assume $100\text{ g}$ separately—just divide remaining percent by $p$!
 - **Sig Fig Instant Scan:** Turn any decimal mentally into scientific notation $a \times 10^b$—the exact count of digits in $a$ (keeping any trailing zeros written after the decimal point) is the number of sig figs. Example: $0.00253 = 2.53 \times 10^{-3} \Rightarrow 3$; $15.0 = 1.50 \times 10^1 \Rightarrow 3$.
 
@@ -472,7 +472,7 @@ d) $120\text{ mL}$
 7. **c:** $^{\circ}\text{F} = \frac{9}{5}(37.0) + 32 = 66.6 + 32 = 98.6\,^{\circ}\text{F}$. $K = 37.0 + 273.15 = 310.15\text{ K}$.
 8. **d:** Maharshi Kanada (India, ~600 BCE) proposed *Paramanu* as the smallest indivisible particle of matter.
 9. **a:** Student Q's readings ($4.20\text{ g}$ and $4.21\text{ g}$) are only $0.01\text{ g}$ apart (high precision), yet about $0.80\text{ g}$ away from the true $5.00\text{ g}$ value (low accuracy). Student P is both precise and accurate.
-10. **d:** $\text{H}_2\text{O}$ and $\text{D}_2\text{O}$ involve hydrogen and its isotope deuterium—not two different compounds formed by combining different numbers of atoms of the *same* two elements. (And they have different mass ratios due to differing isotopic mass.)
+10. **d:** $\text{H}_2\text{O}$ and $\text{D}_2\text{O}$ involve hydrogen and its isotope deuterium—not two different compounds formed by combining different numbers of atoms of the **same** two elements. (And they have different mass ratios due to differing isotopic mass.)
 11. **b:** By Avogadro's Law, equal volumes of all gases at the same $T$ and $P$ contain the same number of **molecules**. (Atom counts differ because $\text{O}_2$ has $2$ atoms/molecule while $\text{SO}_2$ has $3$; masses and densities differ because molar masses are $32$ vs $64\text{ g/mol}$.)
 12. **c:** By the Law of Conservation of Mass, total mass of water $= 6.0 + 48.0 = 54.0\text{ g}$.
 13. **d:** Isotopes (like $^{35}\text{Cl}$ and $^{37}\text{Cl}$) are atoms of the same element with *different* atomic masses, directly contradicting Dalton's postulate that all atoms of an element are identical in mass.

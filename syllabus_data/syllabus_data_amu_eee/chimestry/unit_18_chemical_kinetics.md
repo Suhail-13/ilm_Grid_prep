@@ -142,7 +142,7 @@ Notice the wording trap! **"Rate of disappearance of $\text{H}_2$"** means $-\fr
 
 ##### 3. Factors Affecting the Rate of a Reaction
 
-1. **Concentration (or Pressure of gases):** Higher concentration means more reactant molecules per unit volume $\implies$ more frequent collisions $\implies$ faster rate (except zero-order reactions!). Note: adding pure extra solution of the *same* molarity does **not** change concentration or rate!
+1. **Concentration (or Pressure of gases):** Higher concentration means more reactant molecules per unit volume $\implies$ more frequent collisions $\implies$ faster rate (except zero-order reactions!). Note: adding pure extra solution of the **same** molarity does **not** change concentration or rate!
 2. **Temperature:** Increasing temperature increases kinetic energy and the fraction of energetic collisions; for most reactions, a **$10^\circ\text{C}$ rise roughly doubles or triples the rate**.
 3. **Surface Area of Solids:** Crushing or powdering a solid reactant exposes far more surface particles to collisions, speeding up the reaction (coal dust burns explosively compared to a single coal lump).
 4. **Nature of Reactants:** Ionic reactions (bond-free electron/ion attractions) are instant; covalent reactions require breaking strong bonds first and are slower (e.g., $\text{NO}$ oxidizes rapidly in air while $\text{CO}$ oxidizes slowly).

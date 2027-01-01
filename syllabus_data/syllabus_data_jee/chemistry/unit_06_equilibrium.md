@@ -400,7 +400,7 @@ Notice the word **partially**—the system fights back against the push, reducin
      - Example (Haber process): $\text{N}_2(g) + 3\text{H}_2(g) \rightleftharpoons 2\text{NH}_3(g)$. Left side $= 4$ gas moles; right side $= 2$ gas moles. High pressure pushes **forward** ($\to$), boosting $\text{NH}_3$ yield!
      - **Important nuance (JEE 2025 trap!):** Shrinking volume instantly *increases* the molar concentration ($n/V$) of **both reactants and products**! Product rises *more* because of the forward shift, while $K_c$ and $K_p$ remain completely **unchanged**!
    - **Decrease pressure** (by **expanding volume $V$**): Shifts toward the side with **MORE moles of gas** (e.g., $\text{PCl}_5(g) \rightleftharpoons \text{PCl}_3(g) + \text{Cl}_2(g)$ shifts forward when $P$ decreases!).
-   - **If $\Delta n_g = 0$** (e.g., $\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$): Both sides have the *same* number of gas moles, so pressure/volume change causes **NO shift** in equilibrium composition!
+   - **If $\Delta n_g = 0$** (e.g., $\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$): Both sides have the **same** number of gas moles, so pressure/volume change causes **NO shift** in equilibrium composition!
    - **Does $K$ change?** **NO!**
 
 3. **Factor 3 — Change in Temperature (The ONLY Factor That Changes $K$!):**

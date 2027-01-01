@@ -805,7 +805,7 @@ Fill a glass slightly past the brim and water bulges upward like an invisible st
    - **Right angle ($\theta_c = 90^\circ$):** Flat meniscus $\implies$ zero rise/fall!
 4. **Capillary Rise (Jurin's Law):**
    $$h = \frac{2T\cos\theta_c}{\rho g r} \qquad \left(h \propto \frac{1}{r} \implies hr = \text{const!}\right)$$
-   - **Tilted capillary tube (angle $\alpha$ with vertical):** Vertical height $h$ stays the *same*; liquid length along tube becomes $\ell = \frac{h}{\cos\alpha}$!
+   - **Tilted capillary tube (angle $\alpha$ with vertical):** Vertical height $h$ stays the **same**; liquid length along tube becomes $\ell = \frac{h}{\cos\alpha}$!
    - **Insufficient tube length ($h' < h$):** Water does **NOT** overflow like a fountain—it climbs to the top rim and flattens its meniscus radius $R'$ so that $h' R' = h r$!
 
 <svg viewBox="0 0 640 245" width="100%" style="max-width:720px; height:auto; display:block; margin:12px auto;" xmlns="http://www.w3.org/2000/svg">

@@ -242,7 +242,7 @@ That tiny picture explains **ALL of Alcohol Chemistry** — zero guesswork! Look
    $$\text{CH}_3\text{–CH=CH}_2 + \text{H}_2\text{O} \xrightarrow{\text{H}^+} \text{CH}_3\text{–CH(OH)–CH}_3$$
 2. **From Alkenes — Hydroboration–Oxidation (Anti-Markovnikov, *syn*, NO rearrangement):**
    - $(\text{R–CH=CH}_2)_3 + \text{BH}_3 \xrightarrow{\text{THF}} (\text{R–CH}_2\text{–CH}_2)_3\text{B} \xrightarrow{\text{H}_2\text{O}_2,\;\text{aq. NaOH}} 3\,\text{R–CH}_2\text{CH}_2\text{OH} + \text{B(OH)}_3$
-   - *Who goes where?* $-\text{OH}$ attaches to the **less substituted** $\text{C=C}$ carbon; **$\text{H}$ and $-\text{OH}$** end up on the *same* face!
+   - *Who goes where?* $-\text{OH}$ attaches to the **less substituted** $\text{C=C}$ carbon; **$\text{H}$ and $-\text{OH}$** end up on the **same** face!
 3. **From Carbonyl Compounds by Reduction:**
    - **Aldehydes** $\xrightarrow{\text{H}_2/\text{Ni or Pt},\;\text{NaBH}_4,\;\text{or }\text{LiAlH}_4}$ **$1^\circ$ alcohol** ($\text{R–CH}_2\text{OH}$).
    - **Ketones** $\xrightarrow{\text{H}_2/\text{Ni},\;\text{NaBH}_4,\;\text{or }\text{LiAlH}_4}$ **$2^\circ$ alcohol** ($\text{R}_2\text{CH–OH}$).

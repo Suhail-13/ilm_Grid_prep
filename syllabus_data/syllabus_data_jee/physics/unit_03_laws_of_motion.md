@@ -46,7 +46,7 @@ When a standing bus suddenly lurches forward, your feet move ahead with the floo
    - For every action force $\vec{F}_{AB}$ exerted by body $A$ on body $B$, there is an equal and opposite reaction force $\vec{F}_{BA}$ exerted by body $B$ on body $A$:
      $$\vec{F}_{AB} = -\vec{F}_{BA}$$
    - **Three strict tests for a true action–reaction pair:** (i) same nature (both contact normal, both gravitational, etc.), (ii) act simultaneously, and (iii) act on **two DIFFERENT bodies**—so they NEVER cancel each other when drawing the FBD of one body!
-   - *Classic trap:* Weight $mg$ (Earth pulling block) and Normal $N$ (table pushing block) both act on the *same* block, so they are NOT an action–reaction pair!
+   - *Classic trap:* Weight $mg$ (Earth pulling block) and Normal $N$ (table pushing block) both act on the **same** block, so they are NOT an action–reaction pair!
 6. **Normal Reaction ($N$) & Apparent Weight in a Lift:**
    - Normal reaction is always **perpendicular to the contact surface**, pushing *into* each body ($N \ge 0$; if $N$ becomes zero, the body loses contact).
    - For a person of mass $m$ on a weighing machine inside a lift:
@@ -118,7 +118,7 @@ When a standing bus suddenly lurches forward, your feet move ahead with the floo
 - **Condition:** $\vec{F} = m\vec{a}$ applies strictly in **inertial** frames using the **net external** force on the chosen system.
 
 #### Common Mistakes & Traps
-1. **Confusing $N$ and $mg$ as an action–reaction pair:** They act on the *same* body and are not even equal when the lift accelerates! The reaction to Earth pulling you down ($mg$) is *you pulling Earth up* ($mg$).
+1. **Confusing $N$ and $mg$ as an action–reaction pair:** They act on the **same** body and are not even equal when the lift accelerates! The reaction to Earth pulling you down ($mg$) is *you pulling Earth up* ($mg$).
 2. **Writing $J = 0$ on an elastic rebound:** Speed is unchanged, *velocity* flips sign! So $\Delta v = (-u) - u = -2u$.
 3. **Mixing mass in grams with N:** Always convert $m$ (g $\to$ kg) and $s$ (cm $\to$ m) before computing $F = ma$.
 4. **Assuming "zero velocity means zero force":** At the highest point of a thrown ball, $v = 0$, yet $F_{\text{net}} = mg \neq 0$!
@@ -1812,7 +1812,7 @@ d) $3.0\text{ N}$
 25. **a:** $a = \frac{20}{3+1} = 5\text{ m/s}^2$. Contact force accelerates the $1\text{ kg}$ block alone: $N = 1 \times 5 = 5\text{ N}$.
 26. **c:** Acceleration $a = \frac{F}{M}$. Segment behind the cut has length $\frac{3L}{4}$ and mass $\frac{3M}{4}$, so $T = \frac{3M}{4} \cdot \frac{F}{M} = \frac{3F}{4}$.
 27. **c:** $kx = m(g + a) = 3(10 + 5) = 45\text{ N} \implies x = \frac{45}{100} = 0.45\text{ m}$.
-28. **b:** Cutting a spring and immediately rejoining the *same* pieces in series recovers the exact original length $L$, hence the exact original stiffness $15\text{ N/m}$!
+28. **b:** Cutting a spring and immediately rejoining the **same** pieces in series recovers the exact original length $L$, hence the exact original stiffness $15\text{ N/m}$!
 29. **b:** $2(9) + 3v = 0 \implies v = -6\text{ m/s}$ (speed $6\text{ m/s}$).
 30. **c:** $a_{\max} = \mu_s g = 4\text{ m/s}^2$, so $F_{\max} = (3 + 5) \times 4 = 32\text{ N}$.
 31. **b:** Friction drives the *lower* $5\text{ kg}$ block: $f_{s,\max} = 0.4 \times 30 = 12\text{ N}$, so $a_{\max} = \frac{12}{5} = 2.4\text{ m/s}^2$. Hence $F_{\max} = (3 + 5) \times 2.4 = 19.2\text{ N}$!

@@ -1159,7 +1159,7 @@ Because those two carbons are locked by **$1\sigma + 2\pi$ bonds**, they are **$
 6. **STP gas volume arithmetic slip:** Remember $1\text{ mol}$ gas at STP $= \mathbf{22.4\text{ L}} = 22400\text{ mL}$. So $4\text{ g}$ propyne ($M = 40\text{ g mol}^{-1} \implies 0.1\text{ mol}$) releases $0.1\text{ mol NH}_3 = \mathbf{2.24\text{ L} = 2240\text{ mL}}$ (NOT $224\text{ mL}$!).
 
 #### JEE Main Speed Shortcuts
-- **Lindlar vs Birch memory hook:** **L**indlar $\to$ **cis** (*same* face of metal surface); **Na/NH$_3$** $\to$ **trans** (electrons push bulky R groups *far apart*!).
+- **Lindlar vs Birch memory hook:** **L**indlar $\to$ **cis** (**same** face of metal surface); **Na/NH$_3$** $\to$ **trans** (electrons push bulky R groups *far apart*!).
 - **Hydration product in 2 seconds:** For `R–C≡CH`, just turn the **internal** C into `C=O` and the terminal `CH` into `CH3` $\implies$ `R–CO–CH3`! (Only for `HC≡CH` does it give `CH3CHO`.)
 - **Cyclic trimerization rule:** Every alkyne $\text{R–C}\equiv\text{C–R'}$ forms a benzene ring with **alternating R and R'** around the 6-ring! So propyne ($\text{CH}_3\text{–C}\equiv\text{CH}$) gives **1,3,5-trimethylbenzene (mesitylene)**!
 - **Acid-base test for distinguishing pent-1-yne vs pent-2-yne:** Use **ammoniacal $\text{AgNO}_3$** (white ppt) or **ammoniacal $\text{Cu}_2\text{Cl}_2$** (red ppt) — never $\text{Br}_2/\text{CCl}_4$ or Baeyer's test (both decolorize!).

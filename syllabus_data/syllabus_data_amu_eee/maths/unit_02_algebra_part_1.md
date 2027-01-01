@@ -698,7 +698,7 @@ Instead of a single point on the number line, a linear inequality marks an **ent
 3. **Test Point Rule:** Pick an easy point not on the line — usually $(0, 0)$ (if $c \neq 0$; otherwise pick $(1, 0)$ or $(0, 1)$). Plug it into the original inequality:
    - If **TRUE**, shade the half-plane **containing** the test point.
    - If **FALSE**, shade the **opposite** half-plane.
-4. **System of Linear Inequalities:** Repeat Steps 1–3 for every inequality on the *same* coordinate grid. The **common overlapping shaded region** is the **feasible (solution) region**. If no point lies in all half-planes simultaneously, the system has **no solution** ($\emptyset$).
+4. **System of Linear Inequalities:** Repeat Steps 1–3 for every inequality on the **same** coordinate grid. The **common overlapping shaded region** is the **feasible (solution) region**. If no point lies in all half-planes simultaneously, the system has **no solution** ($\emptyset$).
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 255" width="100%" height="255" role="img" aria-label="1D number line interval and 2D linear inequality feasible region">
   <defs>

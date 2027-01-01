@@ -5464,6 +5464,20 @@ function renderGtseMathHtml(rawText) {
   h = h.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
   h = h.replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>");
   h = h.replace(/\^([−\-]?[A-Za-z0-9]+)/g, "<sup>$1</sup>");
+  // Format subscripts (_{...}, n_1, u_2, R_eq, H_2O), **bold**, and *italic* safely outside HTML tags
+  h = h.split(/(<[^>]+>)/g).map(seg => {
+    if (!seg || seg.charAt(0) === "<") return seg;
+    return seg
+      .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+      .replace(/(?<![a-z]{2}_?)(?<![0-9_])([A-Za-zθπαβγΔμρσωη])_(\d+)(?![0-9_])/g, (full, ch, num, off, str) => {
+        const prev = str.slice(Math.max(0, off - 3), off);
+        if (/[a-z]{2}$/.test(prev)) return full;
+        return `${ch}<sub>${num}</sub>`;
+      })
+      .replace(/(?<![A-Za-z0-9_])([A-Za-zθπαβγΔμρσωη])_([A-Za-z]{1,4})(?![A-Za-z0-9_])/g, "$1<sub>$2</sub>")
+      .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(?<![A-Za-z0-9\*])\*([A-Za-z][A-Za-z0-9 ,\-]{0,28})\*(?![A-Za-z0-9\*])/g, "<em>$1</em>");
+  }).join("");
   return h;
 }
 
@@ -5655,8 +5669,9 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
   const topics = Array.isArray(unit && unit.topics) ? unit.topics : [];
   if (!topics.length) return "";
   const ueCnt = Number(unit.unitEndCount) || 40;
-  const ulHtml = (arr, colorCls = "") => Array.isArray(arr) && arr.length
-    ? `<ul class="lesson-list" style="margin:3px 0 6px;padding-left:18px;">${arr.map(x => `<li class="math-font" style="margin:2px 0;line-height:1.5;${colorCls ? `color:${colorCls};` : "color:var(--ink);"}">${renderGtseMathHtml(x)}</li>`).join("")}</ul>`
+  // Bullet Rule: bullets strictly on section/label headings; explanations render as clean non-bulleted lines
+  const linesHtml = (arr, colorStyle = "") => Array.isArray(arr) && arr.length
+    ? `<div class="jee-clean-lines" style="margin:3px 0 8px 14px;">${arr.map(x => `<p class="math-font jee-clean-line" style="margin:3px 0;line-height:1.58;${colorStyle || "color:var(--ink);"}">${renderGtseMathHtml(x)}</p>`).join("")}</div>`
     : "";
   return `
     <div class="jee-topics-seq" data-jee-unit-topics="${escHtml(unit.id)}" style="display:flex;flex-direction:column;gap:14px;">
@@ -5672,7 +5687,7 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
         return `
           <article class="jee-topic-card" data-jee-topic-code="${escHtml(t.code)}" style="padding:12px 0;border-top:2px solid var(--gold-bd, #e5d5a7);">
             <div class="jee-tp-step-head row-between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <h4 style="margin:0;font-size:15.5px;font-weight:800;color:var(--ink);flex:1 1 220px;">Topic ${escHtml(t.code)}: ${escHtml(t.title)}</h4>
+              <h4 style="margin:0;font-size:15.5px;font-weight:800;color:var(--ink);flex:1 1 220px;">Topic ${escHtml(t.code)}: ${renderGtseMathHtml(t.title || "")}</h4>
               <div class="row" style="gap:5px;flex-wrap:wrap;">
                 <span class="badge b-blue" data-jee-ts="${escHtml(t.code)}">⏱ ${escHtml(t.startTime)} – ${escHtml(t.endTime)}</span>
                 <span class="badge b-amber">${Number(t.durationMins) || 18} min</span>
@@ -5681,35 +5696,35 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
             </div>
 
             <div class="jee-tp-step-explain syl-section-block" style="margin-bottom:8px;">
-              ${hookPts.length ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Daily-Life Hook &amp; Intuition</div>${ulHtml(hookPts)}` : ""}
-              ${explPts.length ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Point-Wise Concept Notes</div>${ulHtml(explPts)}` : ""}
-              ${formPts.length ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Formulas, Symbols &amp; Conditions</div>${ulHtml(formPts)}</div>` : ""}
-              ${trapPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label" style="color:var(--rose);">${svgIco("alert", "ui-ico-sm")} Common Mistakes &amp; Traps</div>${ulHtml(trapPts, "var(--ink-2)")}</div>` : ""}
-              ${scPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label" style="color:var(--emerald);">${svgIco("zap", "ui-ico-sm")} JEE Main Speed Shortcuts</div>${ulHtml(scPts, "var(--ink-2)")}</div>` : ""}
+              ${hookPts.length ? `<div class="syl-part-label jee-bullet-head">• Daily-Life Hook &amp; Intuition:</div>${linesHtml(hookPts)}` : ""}
+              ${explPts.length ? `<div class="syl-part-label jee-bullet-head">• Core Concept Notes:</div>${linesHtml(explPts)}` : ""}
+              ${formPts.length ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);"><div class="syl-part-label jee-bullet-head">• Formulas, Symbols &amp; Conditions:</div>${linesHtml(formPts)}</div>` : ""}
+              ${trapPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label jee-bullet-head" style="color:var(--rose);">• Common Mistakes &amp; Traps:</div>${linesHtml(trapPts, "color:var(--ink-2);")}</div>` : ""}
+              ${scPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label jee-bullet-head" style="color:var(--emerald);">• JEE Main Speed Shortcuts:</div>${linesHtml(scPts, "color:var(--ink-2);")}</div>` : ""}
             </div>
 
             ${svgs.length ? `
               <div class="jee-tp-step-svg syl-section-block" style="margin-bottom:8px;">
-                <div class="syl-part-label">${svgIco("chart", "ui-ico-sm")} Inline Concept Diagram (${svgs.length})</div>
+                <div class="syl-part-label jee-bullet-head">• Inline Concept Diagram (${svgs.length}):</div>
                 ${svgs.map(sv => `<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;overflow-x:auto;margin:4px 0;">${sv}</div>`).join("")}
               </div>` : ""}
 
             ${exs.length ? `
               <div class="jee-tp-step-examples syl-section-block" style="margin-bottom:8px;">
-                <div class="syl-part-label" style="color:var(--emerald);">${svgIco("calc", "ui-ico-sm")} ${exs.length} Solved Examples (Step-by-Step)</div>
+                <div class="syl-part-label jee-bullet-head" style="color:var(--emerald);">• ${exs.length} Solved Examples (Step-by-Step):</div>
                 ${exs.map((ex, ei) => {
                   const steps = Array.isArray(ex.steps) && ex.steps.length ? ex.steps : (ex.body ? [ex.body] : []);
                   return `
                     <div class="gtse-ex-card" style="padding:8px 0;border-bottom:1px dashed var(--border);">
-                      <strong style="color:var(--primary);">Example ${ei + 1} · ${escHtml(ex.title || "")}:</strong>
-                      ${ulHtml(steps)}
+                      <strong class="jee-bullet-head" style="color:var(--primary);">• Example ${ei + 1} · ${renderGtseMathHtml(ex.title || "")}:</strong>
+                      ${linesHtml(steps)}
                     </div>`;
                 }).join("")}
               </div>` : ""}
 
             ${tts.length ? `
               <div class="jee-tp-step-try syl-section-block">
-                <div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs)</div>
+                <div class="syl-part-label jee-bullet-head">• Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs):</div>
                 ${tts.map((mq, li) => renderGtseTryTheseCardHtml(unit, mq, Number(mq.flatIdx ?? (tIdx * 15 + li)), scopePrefix, li + 1)).join("")}
                 <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface-2);">
                   <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--primary);">Topic ${escHtml(t.code)} Answer Key &amp; Step-by-Step Solutions (${tts.length}/${tts.length})</summary>
@@ -6279,6 +6294,7 @@ function openDayDetail(dayNum) {
 function renderJeeDeepUnitRevisionHtml(ch) {
   const topics = Array.isArray(ch && ch.topics) ? ch.topics : [];
   if (!topics.length) return "";
+  const revLines = (arr, colorStyle = "") => `<div style="margin:2px 0 4px 14px;">${arr.map(p => `<p class="math-font jee-clean-line" style="margin:2px 0;font-size:12.5px;line-height:1.52;${colorStyle}">${renderGtseMathHtml(p)}</p>`).join("")}</div>`;
   return `
     <div class="jee-deep-rev" data-jee-deep-rev="${escHtml(ch.id)}" style="display:flex;flex-direction:column;gap:10px;">
       ${topics.map(t => {
@@ -6294,15 +6310,15 @@ function renderJeeDeepUnitRevisionHtml(ch) {
               <strong style="font-size:13.5px;color:var(--ink);">Topic ${escHtml(t.code)}: ${escHtml(t.title)}</strong>
               <span class="badge b-slate">⏱ ${escHtml(t.startTime)}–${escHtml(t.endTime)} (${Number(t.durationMins)||18}m)</span>
             </div>
-            ${conceptTop.length ? `<div style="margin:3px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--primary);">Core Points:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${conceptTop.map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
-            ${fPts.length ? `<div style="margin:4px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--ink);">Formulas &amp; Conditions:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${fPts.slice(0, 4).map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
-            ${trPts.length ? `<div style="margin:4px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--rose);">Traps to Avoid:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${trPts.slice(0, 3).map(p => `<li class="math-font" style="font-size:12.5px;color:var(--ink-2);">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
-            ${scPts.length ? `<div style="margin:4px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--emerald);">Speed Shortcuts:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${scPts.slice(0, 3).map(p => `<li class="math-font" style="font-size:12.5px;color:var(--ink-2);">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${conceptTop.length ? `<div style="margin:3px 0;"><div class="jee-bullet-head" style="font-size:11.5px;font-weight:800;color:var(--primary);">• Core Concept:</div>${revLines(conceptTop)}</div>` : ""}
+            ${fPts.length ? `<div style="margin:4px 0;"><div class="jee-bullet-head" style="font-size:11.5px;font-weight:800;color:var(--ink);">• Formulas &amp; Conditions:</div>${revLines(fPts.slice(0, 4))}</div>` : ""}
+            ${trPts.length ? `<div style="margin:4px 0;"><div class="jee-bullet-head" style="font-size:11.5px;font-weight:800;color:var(--rose);">• Traps to Avoid:</div>${revLines(trPts.slice(0, 3), "color:var(--ink-2);")}</div>` : ""}
+            ${scPts.length ? `<div style="margin:4px 0;"><div class="jee-bullet-head" style="font-size:11.5px;font-weight:800;color:var(--emerald);">• Speed Shortcuts:</div>${revLines(scPts.slice(0, 3), "color:var(--ink-2);")}</div>` : ""}
             ${svgs.length ? `<div class="jee-rev-mini-svg" style="margin:6px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;overflow:auto;max-width:460px;">${svgs[0]}</div>` : ""}
-            ${cps.length ? `<div style="margin-top:5px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:11.5px;font-weight:800;color:var(--amber, #92670e);">Concept Checkpoints:</span>${cps.map((cp, ci) => {
+            ${cps.length ? `<div style="margin-top:5px;display:flex;flex-direction:column;gap:3px;"><div class="jee-bullet-head" style="font-size:11.5px;font-weight:800;color:var(--amber, #92670e);">• Concept Checkpoints:</div>${cps.map((cp, ci) => {
               const ck = `cp::${ch.id}::${t.code}::${ci}`;
               const isCk = Boolean(state.revisionsDone[ck]);
-              return `<label style="display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--ink-2);cursor:pointer;"><input type="checkbox" data-rev-cp="${escHtml(ck)}" ${isCk ? "checked" : ""} style="margin-top:2px;accent-color:#15803d;" /><span>${renderGtseMathHtml(cp)}</span></label>`;
+              return `<label style="display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--ink-2);cursor:pointer;margin-left:14px;"><input type="checkbox" data-rev-cp="${escHtml(ck)}" ${isCk ? "checked" : ""} style="margin-top:2px;accent-color:#15803d;" /><span>${renderGtseMathHtml(cp)}</span></label>`;
             }).join("")}</div>` : ""}
           </div>`;
       }).join("")}

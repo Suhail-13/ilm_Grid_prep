@@ -109,7 +109,7 @@ In Class 9–10, you used meters ($\text{m}$), kilograms ($\text{kg}$), seconds 
 - $Q = n u$ and $n_1 u_1 = n_2 u_2$
   - $Q$: physical quantity being measured.
   - $n_1, n_2$: pure numerical values (dimensionless scalars).
-  - $u_1, u_2$: units of the *same* physical quantity in System 1 and System 2.
+  - $u_1, u_2$: units of the **same** physical quantity in System 1 and System 2.
 - $1\text{ N} = 10^5\text{ dyne}$ (force: SI vs CGS).
 - $1\text{ J} = 10^7\text{ erg}$ (energy: SI vs CGS).
 - $1\text{ rad} = \dfrac{180^\circ}{\pi} \approx 57.3^\circ$, and $1^\circ = 60' = 3600''$.

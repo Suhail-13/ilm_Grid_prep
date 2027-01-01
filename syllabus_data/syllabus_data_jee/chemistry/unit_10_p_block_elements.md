@@ -1740,7 +1740,7 @@ Compute the difference between the first electron gain enthalpies of the pair gi
 1. **c:** Severe lone-pair–lone-pair repulsion weakens the short $\text{F–F}$ bond ($158.8\text{ kJ mol}^{-1}$) below $\text{Cl}_2$ ($242.6$) and $\text{Br}_2$ ($192.8$): **$\text{Cl}_2 > \text{Br}_2 > \text{F}_2 > \text{I}_2$**.
 2. **b:** **Chlorine ($\text{Cl}$)** has $\Delta_{eg}H_1 = -349\text{ kJ mol}^{-1}$ (more negative than F's $-333$ because $3p$ avoids compact $2p$ crowding!).
 3. **b:** Down Group 17, $\text{H–X}$ bond length increases and strength falls sharply, making $\text{H}^+$ release easiest in $\text{HI}$: **$\text{HF} < \text{HCl} < \text{HBr} < \text{HI}$**.
-4. **b:** Interhalogen hydrolysis gives $\text{HX}'$ of the smaller halogen and the oxoacid of the larger halogen in the *same* OS ($+5$): $\text{BrF}_5 + 3\text{H}_2\text{O} \to \mathbf{\text{HBrO}_3 + 5\text{HF}}$.
+4. **b:** Interhalogen hydrolysis gives $\text{HX}'$ of the smaller halogen and the oxoacid of the larger halogen in the **same** OS ($+5$): $\text{BrF}_5 + 3\text{H}_2\text{O} \to \mathbf{\text{HBrO}_3 + 5\text{HF}}$.
 5. **c:** $\text{ClF}_3$ has $3$ bonding pairs + $2$ lone pairs ($sp^3d$) with both LPs occupying equatorial positions $\implies$ **T-shaped**!
 6. **a:** $\text{XeF}_2$ ($2$ BP + $3$ LP) = **linear**; $\text{XeF}_4$ ($4$ BP + $2$ LP) = **square planar**; $\text{XeF}_6$ ($6$ BP + $1$ LP) = **distorted octahedral**.
 7. **c:** Partial hydrolysis gives $\text{XeOF}_4$ ($1\;\text{H}_2\text{O}$) and $\text{XeO}_2\text{F}_2$ ($2\;\text{H}_2\text{O}$); complete hydrolysis ($3\;\text{H}_2\text{O}$) yields trigonal pyramidal **$\text{XeO}_3$** $+ 6\text{HF}$.

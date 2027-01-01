@@ -413,7 +413,7 @@ That exact same "flexible $d$-orbital toolkit" explains **three industrial super
      - **Intermediate OS ($+3/+4/+5$ borderline) $\implies$ AMPHOTERIC:** **$\text{V}_2\text{O}_5$** (mainly acidic, reacts with alkali to form $\text{VO}_4^{3-}$ and also dissolves in acids to give $\text{VO}_2^+$ salts!), **$\text{Cr}_2\text{O}_3$**, **$\text{MnO}_2$**, $\text{TiO}_2$, $\text{ZnO}$.
      - **High OS ($+6, +7$) $\implies$ Covalent & ACIDIC:** **$\text{CrO}_3$** (forms $\text{H}_2\text{CrO}_4$), **$\text{Mn}_2\text{O}_7$** (forms $\text{HMnO}_4$).
      - *(Note: As oxidation number rises, **ionic character decreases** and **covalent + acidic character increases** — exact Fajans' rule!)*
-   - **Mixed Oxides** (contain the *same* metal in two different oxidation states):
+   - **Mixed Oxides** (contain the **same** metal in two different oxidation states):
      - **$\text{Mn}_3\text{O}_4 = \text{MnO} \cdot \text{Mn}_2\text{O}_3$** ($\text{Mn}^{2+} + \text{Mn}^{3+}$)
      - **$\text{Fe}_3\text{O}_4 = \text{FeO} \cdot \text{Fe}_2\text{O}_3$** ($\text{Fe}^{2+} + \text{Fe}^{3+}$)
      - **$\text{Co}_3\text{O}_4 = \text{CoO} \cdot \text{Co}_2\text{O}_3$** ($\text{Co}^{2+} + \text{Co}^{3+}$)

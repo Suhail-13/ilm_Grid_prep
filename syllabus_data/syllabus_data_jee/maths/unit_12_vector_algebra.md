@@ -115,7 +115,7 @@ $$\vec{AB} + \vec{BC} = \vec{AC}$$
    - **Equal Vectors ($\vec{a} = \vec{b}$):** Same magnitude AND same direction (parallel in the same sense), regardless of where their tails sit.
    - **Negative (Opposite) Vector ($-\vec{a}$):** Same magnitude as $\vec{a}$, exact opposite direction ($180^\circ$ flipped). Thus $\vec{BA} = -\vec{AB}$ and $\vec{a} + (-\vec{a}) = \vec{0}$.
    - **Coinitial Vectors:** Vectors sharing the **same starting point (tail)**, such as $\vec{OA}, \vec{OB}, \vec{OC}$.
-   - **Collinear (Parallel) Vectors:** Two or more vectors lying along the same straight line or parallel lines — they may point in the *same* OR *opposite* direction, and may have *different* lengths. Algebraically, non-zero vectors $\vec{a}$ and $\vec{b}$ are collinear if and only if $\vec{b} = \lambda\vec{a}$ for some non-zero real scalar $\lambda$.
+   - **Collinear (Parallel) Vectors:** Two or more vectors lying along the same straight line or parallel lines — they may point in the **same** OR *opposite* direction, and may have *different* lengths. Algebraically, non-zero vectors $\vec{a}$ and $\vec{b}$ are collinear if and only if $\vec{b} = \lambda\vec{a}$ for some non-zero real scalar $\lambda$.
    - **Coplanar Vectors:** Vectors that can be slid (keeping directions intact) to lie in the **same flat plane**. Note that **any two** vectors are always coplanar!
 
 3. **Scalar Multiplication ($\lambda\vec{a}$):**
@@ -477,7 +477,7 @@ In Class 10, you found the distance between $(0,0)$ and $(x,y)$ using the Pythag
 - $\cos\alpha = \dfrac{x}{\lvert \vec{r} \rvert},\ \cos\beta = \dfrac{y}{\lvert \vec{r} \rvert},\ \cos\gamma = \dfrac{z}{\lvert \vec{r} \rvert}$
   - $\alpha, \beta, \gamma \in [0, \pi]$: angles made with positive $x$-, $y$-, $z$-axes.
   - Identity: $\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1$, and $\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2$.
-- Vector along or parallel to $\vec{a}$ of magnitude $k$ ($k > 0$): $\pm k\hat{a}$ (use $+$ for *same* direction, $\pm$ for *parallel*).
+- Vector along or parallel to $\vec{a}$ of magnitude $k$ ($k > 0$): $\pm k\hat{a}$ (use $+$ for **same** direction, $\pm$ for *parallel*).
 - Component bounds: $\max\{\lvert a_1 \rvert, \lvert a_2 \rvert, \lvert a_3 \rvert\} \le \lvert \vec{a} \rvert \le \lvert a_1 \rvert + \lvert a_2 \rvert + \lvert a_3 \rvert \le 3\max\{\lvert a_1 \rvert, \lvert a_2 \rvert, \lvert a_3 \rvert\}$.
 
 #### Common Mistakes & Traps

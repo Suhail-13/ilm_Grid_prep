@@ -326,7 +326,7 @@ A car suspension coil, a trampoline, and a wooden cork bobbing up and down in a 
    - Cutting in ratio $L_1 : L_2$: $k_1 = k\frac{L_1 + L_2}{L_1}$, $k_2 = k\frac{L_1 + L_2}{L_2}$.
 
 3. **Series & Parallel Combinations (Opposite of Resistors!):**
-   - **Parallel** (both springs stretch by the *same* displacement $x$, forces add): $k_{\text{eq}} = k_1 + k_2$.
+   - **Parallel** (both springs stretch by the **same** displacement $x$, forces add): $k_{\text{eq}} = k_1 + k_2$.
    - **Series** (same force/tension $F$ in both, extensions add): $\frac{1}{k_{\text{eq}}} = \frac{1}{k_1} + \frac{1}{k_2} \implies k_{\text{eq}} = \frac{k_1 k_2}{k_1 + k_2}$.
    - **Sandwich arrangement** (mass $m$ fixed between two wall-attached springs $k_1$ and $k_2$ on left and right): pulling right stretches one and compresses the other, so *both* push left $\implies k_{\text{eq}} = k_1 + k_2$ (parallel!).
 
@@ -1077,7 +1077,7 @@ b) $kA$
 c) $\omega A$
 d) $A/\lambda$
 
-9. **[Conceptual]** Sound waves in ideal gases $\text{He}$ ($\gamma = 5/3$) and $\text{CO}_2$ ($\gamma \approx 4/3$) having the *same* $P/\rho$ ratio travel with speed ratio $v_{\text{He}} : v_{\text{CO}_2}$ equal to:
+9. **[Conceptual]** Sound waves in ideal gases $\text{He}$ ($\gamma = 5/3$) and $\text{CO}_2$ ($\gamma \approx 4/3$) having the **same** $P/\rho$ ratio travel with speed ratio $v_{\text{He}} : v_{\text{CO}_2}$ equal to:
 a) $\sqrt{5} : 2$
 b) $5 : 4$
 c) $2 : \sqrt{5}$

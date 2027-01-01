@@ -824,7 +824,7 @@ Isomers split cleanly into two big families:
 - **Saying $M(AA)_3$ like $[\text{Co(en)}_3]^{3+}$ has *fac/mer* or *cis/trans*:** False! All 3 bidentate ligands are identical—there is NO geometrical isomerism, only **optical isomerism ($2$ forms)**!
 - **Calling cisplatin a complex of Palladium (`Pd`):** Classic exam word-swap! Cisplatin and transplatin are complexes of **Platinum (`Pt`)**, NOT Palladium!
 - **Assuming $Ma_4b_2$ *cis*-isomer is optically active:** False! A flat square plane slices straight through the two $b$'s and two $a$'s, giving a clear POS $\implies$ **optically INACTIVE**!
-- **Calling ionisation isomers "linkage isomers":** Check what swapped! If a ligand swapped *inside vs outside* brackets $\to$ **ionisation** (or **solvate** if it's $\text{H}_2\text{O}$). If the *same* ambidentate ligand flipped donor atoms ($\text{NO}_2 \leftrightarrow \text{ONO}$) $\to$ **linkage**!
+- **Calling ionisation isomers "linkage isomers":** Check what swapped! If a ligand swapped *inside vs outside* brackets $\to$ **ionisation** (or **solvate** if it's $\text{H}_2\text{O}$). If the **same** ambidentate ligand flipped donor atoms ($\text{NO}_2 \leftrightarrow \text{ONO}$) $\to$ **linkage**!
 
 #### JEE Main Speed Shortcuts
 - **Bidentate Shortcut for Octahedral Optical Activity:** Spot $M(AA)_3$ or *cis*-$M(AA)_2b_2$ or *cis*-$M(AA)_2bc$? Instantly answer **OPTICALLY ACTIVE ($2$ enantiomers)**! Spot *trans*-$M(AA)_2b_2$ or *trans*-$M(AA)_2bc$? Instantly answer **OPTICALLY INACTIVE**!

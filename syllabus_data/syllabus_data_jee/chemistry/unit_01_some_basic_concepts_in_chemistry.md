@@ -298,7 +298,7 @@ Equal masses of $10^{-6}\text{ g}$ each of helium ($\text{He}, 4\text{ u}$), car
 2. **b:** Mass measures the amount of matter ($5\text{ kg}$ everywhere). Weight $= mg$ depends on gravity, so on the Moon it drops to $1/6$th.
 3. **d:** $\text{CO}$ has two different elements (carbon and oxygen). $\text{Co}$ is cobalt (single element); $\text{P}_4$ and $\text{S}_8$ are single-element molecules.
 4. **c:** Dissolved salt forms a uniform single-phase solution (homogeneous). Oil-water, chalk-water, and iron-sand show visibly separate parts.
-5. **b:** Isotopes are atoms of the *same* element with *different* masses (e.g., $^{35}\text{Cl}$ and $^{37}\text{Cl}$), disproving Dalton's claim that all atoms of an element have identical mass.
+5. **b:** Isotopes are atoms of the **same** element with *different* masses (e.g., $^{35}\text{Cl}$ and $^{37}\text{Cl}$), disproving Dalton's claim that all atoms of an element have identical mass.
 6. **c:** Absolute zero is $0\text{ K}$ ($-273.15^\circ\text{C}$), so Kelvin temperatures can never be negative.
 7. **b:** Set $t(^\circ\text{F}) = t(^\circ\text{C}) = x$: $x = \frac{9}{5}x + 32 \implies -\frac{4}{5}x = 32 \implies x = -40$.
 8. **c:** $1\text{ g cm}^{-3} = \dfrac{10^{-3}\text{ kg}}{(10^{-2}\text{ m})^3} = 1000\text{ kg m}^{-3}$. So $2.5\text{ g cm}^{-3} = 2.5 \times 1000 = 2500\text{ kg m}^{-3}$.
@@ -362,7 +362,7 @@ Imagine baking a cake inside a sealed glass jar on a kitchen weighing scale. Bef
 - **Forgetting to cool water to liquid in eudiometry:** At $273\text{ K}$ ($0^\circ\text{C}$) or room temperature, $\text{H}_2\text{O}$ is liquid ($\approx 0$ gas volume). At high temperature (e.g., $>100^\circ\text{C}$ or explicitly stated "water vapour"), count $\text{H}_2\text{O}$ as gas!
 - **Confusing "total $\text{O}_2$ taken" with "$\text{O}_2$ used":** Always subtract unreacted leftover $\text{O}_2$ (the final volume after $\text{KOH}$ absorption) before setting $x + y/4 = V_{\text{O}_2,\text{used}} / V_{\text{hydrocarbon}}$.
 - **Applying Gay-Lussac's Law to solids or liquids:** Volume ratios work strictly for **gases** at identical $T$ and $P$. Never say $1\text{ L}$ of liquid water equals $1\text{ L}$ of hydrogen gas!
-- **Confusing Definite vs. Multiple Proportions:** One single compound ($\text{H}_2\text{O}$ from two sources) → **Definite Proportions**. *Two or more* compounds made of the *same* two elements ($\text{CO}$ and $\text{CO}_2$, or $\text{NO}, \text{N}_2\text{O}, \text{NO}_2$) → **Multiple Proportions**.
+- **Confusing Definite vs. Multiple Proportions:** One single compound ($\text{H}_2\text{O}$ from two sources) → **Definite Proportions**. *Two or more* compounds made of the **same** two elements ($\text{CO}$ and $\text{CO}_2$, or $\text{NO}, \text{N}_2\text{O}, \text{NO}_2$) → **Multiple Proportions**.
 
 #### JEE Main Speed Shortcuts
 - **Eudiometry 3-Line Template:**
@@ -568,7 +568,7 @@ $20\text{ mL}$ of a gaseous hydrocarbon $\text{C}_x\text{H}_y$ is exploded with 
 
 ### Step-by-Step Solutions
 1. **b:** Law of Conservation of Mass (Lavoisier) states total mass remains unchanged in any chemical change.
-2. **c:** $\text{FeO}$ and $\text{Fe}_2\text{O}_3$ are two different compounds formed by the *same* two elements ($\text{Fe}$ and $\text{O}$). $\text{D}_2\text{O}$ uses an isotope; $\text{NaCl}/\text{KCl}$ use different elements.
+2. **c:** $\text{FeO}$ and $\text{Fe}_2\text{O}_3$ are two different compounds formed by the **same** two elements ($\text{Fe}$ and $\text{O}$). $\text{D}_2\text{O}$ uses an isotope; $\text{NaCl}/\text{KCl}$ use different elements.
 3. **c:** By conservation of mass, $m_{\text{H}_2\text{O}} = 6 + 48 = 54\text{ g}$ (and $6:48 = 1:8$ matches exact water ratio!).
 4. **a:** Same compound ($\text{CO}_2$) from two different sources always has the same fixed mass percentage → Law of Definite Proportions.
 5. **c:** Avogadro's Law states equal volumes of gases at the same $T$ and $P$ contain equal numbers of **molecules**. Masses differ because molar masses differ.

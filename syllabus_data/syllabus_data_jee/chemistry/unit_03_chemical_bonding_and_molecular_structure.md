@@ -1112,7 +1112,7 @@ That is **Molecular Orbital Theory (MOT)** — and it solves the famous puzzle V
 5. **Hydrogen Bonding (Special Strong Dipole Attraction!):**
    - Forms ONLY when **H** is covalently glued to one of the tiny, super-EN trio **`F`, `O`, or `N`** (remember **"H–FON"**!), and that $\delta^+$ H attracts a lone pair on a nearby `F, O, N` atom!
    - **Intermolecular H-bonding (between *different* molecules):** Raises **boiling point** and **water solubility** sharply! Examples: $\text{HF}, \text{H}_2\text{O}$ (**each $\text{H}_2\text{O}$ in ice forms 4 H-bonds** → open cage → ice floats!), $\text{NH}_3$ (higher bp than $\text{PH}_3$!), **butan-1-ol** (higher bp than ethoxyethane!).
-   - **Intramolecular H-bonding (inside the *same* molecule):** Forms a 5- or 6-membered ring, trapping the H inside → **lowers** boiling point & makes it steam-volatile! Classic example: ***o*-nitrophenol** (while *p*-nitrophenol forms *inter*molecular H-bonds!).
+   - **Intramolecular H-bonding (inside the **same** molecule):** Forms a 5- or 6-membered ring, trapping the H inside → **lowers** boiling point & makes it steam-volatile! Classic example: ***o*-nitrophenol** (while *p*-nitrophenol forms *inter*molecular H-bonds!).
    - *Strength also depends on physical state:* solid (ice) $>$ liquid $>$ gas ($\approx 0$)!
 
 #### Formulas, Reactions, Symbols & Conditions
