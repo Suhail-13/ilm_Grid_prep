@@ -1163,9 +1163,9 @@
 
         <button type="button" data-pick-hub="entrance_jee" class="class-gateway-card">
           <div style="text-align:left;">
-            <span class="badge b-slate">Unit-Wise Only</span>
+            <span class="badge b-slate">54 Units · 17-Day Plan · 3 Mocks</span>
             <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">JEE (Main) 2027</div>
-            <div style="font-size:12px; color:var(--muted);">Mathematics (14 Units · 630 PYQs · 70 SVGs) · Physics (20 Units · 900 PYQs · 100 SVGs) · Chemistry (20 Units · 900 PYQs · 100 SVGs)</div>
+            <div style="font-size:12px; color:var(--muted);">Physics (20) · Chemistry (20) · Maths (14) · Jan 2–18 Schedule · 3 Cumulative 75-Q PYQ Mock Exams</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
@@ -1236,12 +1236,34 @@
         </button>
       </div>
 
-      <!-- JEE (Main) 2027 Subject Selector (Mathematics, Physics & Chemistry Ready) -->
+      <!-- JEE (Main) 2027 Subject Selector (GTS-Style Planner + 3 Mock Exams + 54 Units Ready) -->
       <div id="gwJeeView" class="stack-sm hidden">
         <div class="row-between" style="margin-bottom:4px;">
           <button type="button" data-pick-hub="entrance" class="btn btn-outline btn-sm">← Back to Entrance Exam</button>
-          <span class="badge b-slate">JEE (Main) 2027 · Unit-Wise</span>
+          <span class="badge b-slate">JEE (Main) 2027 · 54 Units Ready</span>
         </div>
+
+        <button type="button" id="gwOpenJeePlannerBtn" class="class-gateway-card">
+          <div style="text-align:left;">
+            <span class="badge b-slate" style="border-color:rgba(184,134,11,0.55);color:#B8860B;">GTSE-Style Planner · Jan 2 – Jan 18, 2027</span>
+            <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;">17-Day JEE (Main) 2027 Study Planner</div>
+            <div style="font-size:12px;color:var(--muted);">10–12 hrs/day · 54 Units (3–4/day in prerequisite order) · Jan 19–20 Light Revision · Exam: Jan 21</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <span class="badge b-blue">Open →</span>
+          </div>
+        </button>
+
+        <button type="button" id="gwOpenJeeMocksBtn" class="class-gateway-card">
+          <div style="text-align:left;">
+            <span class="badge b-slate" style="border-color:rgba(15,157,88,0.45);color:#0F9D58;">3 Cumulative PYQ Exams · 300 Marks</span>
+            <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;">3 JEE-Pattern PYQ Mock Exams</div>
+            <div style="font-size:12px;color:var(--muted);">Day 5 (Jan 6) · Day 10 (Jan 11) · Day 15 (Jan 16) · 75 MCQs (25P+25C+25M) · +4/−1/0 · 180 min · Zero Overlap</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <span class="badge b-blue">Open →</span>
+          </div>
+        </button>
 
         <button type="button" id="gwOpenJeeMathsBtn" class="class-gateway-card">
           <div style="text-align:left;">
@@ -12356,7 +12378,22 @@ function initCloudAutoSyncScheduler() {
     });
   });
 
-  window.JEE_MATHS_READER = { open: openOverlay, close: closeOverlay };
+  async function openUnitDirect(unitNum) {
+    await openOverlay();
+    if (!dataCache) return;
+    activeUnitNum = Number(unitNum);
+    activeMode = "unit";
+    renderUnit();
+    const ov = document.getElementById("jeeMathsOverlay");
+    if (ov) ov.scrollTop = 0;
+  }
+  async function openQuizDirect(unitNum) {
+    await openOverlay();
+    if (!dataCache) return;
+    openQuiz(Number(unitNum));
+  }
+
+  window.JEE_MATHS_READER = { open: openOverlay, close: closeOverlay, openUnit: openUnitDirect, openQuiz: openQuizDirect };
 })();
 </script>
 
@@ -12990,7 +13027,22 @@ function initCloudAutoSyncScheduler() {
     });
   });
 
-  window.JEE_PHYSICS_READER = { open: openOverlay, close: closeOverlay };
+  async function openUnitDirect(unitNum) {
+    await openOverlay();
+    if (!dataCache) return;
+    activeUnitNum = Number(unitNum);
+    activeMode = "unit";
+    renderUnit();
+    const ov = document.getElementById("jeePhysicsOverlay");
+    if (ov) ov.scrollTop = 0;
+  }
+  async function openQuizDirect(unitNum) {
+    await openOverlay();
+    if (!dataCache) return;
+    openQuiz(Number(unitNum));
+  }
+
+  window.JEE_PHYSICS_READER = { open: openOverlay, close: closeOverlay, openUnit: openUnitDirect, openQuiz: openQuizDirect };
 })();
 </script>
 
@@ -13706,7 +13758,22 @@ function initCloudAutoSyncScheduler() {
     });
   });
 
-  window.JEE_CHEMISTRY_READER = { open: openOverlay, close: closeOverlay };
+  async function openUnitDirect(unitNum) {
+    await openOverlay();
+    if (!dataCache) return;
+    activeUnitNum = Number(unitNum);
+    activeMode = "unit";
+    renderUnit();
+    const ov = document.getElementById("jeeChemistryOverlay");
+    if (ov) ov.scrollTop = 0;
+  }
+  async function openQuizDirect(unitNum) {
+    await openOverlay();
+    if (!dataCache) return;
+    openQuiz(Number(unitNum));
+  }
+
+  window.JEE_CHEMISTRY_READER = { open: openOverlay, close: closeOverlay, openUnit: openUnitDirect, openQuiz: openQuizDirect };
 })();
 </script>
 
@@ -15249,6 +15316,740 @@ function initCloudAutoSyncScheduler() {
   });
 
   window.AMU_EEE_PLANNER = { open: openPlanner, close: closePlanner, getMeta: () => schedMeta, getDays: () => schedDays };
+})();
+</script>
+
+  <!-- Dedicated Entrance Exam: JEE (Main) 2027 17-Day GTSE-Style Study Planner (Jan 2 – Jan 18 + Jan 19–20 Light Rev) -->
+  <div id="jeePlannerOverlay" class="hidden no-print" style="position:fixed;inset:0;z-index:99;background:var(--bg);overflow-y:auto;padding:12px 14px 56px;">
+    <div id="jeePlannerInner" style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+
+<script>
+(function () {
+  const STORE_KEY = "ilm_entrance_jee_planner_v1";
+  let schedMeta = null;
+  let schedDays = null;
+  let activeDay = 1;
+  let weekFilter = 0;
+  let subjFilter = "All";
+  let revTimerId = null;
+  let revRemainingSec = 5400;
+  let revRunning = false;
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveStore(obj) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function fmtTimer(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+  function stopTimer() {
+    if (revTimerId) { clearInterval(revTimerId); revTimerId = null; }
+    revRunning = false;
+  }
+  function startTimer(dayObj) {
+    stopTimer();
+    const targetSec = Math.max(60, ((dayObj && dayObj.revisionMins) || 90) * 60);
+    if (revRemainingSec <= 0 || revRemainingSec > targetSec) revRemainingSec = targetSec;
+    revRunning = true;
+    revTimerId = setInterval(() => {
+      if (!revRunning) return;
+      revRemainingSec = Math.max(0, revRemainingSec - 1);
+      const disp = document.getElementById("jplRevTimerDisp");
+      if (disp) disp.textContent = fmtTimer(revRemainingSec);
+      if (revRemainingSec === 0) stopTimer();
+    }, 1000);
+    render();
+  }
+
+  function render() {
+    const inner = document.getElementById("jeePlannerInner");
+    if (!inner || !Array.isArray(schedDays) || !schedDays.length) return;
+    const st = loadStore();
+    const doneMap = st.done || {};
+    const dObj = schedDays.find(d => d.day === activeDay) || schedDays[0];
+    activeDay = dObj.day;
+    const weeks = [...new Set(schedDays.map(d => d.week))].sort((a, b) => a - b);
+    const visibleDays = weekFilter ? schedDays.filter(d => d.week === weekFilter) : schedDays;
+    const doneToday = (dObj.modules || []).filter((m, idx) => doneMap[`d${dObj.day}_m${idx}`]).length;
+    const totalToday = (dObj.modules || []).length;
+    const totalAllUnitsDone = schedDays.reduce((acc, d) =>
+      acc + (d.modules || []).filter((m, idx) => m.kind === "unit" && doneMap[`d${d.day}_m${idx}`]).length, 0);
+
+    const mods = (dObj.modules || []).map((m, idx) => ({ ...m, _idx: idx }))
+      .filter(m => subjFilter === "All" || m.subject === subjFilter);
+
+    const slotOrder = [
+      { key: "morning", label: "Morning Block", note: dObj.morning },
+      { key: "afternoon", label: "Afternoon Block", note: dObj.afternoon },
+      { key: "evening", label: "Evening Block", note: dObj.evening },
+      { key: "revision", label: "Quick Revision Slot", note: dObj.revision },
+    ];
+
+    const dayBadgeTxt = dObj.day <= 17
+      ? `DAY ${dObj.day} OF 17 · ${dObj.date} (${dObj.label})`
+      : `LIGHT REVISION · ${dObj.date} (${dObj.label})`;
+
+    let html = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1.5px solid rgba(184,134,11,0.45);">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="jplBackBtn" class="btn btn-outline btn-sm">← JEE Subjects</button>
+          <div>
+            <div style="font-size:18px;font-weight:800;color:var(--ink);">JEE (Main) 2027 — 17-Day Study Planner</div>
+            <div style="font-size:12px;color:var(--muted);">${escHtml(schedMeta ? schedMeta.study_window : "Jan 2 – Jan 18, 2027")} · ${totalAllUnitsDone}/54 Units Completed</div>
+          </div>
+        </div>
+        <button type="button" id="jplOpenMocksBtn" class="btn btn-sm" style="background:#0F9D58;color:#FFFFFF;border:none;">3 Mock Exams →</button>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Phase:</span>
+        <button type="button" data-jpl-week="0" class="btn btn-sm ${weekFilter === 0 ? "" : "btn-outline"}" style="${weekFilter === 0 ? "background:#1D4ED8;color:#FFFFFF;border:none;" : ""}">All</button>
+        ${weeks.map(w => `<button type="button" data-jpl-week="${w}" class="btn btn-sm ${weekFilter === w ? "" : "btn-outline"}" style="${weekFilter === w ? "background:#1D4ED8;color:#FFFFFF;border:none;" : ""}">${w === 1 ? "D1–5 (Mock 1)" : w === 2 ? "D6–10 (Mock 2)" : w === 3 ? "D11–15 (Mock 3)" : "D16–20 (Finish+Rev)"}</button>`).join("")}
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Filter:</span>
+        ${["All", "Physics", "Chemistry", "Mathematics", "Mock Exam", "Revision"].map(sf =>
+          `<button type="button" data-jpl-subj="${sf}" class="btn btn-sm ${subjFilter === sf ? "" : "btn-outline"}" style="${subjFilter === sf ? "background:#0F9D58;color:#FFFFFF;border:none;" : ""}">${sf}</button>`
+        ).join("")}
+      </div>
+
+      <div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;border-bottom:1px solid var(--border);">
+        ${visibleDays.map(d => {
+          const isAct = d.day === dObj.day;
+          const isMock = d.dayType === "mock";
+          const isLight = d.dayType === "light_revision";
+          const bg = isAct ? "#B8860B" : (isMock ? "rgba(15,157,88,0.12)" : (isLight ? "rgba(29,78,216,0.10)" : ""));
+          const col = isAct ? "#FFFFFF" : (isMock ? "#0F9D58" : "");
+          return `<button type="button" data-jpl-day="${d.day}" class="btn btn-sm ${isAct ? "" : "btn-outline"}" style="flex-shrink:0;${bg ? `background:${bg};` : ""}${col ? `color:${col};` : ""}${isAct ? "border:none;" : ""}">${isLight ? d.label : `D${d.day} · ${d.label}`}${isMock ? " ★" : ""}</button>`;
+        }).join("")}
+      </div>
+
+      <div style="padding:10px 0;border-bottom:1.5px solid rgba(184,134,11,0.35);">
+        <div style="font-size:11.5px;font-weight:800;color:#B8860B;letter-spacing:0.04em;">${escHtml(dayBadgeTxt)} · ${dObj.totalHours} hrs (${dObj.totalMins}m)</div>
+        <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${escHtml(dObj.phase)}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${escHtml(dObj.milestone)} · Done Today: <strong>${doneToday}/${totalToday}</strong> · Revision Slot: ${dObj.revisionMins}m</div>
+      </div>`;
+
+    slotOrder.forEach(sl => {
+      const sMods = mods.filter(m => m.slotKey === sl.key);
+      if (!sMods.length && subjFilter !== "All") return;
+      html += `<div style="padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="font-size:13px;font-weight:800;color:#1D4ED8;margin-bottom:4px;">${escHtml(sl.label)}</div>
+        ${sMods.length ? sMods.map(m => {
+          const ck = `d${dObj.day}_m${m._idx}`;
+          const checked = Boolean(doneMap[ck]);
+          const actionBtn = m.kind === "unit"
+            ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" data-jpl-quiz-bundle="${escHtml(m.bundleId)}" data-jpl-quiz-unit="${m.unitNum}" class="btn btn-outline btn-sm">40-Q Set</button>
+                <button type="button" data-jpl-go-bundle="${escHtml(m.bundleId)}" data-jpl-go-unit="${m.unitNum}" class="btn btn-sm" style="background:#1D4ED8;color:#FFFFFF;border:none;">Open Unit →</button>
+               </div>`
+            : (m.kind === "mock"
+              ? `<button type="button" data-jpl-open-mock="${escHtml(m.mockId)}" class="btn btn-sm" style="background:#0F9D58;color:#FFFFFF;border:none;">Start Mock Exam →</button>`
+              : `<button type="button" class="btn btn-sm" data-jpl-start-rev="1" style="background:#B8860B;color:#FFFFFF;border:none;">${revRunning ? "Revision Running" : "Now Start Revision"}</button>`);
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--border);">
+            <label style="display:flex;align-items:flex-start;gap:8px;flex:1;min-width:220px;cursor:pointer;">
+              <input type="checkbox" data-jpl-chk="${ck}" ${checked ? "checked" : ""} style="margin-top:3px;">
+              <span style="font-size:13.5px;color:var(--ink);${checked ? "text-decoration:line-through;opacity:0.65;" : ""}">
+                <strong>${escHtml(m.startTime)}–${escHtml(m.endTime)}</strong> (${m.durationMins}m) ·
+                <span class="badge b-slate" style="margin-right:4px;">${escHtml(m.subject)}${m.unitCode ? ` ${escHtml(m.unitCode)}` : ""}</span>
+                ${escHtml(m.title)}
+              </span>
+            </label>
+            ${actionBtn}
+          </div>`;
+        }).join("") : `<div style="font-size:12.5px;color:var(--muted);">${escHtml(sl.note || "")}</div>`}
+      </div>`;
+    });
+
+    html += `
+      <div style="padding:12px 14px;background:var(--surface);border-top:2px solid #B8860B;border-bottom:2px solid #B8860B;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#B8860B;">Day ${dObj.day} Revision Timer (${dObj.revisionMins} min recommended)</div>
+          <div id="jplRevTimerDisp" style="font-size:22px;font-weight:800;color:var(--ink);letter-spacing:0.04em;margin-top:2px;">${fmtTimer(revRemainingSec)}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="jplRevToggleBtn" class="btn btn-sm" style="background:#0F9D58;color:#FFFFFF;border:none;">${revRunning ? "Pause" : "Now Start Revision"}</button>
+          <button type="button" id="jplRevResetBtn" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+      </div>
+      <div style="padding:10px 12px;background:var(--surface);border-radius:8px;font-size:12.5px;color:var(--muted);">
+        <strong style="color:var(--ink);">Exam Day Target: 2027-01-21</strong> · All 54 units finish on Jan 18 (Day 17). Use Jan 19–20 strictly for light revision, formula sheets, and mistake-notebook analysis from Mocks 1–3.
+      </div>`;
+
+    inner.innerHTML = html;
+
+    document.getElementById("jplBackBtn")?.addEventListener("click", closePlanner);
+    document.getElementById("jplOpenMocksBtn")?.addEventListener("click", () => {
+      closePlanner();
+      if (window.JEE_MOCK_EXAMS) window.JEE_MOCK_EXAMS.open();
+    });
+    inner.querySelectorAll("[data-jpl-week]").forEach(b => b.addEventListener("click", () => {
+      weekFilter = Number(b.dataset.jplWeek);
+      const firstInWeek = weekFilter ? schedDays.find(x => x.week === weekFilter) : null;
+      if (firstInWeek && !schedDays.find(x => x.day === activeDay && (!weekFilter || x.week === weekFilter))) {
+        activeDay = firstInWeek.day;
+        revRemainingSec = (firstInWeek.revisionMins || 90) * 60;
+        stopTimer();
+      }
+      render();
+    }));
+    inner.querySelectorAll("[data-jpl-subj]").forEach(b => b.addEventListener("click", () => { subjFilter = b.dataset.jplSubj; render(); }));
+    inner.querySelectorAll("[data-jpl-day]").forEach(b => b.addEventListener("click", () => {
+      stopTimer();
+      activeDay = Number(b.dataset.jplDay);
+      const nd = schedDays.find(x => x.day === activeDay);
+      revRemainingSec = ((nd && nd.revisionMins) || 90) * 60;
+      const s = loadStore(); s.lastDay = activeDay; saveStore(s);
+      render();
+    }));
+    inner.querySelectorAll("[data-jpl-chk]").forEach(cb => cb.addEventListener("change", () => {
+      const s = loadStore(); s.done = s.done || {};
+      if (cb.checked) s.done[cb.dataset.jplChk] = 1; else delete s.done[cb.dataset.jplChk];
+      saveStore(s);
+      render();
+    }));
+    const openReader = (bundleId, unitNum, isQuiz) => {
+      const map = {
+        jee_physics: window.JEE_PHYSICS_READER,
+        jee_chemistry: window.JEE_CHEMISTRY_READER,
+        jee_maths: window.JEE_MATHS_READER,
+      };
+      const rdr = map[bundleId];
+      if (!rdr) return;
+      closePlanner();
+      if (isQuiz && rdr.openQuiz) rdr.openQuiz(Number(unitNum));
+      else if (rdr.openUnit) rdr.openUnit(Number(unitNum));
+      else rdr.open();
+    };
+    inner.querySelectorAll("[data-jpl-go-bundle]").forEach(b => b.addEventListener("click", () => openReader(b.dataset.jplGoBundle, b.dataset.jplGoUnit, false)));
+    inner.querySelectorAll("[data-jpl-quiz-bundle]").forEach(b => b.addEventListener("click", () => openReader(b.dataset.jplQuizBundle, b.dataset.jplQuizUnit, true)));
+    inner.querySelectorAll("[data-jpl-open-mock]").forEach(b => b.addEventListener("click", () => {
+      const mid = b.dataset.jplOpenMock;
+      closePlanner();
+      if (window.JEE_MOCK_EXAMS) window.JEE_MOCK_EXAMS.openMock(mid);
+    }));
+    const toggleFn = () => { if (revRunning) { stopTimer(); render(); } else { startTimer(dObj); } };
+    document.getElementById("jplRevToggleBtn")?.addEventListener("click", toggleFn);
+    inner.querySelectorAll("[data-jpl-start-rev]").forEach(b => b.addEventListener("click", toggleFn));
+    document.getElementById("jplRevResetBtn")?.addEventListener("click", () => {
+      stopTimer();
+      revRemainingSec = ((dObj && dObj.revisionMins) || 90) * 60;
+      render();
+    });
+  }
+
+  async function openPlanner(dayNum) {
+    const ov = document.getElementById("jeePlannerOverlay");
+    const inner = document.getElementById("jeePlannerInner");
+    if (!ov || !inner) return;
+    ov.classList.remove("hidden");
+    ov.scrollTop = 0;
+    if (!schedDays) {
+      inner.innerHTML = `<div style="padding:36px 12px;text-align:center;color:var(--muted);font-weight:600;">Loading JEE (Main) 2027 17-Day Study Planner...</div>`;
+      try {
+        window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
+        if (!window.__ENTRANCE_DATA__.jee_schedule_mocks) {
+          await injectScript("data/jee_schedule_mocks_data.js", false);
+        }
+        const src = window.__ENTRANCE_DATA__.jee_schedule_mocks;
+        if (!src || !Array.isArray(src.schedule) || !src.schedule.length) {
+          throw new Error("JEE schedule data bundle is empty or malformed.");
+        }
+        schedMeta = src.meta || null;
+        schedDays = src.schedule;
+        const st = loadStore();
+        activeDay = Number(dayNum || st.lastDay || 1);
+        const cur = schedDays.find(x => x.day === activeDay) || schedDays[0];
+        activeDay = cur.day;
+        revRemainingSec = (cur.revisionMins || 90) * 60;
+      } catch (err) {
+        console.error("[JEE Planner] Load error:", err);
+        inner.innerHTML = `<div style="padding:24px;color:#DC2626;font-weight:700;">Failed to load JEE Planner: ${escHtml(err && err.message ? err.message : String(err))}</div><button type="button" id="jplErrCloseBtn" class="btn btn-outline btn-sm">← Back</button>`;
+        document.getElementById("jplErrCloseBtn")?.addEventListener("click", closePlanner);
+        return;
+      }
+    } else if (dayNum) {
+      activeDay = Number(dayNum);
+      const cur = schedDays.find(x => x.day === activeDay) || schedDays[0];
+      activeDay = cur.day;
+      stopTimer();
+      revRemainingSec = (cur.revisionMins || 90) * 60;
+    }
+    render();
+  }
+
+  function closePlanner() {
+    stopTimer();
+    document.getElementById("jeePlannerOverlay")?.classList.add("hidden");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("gwOpenJeePlannerBtn")?.addEventListener("click", () => openPlanner());
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const ov = document.getElementById("jeePlannerOverlay");
+        if (ov && !ov.classList.contains("hidden")) closePlanner();
+      }
+    });
+  });
+
+  window.JEE_PLANNER = { open: openPlanner, close: closePlanner, getMeta: () => schedMeta, getDays: () => schedDays };
+})();
+</script>
+
+  <!-- Dedicated Entrance Exam: 3 Cumulative JEE-Pattern PYQ Mock Exams (75 MCQs · +4/-1/0 · 300 Marks · 180 min) -->
+  <div id="jeeMockOverlay" class="hidden no-print" style="position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;padding:12px 14px 56px;">
+    <div id="jeeMockInner" style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+
+<script>
+(function () {
+  const STORE_KEY = "ilm_entrance_jee_mocks_v1";
+  let mocksCache = null;
+  let activeMockId = null;
+  let activeMode = "list"; // list | exam
+  let subjTab = "All"; // All | Physics | Chemistry | Mathematics
+  let answers = {}; // qNum -> optIdx
+  let reviewed = {}; // qNum -> true
+  let submitted = false;
+  let openSols = {};
+  let mistakesOnly = false;
+  let examTimerId = null;
+  let remainingSec = 10800; // 180 min
+  let timerRunning = false;
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveStore(obj) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function fmtTimer(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+  function stopTimer() {
+    if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+    timerRunning = false;
+  }
+  function startTimer() {
+    stopTimer();
+    timerRunning = true;
+    examTimerId = setInterval(() => {
+      if (!timerRunning) return;
+      remainingSec = Math.max(0, remainingSec - 1);
+      const disp = document.getElementById("jmkTimerDisp");
+      if (disp) disp.textContent = fmtTimer(remainingSec);
+      if (remainingSec === 0) {
+        stopTimer();
+        if (!submitted) doSubmit();
+      }
+    }, 1000);
+  }
+
+  function jmkCleanLabel(raw) {
+    return String(raw || "")
+      .replace(/\\(?:text|mathrm|textbf|textit|mathbf)\{([^{}]*)\}/g, "$1")
+      .replace(/\\Delta(?![a-zA-Z])/g, "Δ").replace(/\\circ(?![a-zA-Z])/g, "°")
+      .replace(/\\cdot(?![a-zA-Z])/g, "·").replace(/\\(?:left|right|quad|qquad)(?![a-zA-Z])/g, " ")
+      .replace(/\\[,;!]/g, " ").replace(/[{}$]/g, "").trim();
+  }
+  function jmkFormatMatrix(env, body) {
+    const rows = body.trim().split(/\\\\/).map(r => r.trim()).filter(Boolean).map(r =>
+      r.split("&").map(c => jmkMath(c.trim())).join("  &nbsp;&nbsp;  ")
+    );
+    const lBr = env === "vmatrix" ? "|" : (env === "pmatrix" ? "(" : (env === "cases" ? "{" : "["));
+    const rBr = env === "vmatrix" ? "|" : (env === "pmatrix" ? ")" : (env === "cases" ? "" : "]"));
+    return `<span style="display:inline-flex;align-items:center;vertical-align:middle;margin:2px 4px;"><span style="font-size:1.25em;padding-right:3px;color:var(--muted);">${lBr}</span><span style="display:inline-flex;flex-direction:column;line-height:1.35;text-align:center;">${rows.map(r => `<span>${r}</span>`).join("")}</span>${rBr ? `<span style="font-size:1.25em;padding-left:3px;color:var(--muted);">${rBr}</span>` : ""}</span>`;
+  }
+  function jmkMath(raw) {
+    let t = String(raw == null ? "" : raw);
+    const slots = [];
+    const stash = html => { const idx = slots.length; slots.push(html); return `@@JMK_SLOT_${idx}@@`; };
+    t = t.replace(/\\begin\{(pmatrix|bmatrix|vmatrix|cases)\}([\s\S]*?)\\end\{\1\}/g, (_, env, body) => stash(jmkFormatMatrix(env, body)));
+    t = t.replace(/\$\$([\s\S]+?)\$\$/g, "$1").replace(/\$([^$\n]+?)\$/g, "$1").replace(/\{,\}/g, ",");
+    for (let pass = 0; pass < 4; pass++) t = t.replace(/\\(?:text|mathrm|textbf|textit|mathbf|mathcal|ce)\{([^{}]*)\}/g, "$1");
+    t = t
+      .replace(/\\dfrac(?![a-zA-Z])/g, "\\frac").replace(/\\tfrac(?![a-zA-Z])/g, "\\frac")
+      .replace(/\^\{\\circ\}|\^\\circ|\\circ(?![a-zA-Z])|\\degree(?![a-zA-Z])/g, "°")
+      .replace(/\\binom\{([^{}]+)\}\{([^{}]+)\}/g, "C($1,$2)")
+      .replace(/\\mathbb\{R\}/g, "ℝ").replace(/\\mathbb\{Z\}/g, "ℤ").replace(/\\mathbb\{N\}/g, "ℕ").replace(/\\mathbb\{Q\}/g, "ℚ").replace(/\\mathbb\{C\}/g, "ℂ")
+      .replace(/\\operatorname\{([^{}]+)\}/g, "$1")
+      .replace(/\\Delta(?![a-zA-Z])/g, "Δ").replace(/\\delta(?![a-zA-Z])/g, "δ")
+      .replace(/\\alpha(?![a-zA-Z])/g, "α").replace(/\\beta(?![a-zA-Z])/g, "β").replace(/\\gamma(?![a-zA-Z])/g, "γ").replace(/\\Gamma(?![a-zA-Z])/g, "Γ")
+      .replace(/\\theta(?![a-zA-Z])/g, "θ").replace(/\\Theta(?![a-zA-Z])/g, "Θ").replace(/\\lambda(?![a-zA-Z])/g, "λ").replace(/\\Lambda(?![a-zA-Z])/g, "Λ")
+      .replace(/\\mu(?![a-zA-Z])/g, "μ").replace(/\\nu(?![a-zA-Z])/g, "ν").replace(/\\eta(?![a-zA-Z])/g, "η").replace(/\\tau(?![a-zA-Z])/g, "τ")
+      .replace(/\\pi(?![a-zA-Z])/g, "π").replace(/\\Pi(?![a-zA-Z])/g, "Π").replace(/\\sigma(?![a-zA-Z])/g, "σ").replace(/\\Sigma(?![a-zA-Z])/g, "Σ")
+      .replace(/\\omega(?![a-zA-Z])/g, "ω").replace(/\\Omega(?![a-zA-Z])/g, "Ω").replace(/\\rho(?![a-zA-Z])/g, "ρ").replace(/\\kappa(?![a-zA-Z])/g, "κ")
+      .replace(/\\psi(?![a-zA-Z])/g, "ψ").replace(/\\Psi(?![a-zA-Z])/g, "Ψ").replace(/\\varphi|\\phi/g, "φ").replace(/\\Phi(?![a-zA-Z])/g, "Φ")
+      .replace(/\\varepsilon|\\epsilon/g, "ε").replace(/\\chi(?![a-zA-Z])/g, "χ").replace(/\\zeta(?![a-zA-Z])/g, "ζ")
+      .replace(/\\rightleftharpoons|\\rightleftarrows/g, "⇌")
+      .replace(/\\Longleftrightarrow/g, "⟺").replace(/\\Longrightarrow/g, "⟹").replace(/\\leftrightarrow/g, "↔")
+      .replace(/\\iff|\\Leftrightarrow/g, "⇔").replace(/\\implies|\\Rightarrow/g, "⇒")
+      .replace(/\\to(?![a-zA-Z])|\\rightarrow/g, "→").replace(/\\leftarrow/g, "←").replace(/\\uparrow/g, "↑").replace(/\\downarrow/g, "↓")
+      .replace(/\\sum(?![a-zA-Z])/g, "∑").replace(/\\prod(?![a-zA-Z])/g, "∏").replace(/\\oint(?![a-zA-Z])/g, "∮").replace(/\\int(?![a-zA-Z])/g, "∫")
+      .replace(/\\partial(?![a-zA-Z])/g, "∂").replace(/\\nabla(?![a-zA-Z])/g, "∇").replace(/\\infty(?![a-zA-Z])/g, "∞").replace(/\\propto(?![a-zA-Z])/g, "∝")
+      .replace(/\\pm(?![a-zA-Z])/g, "±").replace(/\\mp(?![a-zA-Z])/g, "∓").replace(/\\times(?![a-zA-Z])/g, "×").replace(/\\cdot(?![a-zA-Z])/g, "·").replace(/\\div(?![a-zA-Z])/g, "÷")
+      .replace(/\\approx(?![a-zA-Z])/g, "≈").replace(/\\equiv(?![a-zA-Z])/g, "≡").replace(/\\sim(?![a-zA-Z])/g, "∼").replace(/\\simeq(?![a-zA-Z])/g, "≃")
+      .replace(/\\leqslant|\\leq|\\le(?![a-zA-Z])/g, "≤").replace(/\\geqslant|\\geq|\\ge(?![a-zA-Z])/g, "≥").replace(/\\neq|\\ne(?![a-zA-Z])/g, "≠")
+      .replace(/\\ll(?![a-zA-Z])/g, "≪").replace(/\\gg(?![a-zA-Z])/g, "≫").replace(/\\AA(?![a-zA-Z])/g, "Å").replace(/\\bullet(?![a-zA-Z])/g, "•")
+      .replace(/\\notin(?![a-zA-Z])/g, "∉").replace(/\\in(?![a-zA-Z])/g, "∈").replace(/\\subseteq(?![a-zA-Z])/g, "⊆").replace(/\\subset(?![a-zA-Z])/g, "⊂")
+      .replace(/\\cup(?![a-zA-Z])/g, "∪").replace(/\\cap(?![a-zA-Z])/g, "∩").replace(/\\emptyset|\\varnothing/g, "∅")
+      .replace(/\\forall(?![a-zA-Z])/g, "∀").replace(/\\exists(?![a-zA-Z])/g, "∃").replace(/\\perp(?![a-zA-Z])/g, "⊥").replace(/\\parallel(?![a-zA-Z])/g, "∥")
+      .replace(/\\angle(?![a-zA-Z])/g, "∠").replace(/\\triangle(?![a-zA-Z])/g, "△").replace(/\\dots|\\cdots|\\ldots/g, "…")
+      .replace(/\\lfloor/g, "⌊").replace(/\\rfloor/g, "⌋").replace(/\\lceil/g, "⌈").replace(/\\rceil/g, "⌉")
+      .replace(/\\langle/g, "⟨").replace(/\\rangle/g, "⟩").replace(/\\lvert|\\rvert|\\mid(?![a-zA-Z])/g, "|")
+      .replace(/\\(?:sin|cos|tan|cot|sec|csc|cosec|log|ln|exp|lim|max|min|det|gcd|adj|sgn|deg)(?![a-zA-Z])/g, m => m.slice(1))
+      .replace(/\\vec\{([^{}]+)\}/g, "$1\u20D7").replace(/\\hat\{([^{}]+)\}/g, "$1\u0302").replace(/\\bar\{([^{}]+)\}/g, "$1\u0304").replace(/\\overline\{([^{}]+)\}/g, "$1\u0304").replace(/\\dot\{([^{}]+)\}/g, "$1\u0307")
+      .replace(/\\vec\s+([a-zA-Z])/g, "$1\u20D7").replace(/\\hat\s+([a-zA-Z])/g, "$1\u0302").replace(/\\bar\s+([a-zA-Z])/g, "$1\u0304")
+      .replace(/\\(?:left|right|big|Big|bigl|bigr|Bigl|Bigr|displaystyle|quad|qquad)(?![a-zA-Z])/g, " ")
+      .replace(/\\[,;!]/g, " ").replace(/\\([\[\]()%_{}])/g, "$1");
+    for (let pass = 0; pass < 3; pass++) {
+      t = t
+        .replace(/\\xrightarrow\[([^\]]*)\]\{([^{}]*)\}/g, (_, b, a) => ` →[${jmkCleanLabel(a)}${b ? `; ${jmkCleanLabel(b)}` : ""}] `)
+        .replace(/\\xrightarrow\{([^{}]*)\}/g, (_, a) => a.trim() ? ` →[${jmkCleanLabel(a)}] ` : " → ")
+        .replace(/\\xleftarrow\{([^{}]*)\}/g, (_, a) => a.trim() ? ` ←[${jmkCleanLabel(a)}] ` : " ← ")
+        .replace(/\\overset\{([^{}]*)\}\{([^{}]*)\}/g, (_, top, base) => `${base}^(${top})`)
+        .replace(/\\underset\{([^{}]*)\}\{([^{}]*)\}/g, (_, bot, base) => `${base}_(${bot})`)
+        .replace(/\\underbrace\{([^{}]*)\}_([^{\s]+|\{[^{}]*\})/g, (_, body, lbl) => `${body} [${lbl.replace(/[{}]/g, "")}]`)
+        .replace(/\^\{([^{}]+)\}/g, "^$1").replace(/_\{([^{}]+)\}/g, "_$1");
+    }
+    let out = "";
+    try { out = (typeof renderGtseMathHtml === "function") ? renderGtseMathHtml(t) : escHtml(t); }
+    catch (e) { out = escHtml(t); }
+    for (let pass = 0; pass < 4; pass++) {
+      out = out.replace(/\\(?:text|mathrm|textbf|textit|mathbf|mathcal|ce)\{([^{}]*)\}/g, "$1");
+      out = out.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
+      out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.12;font-size:0.9em;"><span style="padding:0 3px;border-bottom:1px solid currentColor;">$1</span><span style="padding:0 3px;">$2</span></span>`);
+      out = out.replace(/\\boxed\{([^{}]+)\}/g, (_, inner) => stash(`<span style="display:inline-block;padding:1px 6px;border:1.5px solid #B8860B;border-radius:4px;font-weight:700;">${inner}</span>`));
+    }
+    slots.forEach((html, idx) => { out = out.replace(`@@JMK_SLOT_${idx}@@`, html); });
+    return out.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>").replace(/\r?\n/g, "<br>");
+  }
+  function jmkSafeSvg(rawSvg) {
+    try {
+      const s = String(rawSvg || "").trim();
+      if (!s || !/^<svg\b[\s\S]*<\/svg>$/i.test(s)) return "";
+      if (typeof DOMParser !== "undefined") {
+        const doc = new DOMParser().parseFromString(s, "image/svg+xml");
+        if (doc.querySelector("parsererror")) return "";
+      }
+      return s;
+    } catch (e) { return ""; }
+  }
+
+  function computeStats(mock) {
+    const res = { totalScore: 0, maxMarks: mock.maxMarks || 300, correct: 0, wrong: 0, skipped: 0, bySubj: {} };
+    ["Physics", "Chemistry", "Mathematics"].forEach(s => { res.bySubj[s] = { correct: 0, wrong: 0, skipped: 0, score: 0, total: 0 }; });
+    (mock.questions || []).forEach(q => {
+      const b = res.bySubj[q.subject] || (res.bySubj[q.subject] = { correct: 0, wrong: 0, skipped: 0, score: 0, total: 0 });
+      b.total++;
+      const pick = answers[q.num];
+      if (pick === undefined) { res.skipped++; b.skipped++; }
+      else if (pick === q.ans) { res.correct++; b.correct++; res.totalScore += 4; b.score += 4; }
+      else { res.wrong++; b.wrong++; res.totalScore -= 1; b.score -= 1; }
+    });
+    const att = res.correct + res.wrong;
+    res.accuracy = att > 0 ? Math.round((res.correct / att) * 100) : 0;
+    return res;
+  }
+
+  function doSubmit() {
+    stopTimer();
+    const mock = (mocksCache || []).find(m => m.id === activeMockId);
+    if (!mock) return;
+    submitted = true;
+    const stats = computeStats(mock);
+    const st = loadStore();
+    st.attempts = st.attempts || {};
+    st.attempts[mock.id] = {
+      score: stats.totalScore, maxMarks: stats.maxMarks,
+      correct: stats.correct, wrong: stats.wrong, skipped: stats.skipped,
+      accuracy: stats.accuracy, bySubj: stats.bySubj, at: Date.now()
+    };
+    saveStore(st);
+    const ov = document.getElementById("jeeMockOverlay");
+    if (ov) ov.scrollTop = 0;
+    renderExam();
+  }
+
+  function renderList() {
+    const inner = document.getElementById("jeeMockInner");
+    const st = loadStore();
+    const atts = st.attempts || {};
+    let html = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1.5px solid rgba(184,134,11,0.45);">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="jmkBackBtn" class="btn btn-outline btn-sm">← JEE Subjects</button>
+          <div>
+            <div style="font-size:18px;font-weight:800;color:var(--ink);">JEE (Main) 2027 — 3 Cumulative PYQ Mock Exams</div>
+            <div style="font-size:12px;color:var(--muted);">75 MCQs (25 P + 25 C + 25 M) · +4 / −1 / 0 · 300 Marks · 180 Minutes · Zero Overlap Across Mocks</div>
+          </div>
+        </div>
+        <button type="button" id="jmkGoPlannerBtn" class="btn btn-outline btn-sm">17-Day Planner →</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">`;
+
+    (mocksCache || []).forEach(mk => {
+      const rec = atts[mk.id];
+      const badge = rec
+        ? `<span class="badge b-blue">Last: ${rec.score}/${rec.maxMarks} (${rec.accuracy}% acc)</span>`
+        : `<span class="badge b-slate">${mk.totalQs} Qs · ${mk.maxMarks} Marks</span>`;
+      html += `
+        <div style="padding:14px;background:var(--surface);border:1px solid var(--border);border-left:4px solid #B8860B;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:240px;">
+            <div style="font-size:11.5px;font-weight:800;color:#B8860B;">DAY ${mk.day} · ${escHtml(mk.dateLabel)} · CUMULATIVE ${escHtml(mk.cumulativeRange)}</div>
+            <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;">${escHtml(mk.title)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">${escHtml(mk.scope)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">${escHtml(mk.pattern)}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            ${badge}
+            <button type="button" data-jmk-open="${escHtml(mk.id)}" class="btn btn-sm" style="background:#0F9D58;color:#FFFFFF;border:none;">${rec ? "Retake Mock →" : "Start Mock →"}</button>
+          </div>
+        </div>`;
+    });
+    html += `</div>`;
+    inner.innerHTML = html;
+
+    document.getElementById("jmkBackBtn")?.addEventListener("click", closeOverlay);
+    document.getElementById("jmkGoPlannerBtn")?.addEventListener("click", () => {
+      closeOverlay();
+      if (window.JEE_PLANNER) window.JEE_PLANNER.open();
+    });
+    inner.querySelectorAll("[data-jmk-open]").forEach(b => b.addEventListener("click", () => startMock(b.dataset.jmkOpen)));
+  }
+
+  function startMock(mockId) {
+    const mk = (mocksCache || []).find(m => m.id === mockId);
+    if (!mk) return;
+    activeMockId = mk.id;
+    activeMode = "exam";
+    subjTab = "All";
+    answers = {};
+    reviewed = {};
+    submitted = false;
+    openSols = {};
+    mistakesOnly = false;
+    remainingSec = (mk.durationMins || 180) * 60;
+    startTimer();
+    const ov = document.getElementById("jeeMockOverlay");
+    if (ov) ov.scrollTop = 0;
+    renderExam();
+  }
+
+  function renderExam() {
+    const inner = document.getElementById("jeeMockInner");
+    const mk = (mocksCache || []).find(m => m.id === activeMockId);
+    if (!mk) { activeMode = "list"; renderList(); return; }
+    const qs = mk.questions || [];
+    const answeredCount = qs.filter(q => answers[q.num] !== undefined).length;
+    const revCount = qs.filter(q => reviewed[q.num]).length;
+
+    let html = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1.5px solid rgba(184,134,11,0.45);">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="jmkExamBackBtn" class="btn btn-outline btn-sm">← All 3 Mocks</button>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:var(--ink);">${escHtml(mk.title)}</div>
+            <div style="font-size:12px;color:var(--muted);">+4 Correct · −1 Wrong · 0 Unanswered · ${answeredCount}/${qs.length} Answered · ${revCount} Marked</div>
+          </div>
+        </div>
+        ${submitted ? `<button type="button" id="jmkRetakeBtn" class="btn btn-outline btn-sm">Retake Mock</button>` : `
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="jmkTimerDisp" style="font-size:16px;font-weight:800;color:#B8860B;padding:4px 10px;border:1.5px solid #B8860B;border-radius:6px;">${fmtTimer(remainingSec)}</span>
+            <button type="button" id="jmkTimerToggleBtn" class="btn btn-outline btn-sm">${timerRunning ? "Pause" : "Resume"}</button>
+            <button type="button" id="jmkTimerResetBtn" class="btn btn-outline btn-sm">Reset</button>
+            <button type="button" id="jmkSubmitBtn" class="btn btn-sm" style="background:#1D4ED8;color:#FFFFFF;border:none;">Submit (${answeredCount}/75)</button>
+          </div>`}
+      </div>`;
+
+    if (submitted) {
+      const st = computeStats(mk);
+      html += `
+        <div style="padding:14px;background:var(--surface);border:1.5px solid #B8860B;border-radius:10px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:20px;font-weight:800;color:var(--ink);">Score: ${st.totalScore} / ${st.maxMarks} <span style="font-size:14px;color:var(--muted);">(${st.accuracy}% Accuracy)</span></div>
+              <div style="font-size:13px;color:var(--muted);margin-top:2px;">Correct: <strong style="color:#0F9D58;">${st.correct}</strong> (+${st.correct * 4}) · Incorrect: <strong style="color:#DC2626;">${st.wrong}</strong> (−${st.wrong}) · Unanswered: <strong>${st.skipped}</strong></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="jmkMistakesOnlyChk" ${mistakesOnly ? "checked" : ""}> Show Mistakes / Unanswered Only
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${["Physics", "Chemistry", "Mathematics"].map(sn => {
+              const b = st.bySubj[sn] || { score: 0, total: 25, correct: 0, wrong: 0, skipped: 0 };
+              return `<div style="flex:1;min-width:170px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px;">
+                <strong style="color:var(--ink);">${sn}:</strong> <strong>${b.score}/100</strong><br>
+                <span style="color:#0F9D58;">+${b.correct}</span> · <span style="color:#DC2626;">−${b.wrong}</span> · ${b.skipped} skip
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+
+    html += `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${["All", "Physics", "Chemistry", "Mathematics"].map(sn => {
+          const cnt = sn === "All" ? qs.length : qs.filter(q => q.subject === sn).length;
+          return `<button type="button" data-jmk-tab="${sn}" class="btn btn-sm ${subjTab === sn ? "" : "btn-outline"}" style="${subjTab === sn ? "background:#1D4ED8;color:#FFFFFF;border:none;" : ""}">${sn} (${cnt})</button>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+        ${qs.map(q => {
+          const pick = answers[q.num];
+          let bg = "var(--bg)", col = "var(--ink)", bd = "var(--border)";
+          if (submitted) {
+            if (pick === undefined) { bg = "var(--bg)"; bd = "var(--border)"; }
+            else if (pick === q.ans) { bg = "#0F9D58"; col = "#FFFFFF"; bd = "#0F9D58"; }
+            else { bg = "#DC2626"; col = "#FFFFFF"; bd = "#DC2626"; }
+          } else if (reviewed[q.num]) { bg = "#B8860B"; col = "#FFFFFF"; bd = "#B8860B"; }
+          else if (pick !== undefined) { bg = "#1D4ED8"; col = "#FFFFFF"; bd = "#1D4ED8"; }
+          return `<button type="button" data-jmk-jump="${q.num}" style="width:28px;height:26px;font-size:11px;font-weight:700;border-radius:4px;border:1px solid ${bd};background:${bg};color:${col};cursor:pointer;">${q.num}</button>`;
+        }).join("")}
+      </div>`;
+
+    const shownQs = qs.filter(q => {
+      if (subjTab !== "All" && q.subject !== subjTab) return false;
+      if (submitted && mistakesOnly && answers[q.num] === q.ans) return false;
+      return true;
+    });
+
+    shownQs.forEach(q => {
+      const pick = answers[q.num];
+      const solOpen = Boolean(openSols[q.num]);
+      html += `<div id="jmk-q-${q.num}" style="padding:12px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:13.5px;color:var(--ink);line-height:1.55;flex:1;min-width:240px;">
+            <strong>Q${q.num}.</strong>
+            <span class="badge b-slate" style="margin:0 4px;">${escHtml(q.subject)} U${String(q.unitNum).padStart(2, "0")}</span>
+            <span class="badge b-slate" style="margin-right:4px;">${escHtml(q.tag)}</span>
+            ${jmkMath(q.stem)}
+          </div>
+          ${submitted ? "" : `<button type="button" data-jmk-rev="${q.num}" class="btn btn-outline btn-sm" style="${reviewed[q.num] ? "border-color:#B8860B;color:#B8860B;" : ""}">${reviewed[q.num] ? "Marked ★" : "Mark Review"}</button>`}
+        </div>
+        ${(q.svgs || []).map(s => `<div style="margin:8px 0;overflow-x:auto;">${jmkSafeSvg(s)}</div>`).join("")}
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+          ${(q.options || []).map((opt, oi) => {
+            let bg = "var(--surface)", bd = "var(--border)", fw = "500";
+            if (submitted) {
+              if (oi === q.ans) { bg = "rgba(15,157,88,0.12)"; bd = "#0F9D58"; fw = "700"; }
+              else if (oi === pick) { bg = "rgba(220,38,38,0.10)"; bd = "#DC2626"; fw = "700"; }
+            } else if (oi === pick) { bg = "rgba(29,78,216,0.10)"; bd = "#1D4ED8"; fw = "700"; }
+            return `<button type="button" data-jmk-ans-q="${q.num}" data-jmk-opt="${oi}" ${submitted ? "disabled" : ""} style="text-align:left;padding:8px 10px;border-radius:7px;border:1px solid ${bd};background:${bg};color:var(--ink);font-size:13.5px;font-weight:${fw};cursor:${submitted ? "default" : "pointer"};"><strong>${String.fromCharCode(65 + oi)})</strong> ${jmkMath(opt)}</button>`;
+          }).join("")}
+        </div>
+        ${submitted ? `
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:800;color:${pick === q.ans ? "#0F9D58" : (pick === undefined ? "var(--muted)" : "#DC2626")};">${pick === undefined ? `Unanswered (0) · Ans: ${String.fromCharCode(65 + q.ans)}` : (pick === q.ans ? "Correct (+4)" : `Incorrect (−1) · Ans: ${String.fromCharCode(65 + q.ans)}`)}</span>
+            <button type="button" data-jmk-sol="${q.num}" class="btn btn-outline btn-sm">${solOpen ? "Hide Solution" : "Show Solution"}</button>
+          </div>
+          <div id="jmk-sol-box-${q.num}" class="${solOpen ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong> (${escHtml(q.subject)} · ${escHtml(q.unitTitle)})<br>${jmkMath(q.exp || "")}
+          </div>` : (pick !== undefined ? `<div style="margin-top:6px;"><button type="button" data-jmk-clear="${q.num}" class="btn btn-outline btn-sm">Clear Response</button></div>` : "")}
+      </div>`;
+    });
+
+    if (!submitted) {
+      html += `<div style="display:flex;justify-content:flex-end;padding:14px 0;"><button type="button" id="jmkSubmitBottomBtn" class="btn" style="background:#1D4ED8;color:#FFFFFF;border:none;">Submit Mock Exam (${answeredCount}/75)</button></div>`;
+    }
+
+    inner.innerHTML = html;
+
+    document.getElementById("jmkExamBackBtn")?.addEventListener("click", () => { stopTimer(); activeMode = "list"; renderList(); document.getElementById("jeeMockOverlay").scrollTop = 0; });
+    document.getElementById("jmkRetakeBtn")?.addEventListener("click", () => startMock(mk.id));
+    document.getElementById("jmkTimerToggleBtn")?.addEventListener("click", () => { if (timerRunning) stopTimer(); else startTimer(); renderExam(); });
+    document.getElementById("jmkTimerResetBtn")?.addEventListener("click", () => { stopTimer(); remainingSec = (mk.durationMins || 180) * 60; startTimer(); renderExam(); });
+    document.getElementById("jmkSubmitBtn")?.addEventListener("click", doSubmit);
+    document.getElementById("jmkSubmitBottomBtn")?.addEventListener("click", doSubmit);
+    document.getElementById("jmkMistakesOnlyChk")?.addEventListener("change", e => { mistakesOnly = Boolean(e.target.checked); renderExam(); });
+    inner.querySelectorAll("[data-jmk-tab]").forEach(b => b.addEventListener("click", () => { subjTab = b.dataset.jmkTab; renderExam(); }));
+    inner.querySelectorAll("[data-jmk-jump]").forEach(b => b.addEventListener("click", () => {
+      const qn = Number(b.dataset.jmkJump);
+      if (subjTab !== "All") { subjTab = "All"; renderExam(); }
+      document.getElementById(`jmk-q-${qn}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }));
+    inner.querySelectorAll("[data-jmk-ans-q]").forEach(b => b.addEventListener("click", () => {
+      if (submitted) return;
+      const y = document.getElementById("jeeMockOverlay").scrollTop;
+      answers[Number(b.dataset.jmkAnsQ)] = Number(b.dataset.jmkOpt);
+      renderExam();
+      document.getElementById("jeeMockOverlay").scrollTop = y;
+    }));
+    inner.querySelectorAll("[data-jmk-clear]").forEach(b => b.addEventListener("click", () => {
+      const y = document.getElementById("jeeMockOverlay").scrollTop;
+      delete answers[Number(b.dataset.jmkClear)];
+      renderExam();
+      document.getElementById("jeeMockOverlay").scrollTop = y;
+    }));
+    inner.querySelectorAll("[data-jmk-rev]").forEach(b => b.addEventListener("click", () => {
+      const qn = Number(b.dataset.jmkRev);
+      const y = document.getElementById("jeeMockOverlay").scrollTop;
+      if (reviewed[qn]) delete reviewed[qn]; else reviewed[qn] = true;
+      renderExam();
+      document.getElementById("jeeMockOverlay").scrollTop = y;
+    }));
+    inner.querySelectorAll("[data-jmk-sol]").forEach(b => b.addEventListener("click", () => {
+      const qn = Number(b.dataset.jmkSol);
+      openSols[qn] = !openSols[qn];
+      const box = document.getElementById(`jmk-sol-box-${qn}`);
+      if (box) box.classList.toggle("hidden", !openSols[qn]);
+      b.textContent = openSols[qn] ? "Hide Solution" : "Show Solution";
+    }));
+  }
+
+  async function ensureLoaded() {
+    window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
+    if (!window.__ENTRANCE_DATA__.jee_schedule_mocks) {
+      await injectScript("data/jee_schedule_mocks_data.js", false);
+    }
+    const src = window.__ENTRANCE_DATA__.jee_schedule_mocks;
+    if (!src || !Array.isArray(src.mocks) || !src.mocks.length) throw new Error("JEE mock exams bundle is empty or malformed.");
+    mocksCache = src.mocks;
+  }
+
+  async function openOverlay(mockIdOpt) {
+    const ov = document.getElementById("jeeMockOverlay");
+    const inner = document.getElementById("jeeMockInner");
+    if (!ov || !inner) return;
+    ov.classList.remove("hidden");
+    ov.scrollTop = 0;
+    if (!mocksCache) {
+      inner.innerHTML = `<div style="padding:36px 12px;text-align:center;color:var(--muted);font-weight:600;">Loading 3 Cumulative JEE-Pattern PYQ Mock Exams...</div>`;
+      try { await ensureLoaded(); }
+      catch (err) {
+        console.error("[JEE Mocks] Load error:", err);
+        inner.innerHTML = `<div style="padding:24px;color:#DC2626;font-weight:700;">Failed to load JEE Mock Exams: ${escHtml(err && err.message ? err.message : String(err))}</div><button type="button" id="jmkErrCloseBtn" class="btn btn-outline btn-sm">← Back</button>`;
+        document.getElementById("jmkErrCloseBtn")?.addEventListener("click", closeOverlay);
+        return;
+      }
+    }
+    if (mockIdOpt) startMock(mockIdOpt);
+    else { activeMode = "list"; renderList(); }
+  }
+
+  function closeOverlay() {
+    stopTimer();
+    document.getElementById("jeeMockOverlay")?.classList.add("hidden");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("gwOpenJeeMocksBtn")?.addEventListener("click", () => openOverlay());
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const ov = document.getElementById("jeeMockOverlay");
+        if (ov && !ov.classList.contains("hidden")) closeOverlay();
+      }
+    });
+  });
+
+  window.JEE_MOCK_EXAMS = { open: () => openOverlay(), openMock: id => openOverlay(id), close: closeOverlay, getMocks: () => mocksCache };
 })();
 </script>
 
