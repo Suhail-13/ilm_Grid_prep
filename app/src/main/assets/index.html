@@ -5655,13 +5655,20 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
   const topics = Array.isArray(unit && unit.topics) ? unit.topics : [];
   if (!topics.length) return "";
   const ueCnt = Number(unit.unitEndCount) || 40;
+  const ulHtml = (arr, colorCls = "") => Array.isArray(arr) && arr.length
+    ? `<ul class="lesson-list" style="margin:3px 0 6px;padding-left:18px;">${arr.map(x => `<li class="math-font" style="margin:2px 0;line-height:1.5;${colorCls ? `color:${colorCls};` : "color:var(--ink);"}">${renderGtseMathHtml(x)}</li>`).join("")}</ul>`
+    : "";
   return `
     <div class="jee-topics-seq" data-jee-unit-topics="${escHtml(unit.id)}" style="display:flex;flex-direction:column;gap:14px;">
       ${topics.map((t, tIdx) => {
         const svgs = Array.isArray(t.svgs) ? t.svgs : [];
         const exs = Array.isArray(t.examples) ? t.examples : [];
         const tts = Array.isArray(t.tryThese) ? t.tryThese : [];
-        const explParas = String(t.explanation || "").split(/\n{2,}/).filter(Boolean);
+        const hookPts = Array.isArray(t.hookPoints) ? t.hookPoints : (t.hook ? [t.hook] : []);
+        const explPts = Array.isArray(t.explanationPoints) ? t.explanationPoints : (t.explanation ? String(t.explanation).split(/\n{2,}/).filter(Boolean) : []);
+        const formPts = Array.isArray(t.formulaPoints) ? t.formulaPoints : (t.formulas ? [t.formulas] : []);
+        const trapPts = Array.isArray(t.trapPoints) ? t.trapPoints : (t.traps ? [t.traps] : []);
+        const scPts = Array.isArray(t.shortcutPoints) ? t.shortcutPoints : (t.shortcuts ? [t.shortcuts] : []);
         return `
           <article class="jee-topic-card" data-jee-topic-code="${escHtml(t.code)}" style="padding:12px 0;border-top:2px solid var(--gold-bd, #e5d5a7);">
             <div class="jee-tp-step-head row-between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -5674,11 +5681,11 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
             </div>
 
             <div class="jee-tp-step-explain syl-section-block" style="margin-bottom:8px;">
-              ${t.hook ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Daily-Life Hook &amp; Intuition</div><p class="math-font" style="margin:4px 0 8px;color:var(--ink);line-height:1.6;">${renderGtseMathHtml(t.hook)}</p>` : ""}
-              ${explParas.length ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Step-by-Step Explanation</div>${explParas.map(p => `<p class="math-font" style="margin:4px 0;color:var(--ink);line-height:1.6;">${renderGtseMathHtml(p)}</p>`).join("")}` : ""}
-              ${t.formulas ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Formulas, Symbols &amp; Conditions</div><p class="math-font" style="margin:3px 0;color:var(--ink);line-height:1.55;">${renderGtseMathHtml(t.formulas)}</p></div>` : ""}
-              ${t.traps ? `<div style="margin-top:6px;"><strong style="font-size:12px;color:var(--rose);">Common Mistakes &amp; Traps:</strong> <span class="math-font" style="font-size:13px;color:var(--ink-2);">${renderGtseMathHtml(t.traps)}</span></div>` : ""}
-              ${t.shortcuts ? `<div style="margin-top:4px;"><strong style="font-size:12px;color:var(--emerald);">Speed Shortcuts:</strong> <span class="math-font" style="font-size:13px;color:var(--ink-2);">${renderGtseMathHtml(t.shortcuts)}</span></div>` : ""}
+              ${hookPts.length ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Daily-Life Hook &amp; Intuition</div>${ulHtml(hookPts)}` : ""}
+              ${explPts.length ? `<div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Point-Wise Concept Notes</div>${ulHtml(explPts)}` : ""}
+              ${formPts.length ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);"><div class="syl-part-label">${svgIco("ruler", "ui-ico-sm")} Formulas, Symbols &amp; Conditions</div>${ulHtml(formPts)}</div>` : ""}
+              ${trapPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label" style="color:var(--rose);">${svgIco("alert", "ui-ico-sm")} Common Mistakes &amp; Traps</div>${ulHtml(trapPts, "var(--ink-2)")}</div>` : ""}
+              ${scPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label" style="color:var(--emerald);">${svgIco("zap", "ui-ico-sm")} JEE Main Speed Shortcuts</div>${ulHtml(scPts, "var(--ink-2)")}</div>` : ""}
             </div>
 
             ${svgs.length ? `
@@ -5689,12 +5696,15 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
 
             ${exs.length ? `
               <div class="jee-tp-step-examples syl-section-block" style="margin-bottom:8px;">
-                <div class="syl-part-label" style="color:var(--emerald);">${svgIco("calc", "ui-ico-sm")} ${exs.length} Solved Examples</div>
-                ${exs.map((ex, ei) => `
-                  <div class="gtse-ex-card" style="padding:8px 0;border-bottom:1px dashed var(--border);">
-                    <strong style="color:var(--primary);">Example ${ei + 1} · ${escHtml(ex.title || "")}:</strong>
-                    <div class="math-font" style="margin-top:3px;color:var(--ink);line-height:1.55;">${renderGtseMathHtml(ex.body || "")}</div>
-                  </div>`).join("")}
+                <div class="syl-part-label" style="color:var(--emerald);">${svgIco("calc", "ui-ico-sm")} ${exs.length} Solved Examples (Step-by-Step)</div>
+                ${exs.map((ex, ei) => {
+                  const steps = Array.isArray(ex.steps) && ex.steps.length ? ex.steps : (ex.body ? [ex.body] : []);
+                  return `
+                    <div class="gtse-ex-card" style="padding:8px 0;border-bottom:1px dashed var(--border);">
+                      <strong style="color:var(--primary);">Example ${ei + 1} · ${escHtml(ex.title || "")}:</strong>
+                      ${ulHtml(steps)}
+                    </div>`;
+                }).join("")}
               </div>` : ""}
 
             ${tts.length ? `
@@ -5702,7 +5712,7 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
                 <div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs)</div>
                 ${tts.map((mq, li) => renderGtseTryTheseCardHtml(unit, mq, Number(mq.flatIdx ?? (tIdx * 15 + li)), scopePrefix, li + 1)).join("")}
                 <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface-2);">
-                  <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--primary);">Topic ${escHtml(t.code)} Answer Key &amp; Solutions (${tts.length})</summary>
+                  <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--primary);">Topic ${escHtml(t.code)} Answer Key &amp; Step-by-Step Solutions (${tts.length}/${tts.length})</summary>
                   <div style="display:flex;flex-direction:column;gap:5px;margin-top:6px;">
                     ${tts.map((mq, li) => {
                       const al = LETTERS[Number(mq.ans)] || "A";
@@ -5714,7 +5724,7 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
           </article>`;
       }).join("")}
       <div style="font-size:12px;color:var(--muted);padding:8px 10px;border:1px dashed var(--border);border-radius:8px;background:var(--surface-2);">
-        Unit-End <strong>${ueCnt}-Q Practice Bank</strong> is stored separately in the non-overlapping question pool (not stacked as Try These here).
+        Unit-End <strong>${ueCnt}-Q Bank</strong> (${Math.round(ueCnt/2)} PYQs + ${Math.round(ueCnt/2)} Practice) is kept intact, tagged &amp; searchable inside the <strong>Quizzes → Unit-End Question Bank</strong> drawer (not stacked here).
       </div>
     </div>`;
 }
@@ -6266,16 +6276,50 @@ function openDayDetail(dayNum) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function renderJeeDeepUnitRevisionHtml(ch) {
+  const topics = Array.isArray(ch && ch.topics) ? ch.topics : [];
+  if (!topics.length) return "";
+  return `
+    <div class="jee-deep-rev" data-jee-deep-rev="${escHtml(ch.id)}" style="display:flex;flex-direction:column;gap:10px;">
+      ${topics.map(t => {
+        const fPts = Array.isArray(t.formulaPoints) ? t.formulaPoints : [];
+        const trPts = Array.isArray(t.trapPoints) ? t.trapPoints : [];
+        const scPts = Array.isArray(t.shortcutPoints) ? t.shortcutPoints : [];
+        const cps = Array.isArray(t.checkpoints) ? t.checkpoints : [];
+        const svgs = Array.isArray(t.svgs) ? t.svgs : [];
+        const conceptTop = (Array.isArray(t.explanationPoints) ? t.explanationPoints : []).slice(0, 3);
+        return `
+          <div style="padding:8px 0;border-bottom:1px dashed var(--border);">
+            <div class="row-between" style="gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong style="font-size:13.5px;color:var(--ink);">Topic ${escHtml(t.code)}: ${escHtml(t.title)}</strong>
+              <span class="badge b-slate">⏱ ${escHtml(t.startTime)}–${escHtml(t.endTime)} (${Number(t.durationMins)||18}m)</span>
+            </div>
+            ${conceptTop.length ? `<div style="margin:3px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--primary);">Core Points:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${conceptTop.map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${fPts.length ? `<div style="margin:4px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--ink);">Formulas &amp; Conditions:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${fPts.slice(0, 4).map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${trPts.length ? `<div style="margin:4px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--rose);">Traps to Avoid:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${trPts.slice(0, 3).map(p => `<li class="math-font" style="font-size:12.5px;color:var(--ink-2);">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${scPts.length ? `<div style="margin:4px 0;"><span style="font-size:11.5px;font-weight:800;color:var(--emerald);">Speed Shortcuts:</span><ul class="lesson-list" style="margin:2px 0 0;padding-left:18px;">${scPts.slice(0, 3).map(p => `<li class="math-font" style="font-size:12.5px;color:var(--ink-2);">${renderGtseMathHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${svgs.length ? `<div class="jee-rev-mini-svg" style="margin:6px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;overflow:auto;max-width:460px;">${svgs[0]}</div>` : ""}
+            ${cps.length ? `<div style="margin-top:5px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:11.5px;font-weight:800;color:var(--amber, #92670e);">Concept Checkpoints:</span>${cps.map((cp, ci) => {
+              const ck = `cp::${ch.id}::${t.code}::${ci}`;
+              const isCk = Boolean(state.revisionsDone[ck]);
+              return `<label style="display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--ink-2);cursor:pointer;"><input type="checkbox" data-rev-cp="${escHtml(ck)}" ${isCk ? "checked" : ""} style="margin-top:2px;accent-color:#15803d;" /><span>${renderGtseMathHtml(cp)}</span></label>`;
+            }).join("")}</div>` : ""}
+          </div>`;
+      }).join("")}
+    </div>`;
+}
+
 function renderGtseRevisionSheetHtml(d) {
   const sylMap = new Map((APP_DATA && APP_DATA.syllabus || []).map(ch => [ch.id, ch]));
   const revObj = (APP_DATA && APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || {};
+  const isJeeRev = currentClassId === "jee_main";
   if (d.type === "exam_day") {
     const chk = (APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.revisionChecklist)) ? APP_DATA.meta.revisionChecklist : [];
     return `
       <div class="syl-section-block gtse-math">
-        <div class="syl-part-label">${svgIco("check", "ui-ico-sm")} Exam-Day Standalone Checklist (${currentClassId === "jee_main" ? "Jan 21" : "Dec 27"})</div>
+        <div class="syl-part-label">${svgIco("check", "ui-ico-sm")} Exam-Day Standalone Checklist (${isJeeRev ? "Jan 21" : "Dec 27"})</div>
         ${chk.map(item => `<p class="math-font" style="margin:5px 0;color:var(--ink);">${renderGtseMathHtml(item)}</p>`).join("")}
-        <p class="math-font" style="margin:6px 0 0;color:var(--ink-2);"><strong>Marking Discipline:</strong> +4 Correct, −1 Wrong, 0 Unattempted — secure high-confidence ${currentClassId === "jee_main" ? "Physics, Chemistry &amp; Maths" : "MAT &amp; Science"} marks first, avoid blind guessing.</p>
+        <p class="math-font" style="margin:6px 0 0;color:var(--ink-2);"><strong>Marking Discipline:</strong> +4 Correct, −1 Wrong, 0 Unattempted — secure high-confidence ${isJeeRev ? "Physics, Chemistry &amp; Maths" : "MAT &amp; Science"} marks first, avoid blind guessing.</p>
       </div>`;
   }
   if (revObj && revObj.isCumulative && Array.isArray(revObj.cumulativeRange) && revObj.cumulativeRange.length === 2) {
@@ -6286,7 +6330,7 @@ function renderGtseRevisionSheetHtml(d) {
     return `
       <div class="syl-section-block" data-cum-rev-bundle="${rStart}-${rEnd}" style="margin-bottom:8px;">
         <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-          <strong style="color:var(--primary);font-size:14px;">Cumulative Revision Bundle · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
+          <strong style="color:var(--primary);font-size:14px;">Cumulative Standalone Deep Revision · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
           <span class="badge b-amber">Realistic Budget: ${totalMins} min (~${totalUnits ? Math.max(4, Math.round(totalMins / totalUnits)) : 5} min/unit)</span>
         </div>
         ${schDays.map(sd => {
@@ -6295,18 +6339,18 @@ function renderGtseRevisionSheetHtml(d) {
           return `
             <details class="syl-acc" style="margin-bottom:6px;" ${Number(sd.day) === Number(rEnd) ? "open" : ""}>
               <summary>
-                <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Units</span>
+                <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Units · Formulas, Traps, Shortcuts &amp; Diagrams</span>
                 <span class="badge b-slate">${dayMin} min</span>
               </summary>
               <div class="syl-body gtse-math">
-                ${dUnits.map(ch => `
+                ${dUnits.map(ch => (isJeeRev && ch.isPerTopicJee) ? `
+                  <details class="syl-acc" style="margin-bottom:6px;">
+                    <summary><span style="flex:1;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-slate">${(ch.topics||[]).length} Topics</span></summary>
+                    <div class="syl-body">${renderJeeDeepUnitRevisionHtml(ch)}</div>
+                  </details>` : `
                   <div style="padding:6px 0;border-bottom:1px dashed var(--border);">
-                    <div class="row-between" style="gap:6px;flex-wrap:wrap;">
-                      <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
-                      <span style="font-size:11.5px;color:var(--muted);">${Array.isArray(ch.topics) ? `${ch.topics.length} Topics` : ""}</span>
-                    </div>
+                    <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
                     ${(Array.isArray(ch.theoryPoints) && ch.theoryPoints.length) ? `<ul class="lesson-list" style="margin:4px 0 0;">${ch.theoryPoints.slice(0, 5).map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul>` : ""}
-                    ${(Array.isArray(ch.keyFormulas) && ch.keyFormulas.length) ? `<div style="margin-top:3px;font-size:12px;color:var(--ink-2);"><strong>Key Formulas:</strong> ${ch.keyFormulas.slice(0, 2).map(f => renderGtseMathHtml(f)).join(" · ")}</div>` : ""}
                   </div>`).join("")}
               </div>
             </details>`;
@@ -6321,6 +6365,16 @@ function renderGtseRevisionSheetHtml(d) {
         ${revObj.keyConcepts.map(c => `<p class="math-font" style="margin:4px 0;color:var(--ink);">${renderGtseMathHtml(c)}</p>`).join("")}
         ${(Array.isArray(revObj.formulas) && revObj.formulas.length) ? `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2);"><strong>Reminders:</strong> ${revObj.formulas.map(f => renderGtseMathHtml(f)).join(" · ")}</div>` : ""}
       </div>`;
+  }
+  if (isJeeRev && dayChaps.some(ch => ch.isPerTopicJee)) {
+    return dayChaps.map(ch => `
+      <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" style="margin-bottom:10px;" open>
+        <summary>
+          <span style="min-width:0;flex:1;"><span class="badge b-indigo" style="margin-right:6px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span>
+          <span class="badge b-slate">Standalone Deep Sheet · ${(ch.topics||[]).length} Topics</span>
+        </summary>
+        <div class="syl-body gtse-math">${renderJeeDeepUnitRevisionHtml(ch)}</div>
+      </details>`).join("");
   }
   return dayChaps.map(ch => {
     const subjCls = getSubjectAccentClass(ch.subject);
@@ -7353,6 +7407,9 @@ function renderRevisionTab() {
   listEl.querySelectorAll("[data-rev-cb]").forEach(cb => cb.addEventListener("change", () => {
     state.revisionsDone[cb.dataset.revCb] = cb.checked; saveState(); renderRevisionTab();
   }));
+  listEl.querySelectorAll("[data-rev-cp]").forEach(cb => cb.addEventListener("change", () => {
+    state.revisionsDone[cb.dataset.revCp] = cb.checked; saveState();
+  }));
   listEl.querySelectorAll("[data-rev-open-day]").forEach(b => b.addEventListener("click", () => openDayDetail(Number(b.dataset.revOpenDay))));
   listEl.querySelectorAll("[data-rev-quiz]").forEach(b => b.addEventListener("click", () => startTest(b.dataset.revQuiz)));
   listEl.querySelectorAll("[data-rev-tstart]").forEach(b => b.addEventListener("click", () => startOrResumeRevTimer(Number(b.dataset.revTstart), Number(b.dataset.revTmins), false)));
@@ -7536,7 +7593,7 @@ function renderQuizzes() {
   const subEl = document.getElementById("quizzesPageSub");
   if (subEl) {
     subEl.textContent = isJee
-      ? "Jan 2 – Jan 18 Namaz Study Plan: 17 daily 75-Q JEE-pattern quizzes (1,275 authentic unused PYQs, +4 / -1 / 0, 300 Marks) + 3 Cumulative Mocks + 2,160 Unit-End & 288 surplus PYQs parked cleanly in overflow pool."
+      ? "Jan 2 – Jan 18 Namaz Study Plan: 17 daily 75-Q JEE-pattern quizzes (1,275/1,275 same-day PYQs with verified step-by-step solutions, +4 / -1 / 0, 300 Marks) + 3 Cumulative Mocks. Unit-End 2,160-Q bank & 154 surplus PYQs are searchable below."
       : (isBcom
       ? "Dec 21 – Jan 4 Namaz Study Plan: 225 MCQs (15 MCQs/Day × 15 Days) across all 5 subjects (50-MCQ Master Bank + Paper 5 Z030301). Zero negative marking."
       : (isGtse
@@ -7633,6 +7690,98 @@ function renderQuizzes() {
   }));
   grid.querySelectorAll(".start-test-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.start)));
   grid.querySelectorAll(".preview-key-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.preview, null)));
+
+  if (isJee && APP_DATA && APP_DATA.overflowPool) {
+    const ueAll = Object.values(APP_DATA.overflowPool.unitEndByUnit || {}).flat();
+    const spAll = Array.isArray(APP_DATA.overflowPool.surplusPyqs) ? APP_DATA.overflowPool.surplusPyqs : [];
+    const pyqUeCnt = ueAll.filter(x => x.pyq).length;
+    const pracUeCnt = ueAll.length - pyqUeCnt;
+    const bankWrap = document.createElement("details");
+    bankWrap.id = "jeeOverflowBankDrawer";
+    bankWrap.className = "quiz-folder";
+    bankWrap.style.marginTop = "14px";
+    bankWrap.innerHTML = `
+      <summary>
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;">
+          <span style="color:var(--primary);display:inline-flex;flex-shrink:0;">${svgIco("folder")}</span>
+          <div style="min-width:0;">
+            <div style="font-size:14.5px;font-weight:800;color:var(--ink);">Searchable Unit-End &amp; Overflow Question Bank</div>
+            <div style="font-size:11.5px;color:var(--muted);">${ueAll.length} Unit-End (${pyqUeCnt} PYQs + ${pracUeCnt} Practice · 60+60/3-unit day) · ${spAll.length} Surplus PYQs</div>
+          </div>
+        </div>
+        <span class="badge b-blue">${ueAll.length + spAll.length} Tagged Qs</span>
+      </summary>
+      <div class="quiz-folder-body">
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <input type="search" id="jeeBankSearch" placeholder="Search keyword, unit, or formula..." style="flex:1 1 180px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;" />
+          <select id="jeeBankDay" style="padding:7px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;">
+            <option value="all">All Days</option>
+            ${Array.from({ length: 17 }, (_, i) => `<option value="${i + 1}">Day ${i + 1}</option>`).join("")}
+          </select>
+          <select id="jeeBankSubj" style="padding:7px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;">
+            <option value="all">All Subjects</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
+          <select id="jeeBankKind" style="padding:7px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;">
+            <option value="all">All Types</option>
+            <option value="PYQ">Unit-End PYQ</option>
+            <option value="Practice">Unit-End Practice</option>
+            <option value="Surplus">Surplus Unused PYQ</option>
+          </select>
+        </div>
+        <div id="jeeBankMeta" style="font-size:12px;color:var(--muted);margin-bottom:6px;"></div>
+        <div id="jeeBankResults" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>`;
+    grid.appendChild(bankWrap);
+
+    let bankLimit = 25;
+    const allTagged = [
+      ...ueAll.map(x => Object.assign({}, x, { _bucket: x.pyq ? "PYQ" : "Practice" })),
+      ...spAll.map((x, idx) => Object.assign({}, x, { id: `surplus_${idx}`, kind: "Surplus PYQ", _bucket: "Surplus", usedInDailyQuiz: null }))
+    ];
+    const renderBankList = () => {
+      const kw = (document.getElementById("jeeBankSearch")?.value || "").trim().toLowerCase();
+      const dy = document.getElementById("jeeBankDay")?.value || "all";
+      const sb = document.getElementById("jeeBankSubj")?.value || "all";
+      const kd = document.getElementById("jeeBankKind")?.value || "all";
+      const hits = allTagged.filter(item => {
+        if (dy !== "all" && String(item.day) !== dy) return false;
+        if (sb !== "all" && item.subject !== sb) return false;
+        if (kd !== "all" && item._bucket !== kd) return false;
+        if (kw && !(`${item.q} ${item.unitCode || ""} ${item.tag || ""} ${item.exp || ""}`).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      const shown = hits.slice(0, bankLimit);
+      const metaEl = document.getElementById("jeeBankMeta");
+      const resEl = document.getElementById("jeeBankResults");
+      if (metaEl) metaEl.textContent = `Showing ${shown.length} of ${hits.length} matching tagged questions.`;
+      if (resEl) {
+        resEl.innerHTML = shown.map(item => `
+          <div style="padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);">
+            <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="badge b-blue">Day ${item.day}</span>
+              <span class="badge b-slate">${escHtml(item.unitCode || item.subject)}</span>
+              <span class="badge ${item._bucket === 'PYQ' || item._bucket === 'Surplus' ? 'b-amber' : 'b-slate'}">${escHtml(item.kind || item._bucket)}</span>
+              ${item.usedInDailyQuiz ? `<span class="badge b-green-soft">In ${escHtml(item.usedInDailyQuiz)}</span>` : ""}
+            </div>
+            <div class="math-font" style="font-size:13px;color:var(--ink);margin-bottom:4px;">${renderGtseMathHtml(item.q || "")}</div>
+            <details style="font-size:12px;color:var(--ink-2);">
+              <summary style="cursor:pointer;font-weight:700;color:var(--primary);">Show Answer Key &amp; Explanation</summary>
+              <div class="math-font" style="margin-top:4px;"><strong style="color:var(--emerald);">Answer (${LETTERS[Number(item.ans)] || "A"}):</strong> ${renderGtseMathHtml((item.options || [])[Number(item.ans)] || "")}</div>
+              <div class="math-font" style="margin-top:3px;">${renderGtseMathHtml(item.exp || "")}</div>
+            </details>
+          </div>`).join("") + (hits.length > bankLimit ? `<button type="button" id="jeeBankMoreBtn" class="btn btn-outline btn-sm">Show 25 More (${hits.length - bankLimit} left)</button>` : "");
+        document.getElementById("jeeBankMoreBtn")?.addEventListener("click", () => { bankLimit += 25; renderBankList(); });
+      }
+    };
+    bankWrap.addEventListener("toggle", () => { if (bankWrap.open) renderBankList(); });
+    ["jeeBankSearch", "jeeBankDay", "jeeBankSubj", "jeeBankKind"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === "jeeBankSearch" ? "input" : "change", () => { bankLimit = 25; renderBankList(); });
+    });
+  }
 }
 
 function renderExams() {
