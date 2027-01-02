@@ -1,0 +1,423 @@
+{
+  "schema": "ilm-pack-manifest-v2",
+  "appName": "ilm Grid prep",
+  "applicationId": "com.techieverse.ilmgridprep",
+  "appVersion": "2.0",
+  "appBuild": 3,
+  "generatedAt": "2027-01-02T05:47:26Z",
+  "hosting": {
+    "provider": "github",
+    "repository": "Suhail-13/ilm_Grid_prep",
+    "branch": "main",
+    "rawBaseUrl": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main"
+  },
+  "progressPreservationPolicy": {
+    "removeOfflinePackKeepsProgress": true,
+    "protectedStoragePrefixes": [
+      "amp_nts_profiles_",
+      "amp_nts_state_",
+      "amp_nts_active_",
+      "ilm_grid_prep_study_timers_v1",
+      "gtse_try_these_"
+    ],
+    "cacheStorageKey": "ilm_offline_pack_cache_v1"
+  },
+  "summary": {
+    "totalPacks": 14,
+    "readyPacks": 10,
+    "pendingPacks": 4,
+    "totalReadyMB": 59.32
+  },
+  "packs": [
+    {
+      "id": "jee-2027",
+      "title": "JEE (Main) 2027 — Full PCM",
+      "category": "entrance",
+      "medium": "en",
+      "classId": "jee_main",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 23389250,
+      "totalMB": 22.31,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/jee_main_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_main_data.js",
+          "bytes": 13803027,
+          "sha256": "44ce24de735fb311b73de347357ec01b8eea5ea25e7c97494a1004445401d9d9",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/jee_physics_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_physics_data.js",
+          "bytes": 2346725,
+          "sha256": "dd2814d381ab372c96ff0727ecf632f7bd5f087e49edc76f4eec1c7ed6b5a96e",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/jee_chemistry_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_chemistry_data.js",
+          "bytes": 3761773,
+          "sha256": "ddd54072a8712a5ff9d74f2c917064bd7185664c0b38de6e769c3ed92085c70b",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/jee_maths_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_maths_data.js",
+          "bytes": 2191306,
+          "sha256": "d73f83e284460f85a35790b8669761c80bf83726bf783e37cd60f45edd28a44a",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/jee_schedule_mocks_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_schedule_mocks_data.js",
+          "bytes": 228425,
+          "sha256": "32838461b54753d6e62d43a9ce755d6b3a24be61641bb20b0421ee74eb188fcf",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [
+        {
+          "path": "packs/diagrams/jee_physics_diagrams.json",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/packs/diagrams/jee_physics_diagrams.json",
+          "bytes": 264551,
+          "sha256": "5959dd55322457fa787145616ba7c721ec15074ddead818cdcd7964fc5352bc7",
+          "exists": true
+        },
+        {
+          "path": "packs/diagrams/jee_chemistry_diagrams.json",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/packs/diagrams/jee_chemistry_diagrams.json",
+          "bytes": 323075,
+          "sha256": "43eeebe4ef166deb89f6d13ca90ee7a288155ae744afec9975898be4a2c9be00",
+          "exists": true
+        },
+        {
+          "path": "packs/diagrams/jee_maths_diagrams.json",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/packs/diagrams/jee_maths_diagrams.json",
+          "bytes": 221401,
+          "sha256": "13522c76086adc97421af805c46a3a8cd0b9196d9b4632f70e4da1200e57e64a",
+          "exists": true
+        },
+        {
+          "path": "packs/diagrams/jee_question_pngs_ocr_queue.json",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/packs/diagrams/jee_question_pngs_ocr_queue.json",
+          "bytes": 248967,
+          "sha256": "3f4ec68f9959ea5ee38cdfb67f70fe1c621c7c7aebbdf14299ed5e89ba6829bc",
+          "exists": true
+        }
+      ],
+      "notes": "54 units (270 sub-topics, 270 valid inline SVGs), 17 daily 75-Q quizzes, 3 cumulative 75-Q mocks. Split diagram manifests index 14,697 source images without bloating Git."
+    },
+    {
+      "id": "amu-eee-2027",
+      "title": "AMU EEE 2027 — Full PCM (B.Tech)",
+      "category": "entrance",
+      "medium": "en",
+      "classId": "amu_eee",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 21263311,
+      "totalMB": 20.28,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/amu_eee_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/amu_eee_data.js",
+          "bytes": 11108388,
+          "sha256": "387ba63522aadf58b8e5520016649d9a3eeb4d0477e7f73a829e12ea4cd4b2a5",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/amu_eee_physics_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/amu_eee_physics_data.js",
+          "bytes": 3056819,
+          "sha256": "5cb2d564d0864d9d36ba00cba83713909d735c5c705c4958105bcb2a0640a402",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/amu_eee_chemistry_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/amu_eee_chemistry_data.js",
+          "bytes": 5473771,
+          "sha256": "0abddd4f1bf8a1861681fc6ab857e05bd68cb7aeafe96e9d4418a7efc6990965",
+          "exists": true
+        },
+        {
+          "path": "app/src/main/assets/data/amu_eee_maths_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/amu_eee_maths_data.js",
+          "bytes": 1624333,
+          "sha256": "033a503edbb459f1570fe08fce9614fb89718f6ec055ff1140f0e86a11205071",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "60 units (19 Physics, 30 Chemistry, 11 Maths), 273 valid inline SVGs (228 topic + 45 question), 40 daily 30-Q quizzes, 8 cumulative 60-Q mocks. No other AMU degree/diploma tracks exist in the repo yet."
+    },
+    {
+      "id": "neet-pending",
+      "title": "NEET (UG) — Syllabus Pending",
+      "category": "entrance",
+      "medium": "en",
+      "classId": null,
+      "status": "pending",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 199,
+      "totalMB": 0.0,
+      "files": [
+        {
+          "path": "syllabus_data/syllabus_data_neet/README.md",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/syllabus_data/syllabus_data_neet/README.md",
+          "bytes": 199,
+          "sha256": "8f4b033fed5f1556103409ad79b144819677506fc41c5dd53e1aed5d0bd55870",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "Reserved stub only; no NEET syllabus or question bank uploaded yet."
+    },
+    {
+      "id": "exam-bcom-sem3",
+      "title": "B.Com 3rd Semester — 5 Subjects",
+      "category": "exam_study",
+      "medium": "en",
+      "classId": "bcom_3rd_sem",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 810065,
+      "totalMB": 0.77,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/bcom_3rd_sem_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/bcom_3rd_sem_data.js",
+          "bytes": 810065,
+          "sha256": "e1922b5aad449539aed2eeac93d1a2190bf650092c10ee8f6b0243f9b6c429cd",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "BRF, Cost Accounting, Company Law, Office Management & Human Values/Env. (Z030301 OMR) with offline descriptive grading."
+    },
+    {
+      "id": "gtse-8-en",
+      "title": "GTSE Coaching Scholarship — Class 8th (English)",
+      "category": "scholarship_gtse",
+      "medium": "en",
+      "classId": "gtse_class8",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 355870,
+      "totalMB": 0.34,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/gtse_class8_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/gtse_class8_data.js",
+          "bytes": 355870,
+          "sha256": "53e1750606cc9bdb49e70b0b7fea00ec6775ca3417cefadeec4b48d8d30dd21a",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "English medium Class 8th GTSE syllabus, 5-day Namaz timetable, daily quizzes & Sample Papers 1–2."
+    },
+    {
+      "id": "gtse-8-hi",
+      "title": "GTSE Coaching Scholarship — Class 8th (Hindi)",
+      "category": "scholarship_gtse",
+      "medium": "hi",
+      "classId": null,
+      "status": "pending",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 0,
+      "totalMB": 0.0,
+      "files": [],
+      "splitAssetManifests": [],
+      "notes": "Reserved Hindi medium GTSE Class 8th pack; no Hindi GTSE syllabus uploaded yet."
+    },
+    {
+      "id": "gtse-10-en",
+      "title": "GTSE Coaching Scholarship — Class 10th (English)",
+      "category": "scholarship_gtse",
+      "medium": "en",
+      "classId": "gtse_class10",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 414105,
+      "totalMB": 0.39,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/gtse_class10_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/gtse_class10_data.js",
+          "bytes": 414105,
+          "sha256": "7e3521e280b3e4014b3b95452932dce4f4a5918e2cc7a3f06a63871b2a44642a",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "English medium Class 10th GTSE syllabus, 5-day Namaz timetable, daily quizzes & Sample Papers 1–2."
+    },
+    {
+      "id": "gtse-10-hi",
+      "title": "GTSE Coaching Scholarship — Class 10th (Hindi)",
+      "category": "scholarship_gtse",
+      "medium": "hi",
+      "classId": null,
+      "status": "pending",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 0,
+      "totalMB": 0.0,
+      "files": [],
+      "splitAssetManifests": [],
+      "notes": "Reserved Hindi medium GTSE Class 10th pack; no Hindi GTSE syllabus uploaded yet."
+    },
+    {
+      "id": "amp-nts-8-en",
+      "title": "AMP NTS Scholarship — Class 8th (English)",
+      "category": "scholarship_amp",
+      "medium": "en",
+      "classId": "class8",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 3129572,
+      "totalMB": 2.98,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/class8_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/class8_data.js",
+          "bytes": 3129572,
+          "sha256": "63663014173604d6e396016b78c2863f3cd9de2ca15848e7c40ad299af72973a",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "Complete AMP NTS Class 8th English medium syllabus, schedules, quizzes & sample papers."
+    },
+    {
+      "id": "amp-nts-8-hi",
+      "title": "AMP NTS Scholarship — Class 8th (Hindi)",
+      "category": "scholarship_amp",
+      "medium": "hi",
+      "classId": "class8_hindi",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 2206856,
+      "totalMB": 2.1,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/class8_hindi_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/class8_hindi_data.js",
+          "bytes": 2206856,
+          "sha256": "8a3a8693c7829565a8692a071bc5c5d2d613623a0759b42d044ea6a5b7f032da",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "Complete AMP NTS कक्षा 8 हिंदी माध्यम syllabus & sample papers."
+    },
+    {
+      "id": "amp-nts-9-hi",
+      "title": "AMP NTS Scholarship — Class 9th (Hindi)",
+      "category": "scholarship_amp",
+      "medium": "hi",
+      "classId": "class9_hindi",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 2912865,
+      "totalMB": 2.78,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/class9_hindi_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/class9_hindi_data.js",
+          "bytes": 2912865,
+          "sha256": "16be82780e819e6fb5d2c03246e9338a7f4ec89932a0054c9976d028eb89c6e0",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "AMP NTS कक्षा 9 हिंदी माध्यम syllabus & sample papers (found in repo)."
+    },
+    {
+      "id": "amp-nts-10-en",
+      "title": "AMP NTS Scholarship — Class 10th (English)",
+      "category": "scholarship_amp",
+      "medium": "en",
+      "classId": "class10",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 4734674,
+      "totalMB": 4.52,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/class10_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/class10_data.js",
+          "bytes": 4734674,
+          "sha256": "95d87a2669c77ce71a4981284a6c91e5dea02a6773bd63f5244f025b17806e10",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "Complete AMP NTS Class 10th English medium syllabus, Namaz timetable, quizzes & sample papers."
+    },
+    {
+      "id": "amp-nts-10-hi",
+      "title": "AMP NTS Scholarship — Class 10th (Hindi)",
+      "category": "scholarship_amp",
+      "medium": "hi",
+      "classId": null,
+      "status": "pending",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 0,
+      "totalMB": 0.0,
+      "files": [],
+      "splitAssetManifests": [],
+      "notes": "Reserved Hindi medium AMP NTS Class 10th pack; no Hindi Class 10th files exist locally yet."
+    },
+    {
+      "id": "amp-nts-ug-en",
+      "title": "AMP NTS Scholarship — UG / Degree College (English)",
+      "category": "scholarship_amp",
+      "medium": "en",
+      "classId": "ug",
+      "status": "ready",
+      "version": "2.0.3",
+      "removableOffline": true,
+      "preservesProgressOnRemove": true,
+      "totalBytes": 2980001,
+      "totalMB": 2.84,
+      "files": [
+        {
+          "path": "app/src/main/assets/data/ug_data.js",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/ug_data.js",
+          "bytes": 2980001,
+          "sha256": "f95aa8900245d202065b4317e4842350947123bd183203a50e7d8f3f5b0ff0d5",
+          "exists": true
+        }
+      ],
+      "splitAssetManifests": [],
+      "notes": "Complete AMP NTS UG / Degree College English medium syllabus, schedules, quizzes & sample papers."
+    }
+  ]
+}
