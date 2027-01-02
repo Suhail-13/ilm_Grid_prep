@@ -1,4 +1,4 @@
-# Build & IDE outputs
+﻿# Build & IDE outputs
 .gradle/
 build/
 app/build/
@@ -22,3 +22,6 @@ desktop/assets/
 /[0-9]
 /[0-9].*
 
+sample_papers/
+sample_papers/sample_papers_jee/
+sample_papers/sample_papers_amu_eee/
