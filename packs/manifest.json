@@ -4,7 +4,7 @@
   "applicationId": "com.techieverse.ilmgridprep",
   "appVersion": "2.0",
   "appBuild": 3,
-  "generatedAt": "2027-01-02T05:47:26Z",
+  "generatedAt": "2027-01-02T14:26:28Z",
   "hosting": {
     "provider": "github",
     "repository": "Suhail-13/ilm_Grid_prep",
@@ -26,7 +26,7 @@
     "totalPacks": 14,
     "readyPacks": 10,
     "pendingPacks": 4,
-    "totalReadyMB": 59.32
+    "totalReadyMB": 59.86
   },
   "packs": [
     {
@@ -39,42 +39,42 @@
       "version": "2.0.3",
       "removableOffline": true,
       "preservesProgressOnRemove": true,
-      "totalBytes": 23389250,
-      "totalMB": 22.31,
+      "totalBytes": 23964095,
+      "totalMB": 22.85,
       "files": [
         {
           "path": "app/src/main/assets/data/jee_main_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_main_data.js",
-          "bytes": 13803027,
-          "sha256": "44ce24de735fb311b73de347357ec01b8eea5ea25e7c97494a1004445401d9d9",
+          "bytes": 14398574,
+          "sha256": "828c1a1bc4803937a7bbcd4517df17e4bf8fde4df0c82e40e236a9f181e531eb",
           "exists": true
         },
         {
           "path": "app/src/main/assets/data/jee_physics_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_physics_data.js",
-          "bytes": 2346725,
-          "sha256": "dd2814d381ab372c96ff0727ecf632f7bd5f087e49edc76f4eec1c7ed6b5a96e",
+          "bytes": 2331980,
+          "sha256": "3e9d631b9b51d18bb21e2b580b5d66534f9d9463e9cbd199852ca0806e4fa7cc",
           "exists": true
         },
         {
           "path": "app/src/main/assets/data/jee_chemistry_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_chemistry_data.js",
-          "bytes": 3761773,
-          "sha256": "ddd54072a8712a5ff9d74f2c917064bd7185664c0b38de6e769c3ed92085c70b",
+          "bytes": 3688166,
+          "sha256": "bc708b220030289614d3a5701ea3fcfbed2aff112cec67dc112faf7250966be4",
           "exists": true
         },
         {
           "path": "app/src/main/assets/data/jee_maths_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_maths_data.js",
-          "bytes": 2191306,
-          "sha256": "d73f83e284460f85a35790b8669761c80bf83726bf783e37cd60f45edd28a44a",
+          "bytes": 2141559,
+          "sha256": "bd50121f53322510e19ab25aec6a3c86ab9fc0154c875133d601128aa925f7bd",
           "exists": true
         },
         {
           "path": "app/src/main/assets/data/jee_schedule_mocks_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_schedule_mocks_data.js",
-          "bytes": 228425,
-          "sha256": "32838461b54753d6e62d43a9ce755d6b3a24be61641bb20b0421ee74eb188fcf",
+          "bytes": 233621,
+          "sha256": "e7eac47a8f6875e9561ab6dcd801cbb71952d4940a680cf2fef71450bff539ca",
           "exists": true
         }
       ],
@@ -106,9 +106,16 @@
           "bytes": 248967,
           "sha256": "3f4ec68f9959ea5ee38cdfb67f70fe1c621c7c7aebbdf14299ed5e89ba6829bc",
           "exists": true
+        },
+        {
+          "path": "packs/diagrams/jee_pyq_imgs_index.json",
+          "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/packs/diagrams/jee_pyq_imgs_index.json",
+          "bytes": 112201,
+          "sha256": "e0489accc1ec376a2c9a1e156f403bb169064d33291aface9097f9558806c276",
+          "exists": true
         }
       ],
-      "notes": "54 units (270 sub-topics, 270 valid inline SVGs), 17 daily 75-Q quizzes, 3 cumulative 75-Q mocks. Split diagram manifests index 14,697 source images without bloating Git."
+      "notes": "54 units (270 sub-topics, 270 valid inline SVGs), 17 daily 75-Q quizzes, 3 cumulative 75-Q mocks, 1,760 verified 15-digit PYQ IDs (664 2025 PYQs retained), 176 cropped #FFFFFF WebP figures in data/jee_pyq_imgs/ (2.96 MB)."
     },
     {
       "id": "amu-eee-2027",

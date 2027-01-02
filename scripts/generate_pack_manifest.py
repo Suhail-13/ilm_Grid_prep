@@ -93,8 +93,9 @@ def build_manifest() -> dict:
                 "packs/diagrams/jee_chemistry_diagrams.json",
                 "packs/diagrams/jee_maths_diagrams.json",
                 "packs/diagrams/jee_question_pngs_ocr_queue.json",
+                "packs/diagrams/jee_pyq_imgs_index.json",
             ],
-            notes="54 units (270 sub-topics, 270 valid inline SVGs), 17 daily 75-Q quizzes, 3 cumulative 75-Q mocks. Split diagram manifests index 14,697 source images without bloating Git.",
+            notes="54 units (270 sub-topics, 270 valid inline SVGs), 17 daily 75-Q quizzes, 3 cumulative 75-Q mocks, 1,760 verified 15-digit PYQ IDs (664 2025 PYQs retained), 176 cropped #FFFFFF WebP figures in data/jee_pyq_imgs/ (2.96 MB).",
         ),
         make_pack(
             pack_id="amu-eee-2027",
