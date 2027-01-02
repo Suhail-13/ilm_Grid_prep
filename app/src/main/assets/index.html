@@ -912,6 +912,7 @@
       .print-break { page-break-inside: avoid; }
     }
   
+  #syllabusSubjectsList details.syl-acc { contain: layout style; }
   .btimer-bar { display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; padding:3px 7px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11.5px; margin-top:4px; }
   .btimer-bar.btimer-running { border-color:#1d4ed8; background:#eff6ff; }
   .btimer-bar.btimer-paused { border-color:#b8860b; background:#fffbeb; }
@@ -1178,9 +1179,9 @@
 
         <button type="button" data-pick-hub="entrance_jee" class="class-gateway-card">
           <div style="text-align:left;">
-            <span class="badge b-slate">GTSE-Parity · 6 Sections</span>
+            <span class="badge b-slate">JEE (Main) 2027</span>
             <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">JEE (Main) 2027</div>
-            <div style="font-size:12px; color:var(--muted);">54 Units · 17-Day Namaz Plan (Jan 2–18) · 17 Daily 75-Q Quizzes · 3 Cumulative 75-Q Mocks (+4 / -1)</div>
+            <div style="font-size:12px; color:var(--muted);">Physics · Chemistry · Mathematics — Consolidated Workspace</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
@@ -1237,8 +1238,8 @@
 
         <button type="button" data-pick-class="jee_main" class="class-gateway-card">
           <div style="text-align:left;">
-            <div style="font-size:15.5px; font-weight:800; color:var(--ink);">JEE (Main) 2027 — Full PCM (6 Sections)</div>
-            <div style="font-size:12px; color:var(--ink-2);">75 MCQs · 300 Marks · 180 Mins (+4 / -1) · Consolidated 54-Unit Hub (P:20 · C:20 · M:14) · 17 Daily 75-Q Quizzes + 3 Cumulative PYQ Mocks · Cloud Sync</div>
+            <div style="font-size:15.5px; font-weight:800; color:var(--ink);">JEE (Main) 2027</div>
+            <div style="font-size:12px; color:var(--ink-2);">Full PCM workspace with consolidated syllabus hub, prayer-anchored timetable, inline revision, daily quizzes, and cumulative mocks.</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span id="gwCount-jee_main" class="badge b-blue">Open</span>
@@ -5946,6 +5947,8 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
             <div class="jee-tp-step-head row-between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <h4 style="margin:0;font-size:15.5px;font-weight:800;color:var(--ink);flex:1 1 220px;">Topic ${escHtml(t.code)}: ${renderGtseMathHtml(t.title || "")}</h4>
               <div class="row" style="gap:5px;flex-wrap:wrap;align-items:center;">
+                ${t.weightageTier ? `<span class="badge ${t.weightageTier === "High" ? "b-rose-soft" : t.weightageTier === "Low" ? "b-green-soft" : "b-amber"}">${escHtml(t.weightageTier)} Topic</span>` : ""}
+                ${t.pyqCount != null ? `<span class="badge b-slate">${Number(t.pyqCount)} PYQs</span>` : ""}
                 <span class="badge b-blue" data-jee-ts="${escHtml(t.code)}">⏱ ${escHtml(t.startTime)} – ${escHtml(t.endTime)}</span>
                 <span class="badge b-amber">${Number(t.durationMins) || 18} min</span>
                 ${t.slotLabel ? `<span class="badge b-slate">${escHtml(t.slotLabel)}</span>` : ""}
@@ -5985,14 +5988,9 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
               <div class="jee-tp-step-try syl-section-block">
                 <div class="syl-part-label jee-bullet-head">• Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs):</div>
                 ${tts.map((mq, li) => renderGtseTryTheseCardHtml(unit, mq, Number(mq.flatIdx ?? (tIdx * 15 + li)), scopePrefix, li + 1)).join("")}
-                <details style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface-2);">
+                <details data-lazy-ak-unit="${escHtml(unit.id)}" data-lazy-ak-tidx="${tIdx}" style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface-2);">
                   <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--primary);">Topic ${escHtml(t.code)} Answer Key &amp; Step-by-Step Solutions (${tts.length}/${tts.length})</summary>
-                  <div style="display:flex;flex-direction:column;gap:5px;margin-top:6px;">
-                    ${tts.map((mq, li) => {
-                      const al = LETTERS[Number(mq.ans)] || "A";
-                      return `<div class="math-font" style="font-size:12px;color:var(--ink-2);padding:6px 0;border-bottom:1px dashed var(--border);"><strong style="color:var(--emerald);">Q${li + 1} → (${al})</strong>${renderGtseSolutionHtml(mq.exp || "", al, (mq.options || [])[Number(mq.ans)] || "")}</div>`;
-                    }).join("")}
-                  </div>
+                  <div data-lazy-ak-host style="display:flex;flex-direction:column;gap:5px;margin-top:6px;"></div>
                 </details>
               </div>` : ""}
           </article>`;
@@ -6064,8 +6062,22 @@ function renderGtseClass8Hub(syl, q, hFilter) {
       <div class="row-between">
         <div>
           <span class="badge b-indigo">${escHtml(gtseTitle)}</span>
-          <h3 style="margin:6px 0 2px;font-size:17px;font-weight:800;color:var(--ink);">${isJeeHub ? "75 MCQs · 300 Marks · 180 Minutes (+4 Correct, -1 Wrong, 0 Unattempted)" : "60 MCQs · 240 Marks · 120 Minutes (+4 Correct, -1 Wrong, 0 Unattempted)"}</h3>
+          <h3 style="margin:6px 0 2px;font-size:17px;font-weight:800;color:var(--ink);">${currentClassId === "amu_eee" ? "60 MCQs · 240 Marks · 120 Minutes per Mock (+4 Correct, -1 Wrong, 0 Unattempted)" : (isJeeHub ? "75 MCQs · 300 Marks · 180 Minutes (+4 Correct, -1 Wrong, 0 Unattempted)" : "60 MCQs · 240 Marks · 120 Minutes (+4 Correct, -1 Wrong, 0 Unattempted)")}</h3>
           <p style="margin:0;font-size:12.5px;color:var(--ink-2);">${escHtml(gtseSub)}</p>
+          ${(() => {
+            const swa = APP_DATA && APP_DATA.meta && APP_DATA.meta.subtopicWeightageAudit;
+            const cs = swa && swa.countsSummary;
+            if (!isJeeHub || !cs) return "";
+            const tc = swa.tierCounts || {};
+            return `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px;">
+              <span class="badge b-blue">${cs.units} Units · ${cs.subtopics} Sub-Topics</span>
+              <span class="badge b-slate">Try These: ${cs.tryThese}</span>
+              <span class="badge b-amber">Daily Quizzes: ${cs.dailyQuizzes} (${cs.dailyQuizQuestions} Qs)</span>
+              <span class="badge b-green-soft">Mocks: ${cs.mockExams} (${cs.mockQuestions} Qs)</span>
+              <span class="badge b-slate">Overflow Bank: ${cs.overflowBank}</span>
+              <span class="badge b-rose-soft">Sub-Topics: ${tc.High || 0} High · ${tc.Medium || 0} Med · ${tc.Low || 0} Low</span>
+            </div>`;
+          })()}
         </div>
       </div>
       <div class="grid-3">
@@ -6123,7 +6135,8 @@ function renderGtseClass8Hub(syl, q, hFilter) {
       const isPerTopicJee = Boolean(tp.isPerTopicJee && Array.isArray(tp.topics) && tp.topics.length);
       const mcqs = Array.isArray(tp.mcqs) ? tp.mcqs : [];
 
-      const bodyInnerHtml = isPerTopicJee
+      const deferMount = Boolean(isPerTopicJee && isJeeHub);
+      const bodyInnerHtml = deferMount ? "" : (isPerTopicJee
         ? renderJeeUnitTopicsHtml(tp, "hub")
         : `
             ${pts.length ? `<div class="syl-section-block syl-theory-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Concept Summary</div>${pts.map(p => `<p class="math-font" style="margin:6px 0;color:var(--ink);">${renderGtseMathHtml(p)}</p>`).join("")}</div>` : ""}
@@ -6131,11 +6144,11 @@ function renderGtseClass8Hub(syl, q, hFilter) {
             ${(Array.isArray(tp.svgs) && tp.svgs.length) ? `<div class="syl-section-block"><div class="syl-part-label">${svgIco("book", "ui-ico-sm")} Inline Concept Diagrams (${tp.svgs.length})</div>${tp.svgs.map(sv => `<div style="margin:8px 0;overflow-x:auto;">${sv}</div>`).join("")}</div>` : ""}
             ${tbls.map(t => renderGtseTableHtml(t)).join("")}
             ${renderGtseWorkedExamplesBlock(tp)}
-            ${mcqs.length ? `<div class="syl-section-block syl-mcq-block"><div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These Practice MCQs (${mcqs.length})</div>${mcqs.map((mq, qi) => renderGtseTryTheseCardHtml(tp, mq, qi, "hub")).join("")}</div>` : ""}`;
+            ${mcqs.length ? `<div class="syl-section-block syl-mcq-block"><div class="syl-part-label">${svgIco("zap", "ui-ico-sm")} Try These Practice MCQs (${mcqs.length})</div>${mcqs.map((mq, qi) => renderGtseTryTheseCardHtml(tp, mq, qi, "hub")).join("")}</div>` : ""}`);
 
       const subjCls = getSubjectAccentClass(tp.subject);
       return `
-        <details class="syl-acc ${subjCls}" ${q ? "open" : ""}>
+        <details class="syl-acc ${subjCls}" ${deferMount ? `data-lazy-unit-id="${escHtml(tp.id)}"` : ""} ${(!deferMount && q) ? "open" : ""}>
           <summary style="${done ? 'background:var(--emerald-bg);' : ''}">
             <span style="min-width:0;flex:1;">
               <span class="badge b-indigo" style="margin-right:6px;">${escHtml(tp.subject)}</span>
@@ -6149,7 +6162,8 @@ function renderGtseClass8Hub(syl, q, hFilter) {
               ${done ? `<span class="badge b-green-soft">Done ✓</span>` : ""}
             </span>
           </summary>
-          <div class="syl-body gtse-math">
+          <div class="syl-body gtse-math" ${deferMount ? `data-lazy-unit-host="${escHtml(tp.id)}"` : ""}>
+            ${deferMount ? `<div style="font-size:12px;color:var(--muted);padding:8px 0;">Tap unit to load topics, inline diagrams, worked examples, and Try These...</div>` : `
             ${bodyInnerHtml}
             <hr class="syl-section-divider" />
             <div class="row-between" style="flex-wrap:wrap;gap:8px;">
@@ -6157,7 +6171,7 @@ function renderGtseClass8Hub(syl, q, hFilter) {
               <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
                 <input type="checkbox" data-syl-done="${escHtml(tp.id)}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Completed ✓" : (isPerTopicJee ? "Mark Unit Done" : "Mark Chapter Done")}
               </label>
-            </div>
+            </div>`}
           </div>
         </details>`;
     }).join("");
@@ -6182,7 +6196,58 @@ function renderGtseClass8Hub(syl, q, hFilter) {
     updateProgressStats();
     renderSyllabusBrowser();
   }));
-  wireGtseTryTheseHandlers(listEl, syl, "hub");
+  const bindLazyAk = (scope) => {
+    if (!scope) return;
+    scope.querySelectorAll("details[data-lazy-ak-unit]").forEach(ak => {
+      if (ak.dataset.akWired === "1") return;
+      ak.dataset.akWired = "1";
+      ak.addEventListener("toggle", () => {
+        if (!ak.open) return;
+        const aHost = ak.querySelector("[data-lazy-ak-host]");
+        if (!aHost || aHost.dataset.loaded === "1") return;
+        const uObj = syl.find(x => x.id === ak.dataset.lazyAkUnit);
+        const tObj = uObj && uObj.topics && uObj.topics[Number(ak.dataset.lazyAkTidx)];
+        const tts = (tObj && Array.isArray(tObj.tryThese)) ? tObj.tryThese : [];
+        aHost.innerHTML = tts.map((mq, li) => {
+          const al = LETTERS[Number(mq.ans)] || "A";
+          return `<div class="math-font" style="font-size:12px;color:var(--ink-2);padding:6px 0;border-bottom:1px dashed var(--border);"><strong style="color:var(--emerald);">Q${li + 1} → (${al})</strong>${renderGtseSolutionHtml(mq.exp || "", al, (mq.options || [])[Number(mq.ans)] || "")}</div>`;
+        }).join("");
+        aHost.dataset.loaded = "1";
+      });
+    });
+  };
+  if (isJeeHub) {
+    const sylById = new Map(syl.map(x => [x.id, x]));
+    listEl.querySelectorAll("details[data-lazy-unit-id]").forEach(det => {
+      det.addEventListener("toggle", () => {
+        if (!det.open) return;
+        const uid = det.dataset.lazyUnitId;
+        const host = det.querySelector(`[data-lazy-unit-host="${uid}"]`);
+        if (!host || host.dataset.loaded === "1") return;
+        const tp = sylById.get(uid);
+        if (!tp) return;
+        const done = Boolean(state.topicsDone[`topic::${tp.id}`]);
+        host.innerHTML = `${renderJeeUnitTopicsHtml(tp, "hub")}
+          <hr class="syl-section-divider" />
+          <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+            <button type="button" data-save-doubt="${escHtml(tp.id)}" class="btn btn-blue-soft btn-sm">${svgIco("help", "ui-ico-sm")}<span>Save to Doubts</span></button>
+            <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
+              <input type="checkbox" data-syl-done="${escHtml(tp.id)}" ${done ? "checked" : ""} style="margin:0;" /> ${done ? "Completed ✓" : "Mark Unit Done"}
+            </label>
+          </div>`;
+        host.dataset.loaded = "1";
+        host.querySelectorAll("[data-save-doubt]").forEach(b => b.addEventListener("click", () => addTopicToDoubts(b.dataset.saveDoubt)));
+        host.querySelectorAll("[data-syl-done]").forEach(cb => cb.addEventListener("change", () => {
+          state.topicsDone[`topic::${cb.dataset.sylDone}`] = cb.checked;
+          saveState(); updateProgressStats(); renderSyllabusBrowser();
+        }));
+        wireGtseTryTheseHandlers(host, [tp], "hub");
+        bindLazyAk(host);
+      });
+    });
+  } else {
+    wireGtseTryTheseHandlers(listEl, syl, "hub");
+  }
 }
 
 function renderSyllabusBrowser() {
