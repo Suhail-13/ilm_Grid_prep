@@ -94,7 +94,7 @@ Notice the wording trap! **"Rate of disappearance of $\text{H}_2$"** means $-\fr
   <text x="58" y="88" text-anchor="end" font-size="9.5" fill="currentColor">[R]₀</text>
   <!-- Exponential curve -->
   <path d="M 66 86 Q 112 162, 180 192 T 340 222" fill="none" stroke="#DC2626" stroke-width="2.5"/>
-  <!-- Secant for average rate between t1=108,y=137 and t2=212,y=200 -->
+  <!-- Secant for average rate between t1=108,y=137 and t^2=212,y=200 -->
   <line x1="108" y1="137" x2="212" y2="200" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,3"/>
   <circle cx="108" cy="137" r="4" fill="#2563EB"/>
   <circle cx="212" cy="200" r="4" fill="#2563EB"/>
@@ -615,7 +615,7 @@ According to **Collision Theory**, reacting molecules are pictured as **hard sph
 
 1. **Energy Barrier (Threshold Energy):** Colliding molecules must carry total kinetic energy **greater than or equal to the threshold energy ($E_{\text{th}}$)** — the minimum energy needed to stretch and break old bonds so they form the short-lived **activated complex (transition state)**.
 2. **Orientation Barrier (Steric / Probability Factor, $P$):** Molecules must collide in the **proper spatial orientation** so reactive atoms actually line up to form new bonds.
-   - *Classic NCERT example:* $\text{CH}_3\text{Br} + \text{OH}^- \to \text{CH}_3\text{OH} + \text{Br}^-$. If $\text{OH}^-$ attacks the bromine side ($\text{Br}^\delta-$), repulsion pushes it away (ineffective collision!). Only **back-side attack** on the carbon atom ($\text{HO}^-\cdots\text{C}\cdots\text{Br}$) succeeds and yields methanol!
+   - *Classic NCERT example:* $\text{CH}_3\text{Br} + \text{OH}^- \to \text{CH}_3\text{OH} + \text{Br}^-$. If $\text{OH}^-$ attacks the bromine side ($\text{Br}^\delta-$), repulsion pushes it away (ineffective collision!). Only **back-side attack** on the carbon atom ($\text{HO}^-\cdot s\text{C}\cdot s\text{Br}$) succeeds and yields methanol!
 
 Combining both factors gives the **Collision Theory Rate Equation**:
 $$\text{Rate} = P \cdot Z_{AB} \cdot e^{-E_a / RT}$$

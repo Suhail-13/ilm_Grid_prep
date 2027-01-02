@@ -284,7 +284,7 @@ b) $4$
 c) $5$
 d) $6$
 
-11. **[Practice Question]** The value of the product $\left(1 - \frac{1}{2^2}\right)\left(1 - \frac{1}{3^2}\right)\cdots\left(1 - \frac{1}{n^2}\right)$ for any integer $n \ge 2$ is
+11. **[Practice Question]** The value of the product $\left(1 - \frac{1}{2^2}\right)\left(1 - \frac{1}{3^2}\right)\cdot s\left(1 - \frac{1}{n^2}\right)$ for any integer $n \ge 2$ is
 a) $\frac{n + 1}{2n}$
 b) $\frac{n - 1}{2n}$
 c) $\frac{n + 1}{n}$
@@ -1024,10 +1024,10 @@ Remember one golden line: **P = Position (Arrange); C = Committee (Choose)!**
 1. **Fundamental Principle of Counting (FPC):**
    - **Multiplication Rule ("AND"):** If task 1 happens in $m$ ways **and** (following it) task 2 happens in $n$ ways, both happen together in $m \times n$ ways.
    - **Addition Rule ("OR"):** If mutually exclusive task 1 happens in $m$ ways **or** task 2 happens in $n$ ways, either happens in $m + n$ ways.
-2. **Factorial Notation:** For $n \in \mathbb{N}$, $n! = n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1$, with the essential convention **$0! = 1$** (and $1! = 1$). Notice $n! = n \cdot (n-1)!$.
+2. **Factorial Notation:** For $n \in \mathbb{N}$, $n! = n(n-1)(n-2)\cdot s 3 \cdot 2 \cdot 1$, with the essential convention **$0! = 1$** (and $1! = 1$). Notice $n! = n \cdot (n-1)!$.
 3. **Derivation of ${}^nP_r$ (Permutations):** To fill $r$ ordered slots using $n$ distinct objects (without repetition):
    - Slot 1 has $n$ choices, Slot 2 has $n-1$, $\dots$, Slot $r$ has $n - r + 1$.
-   - By FPC: ${}^nP_r = n(n-1)(n-2)\cdots(n-r+1)$. Multiply numerator and denominator by $(n-r)!$:
+   - By FPC: ${}^nP_r = n(n-1)(n-2)\cdot s(n-r+1)$. Multiply numerator and denominator by $(n-r)!$:
      $${}^nP_r = \frac{n!}{(n - r)!} \qquad (0 \le r \le n).$$
 4. **Derivation of ${}^nC_r$ & Connection to ${}^nP_r$:** Form any ordered $r$-arrangement in **two steps**:
    - Step 1: **Choose** $r$ objects (ignoring order) in ${}^nC_r$ ways.
@@ -1119,7 +1119,7 @@ Remember one golden line: **P = Position (Arrange); C = Committee (Choose)!**
 #### AMUEEE Speed Shortcuts
 
 - **Sum of All $n$-Digit Numbers (No Zero, No Repetition):** With $n$ distinct non-zero digits summing to $S$, total sum of all $n!$ numbers is:
-  $$(n - 1)! \times S \times \underbrace{111\cdots 1}_{n \text{ ones}}.$$
+  $$(n - 1)! \times S \times \underbrace{111\cdot s 1}_{n \text{ ones}}.$$
   Check for $\{3,4,5,6,7\}$: $4! \times 25 \times 11111 = 600 \times 11111 = 6666600$ — done in 5 seconds!
 - **Telescoping Pascal Sum:** Whenever you see ${}^nC_k + \sum {}^mC_{k-1}$, expand from the smallest upper index and watch pairs zip up like dominoes: ${}^{70}C_5 + {}^{70}C_4 = {}^{71}C_5$, then $+ {}^{71}C_4 = {}^{72}C_5$, and so on!
 - **Polygon Diagonal Quick Plug:** $\frac{n(n-3)}{2} = 44 \implies n(n-3) = 88 = 11 \times 8 \implies n = 11$ immediately (no quadratic formula needed!).
@@ -1669,7 +1669,7 @@ A **sequence** is just an ordered list of numbers ($a_1, a_2, a_3, \dots$); a **
 For any two positive real numbers $a, b > 0$:
 $$\text{AM} - \text{GM} = \frac{a + b}{2} - \sqrt{ab} = \frac{(\sqrt{a} - \sqrt{b})^2}{2} \ge 0 \implies \mathbf{\frac{a + b}{2} \ge \sqrt{ab}}.$$
 Equality holds **if and only if** $a = b$. For $n$ positive numbers $a_1, \dots, a_n > 0$:
-$$\frac{a_1 + a_2 + \dots + a_n}{n} \ge (a_1 a_2 \cdots a_n)^{1/n} \qquad (\text{equality iff } a_1 = a_2 = \dots = a_n).$$
+$$\frac{a_1 + a_2 + \dots + a_n}{n} \ge (a_1 a_2 \cdot s a_n)^{1/n} \qquad (\text{equality iff } a_1 = a_2 = \dots = a_n).$$
 
 **D. Special Series Sums ($n \in \mathbb{N}$)**
 - $\sum_{k=1}^{n} k = 1 + 2 + 3 + \dots + n = \dfrac{n(n + 1)}{2}$

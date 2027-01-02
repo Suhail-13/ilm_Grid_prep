@@ -1165,7 +1165,7 @@
           <div style="text-align:left;">
             <span class="badge b-slate">GTSE-Parity · 6 Sections</span>
             <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">AMU EEE</div>
-            <div style="font-size:12px; color:var(--muted);">60 Units (19 Phy · 30 Chem · 11 Maths) · 40-Day Namaz Plan (23 Jan – 03 Mar 2027) · 40 Daily 35-Q Quizzes · 4 Cumulative 75-Q Mocks</div>
+            <div style="font-size:12px; color:var(--muted);">60 Units (19 Phy · 30 Chem · 11 Maths) · 40-Day Namaz Plan (23 Jan – 03 Mar 2027) · 40 Daily 30-Q Quizzes · 8 Cumulative 60-Q Mocks</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
@@ -1195,7 +1195,7 @@
           <div style="text-align:left;">
             <span class="badge b-slate" style="border-color:rgba(184,134,11,0.55);color:#B8860B;">GTSE-Parity · 6 Sections · Cloud Sync</span>
             <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;">AMU EEE 2027 — Full 60-Unit Workspace (40-Day Plan)</div>
-            <div style="font-size:12px;color:var(--muted);">23 Jan – 03 Mar 2027 · 60 Units · 40 Daily 35-Q Quizzes · 4 Cumulative 75-Q Mocks · Inline Revision &amp; Reports</div>
+            <div style="font-size:12px;color:var(--muted);">23 Jan – 03 Mar 2027 · 60 Units · 40 Daily 30-Q Quizzes · 8 Cumulative 60-Q Mocks · Inline Revision &amp; Reports</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span id="gwCount-amu_eee" class="badge b-blue">Open</span>
@@ -4210,7 +4210,7 @@ function renderGtseScheduleGrid(grid, filtered) {
     const qNeedsRetake = Boolean(qAtt && Number(qAtt.score) < 10);
     const isJeeCard = currentClassId === "jee_main" || currentClassId === "amu_eee";
     const paperTitle = (pid) => pid.includes("mock_") ? `Mock Exam ${pid.split("_").pop()}` : (pid.endsWith("paper1") ? "GTSE Sample Paper 1" : "GTSE Sample Paper 2");
-    const qLbl = currentClassId === "amu_eee" ? "35-Q Quiz" : (isJeeCard ? "75-Q Quiz" : "15-Q Quiz");
+    const qLbl = currentClassId === "amu_eee" ? "30-Q Quiz" : (isJeeCard ? "75-Q Quiz" : "15-Q Quiz");
     const revMinsCard = getRecommendedRevisionMins(d);
     const isCumRevCard = Boolean(d.isCumulativeRev && Array.isArray(d.cumRevRange) && d.cumRevRange.length === 2);
     const revBtnLabel = isCumRevCard
@@ -7594,7 +7594,7 @@ function renderRevisionTab() {
             <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
               <button type="button" data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Day ${r.day} Plan</span></button>
               <div class="row" style="flex-wrap:wrap;gap:6px;">
-                ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake ${currentClassId === "amu_eee" ? "35-Q Quiz" : (isJeeRev ? "75-Q Quiz" : "15-Q Quiz")} (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start ${currentClassId === "amu_eee" ? "35-Q Quiz" : (isJeeRev ? "75-Q Quiz" : "15-Q Quiz")} (+4/-1)</span>`)}</button>` : ""}
+                ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake ${currentClassId === "amu_eee" ? "30-Q Quiz" : (isJeeRev ? "75-Q Quiz" : "15-Q Quiz")} (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start ${currentClassId === "amu_eee" ? "30-Q Quiz" : (isJeeRev ? "75-Q Quiz" : "15-Q Quiz")} (+4/-1)</span>`)}</button>` : ""}
                 ${r.samplePaperId ? `<button type="button" data-rev-quiz="${escHtml(r.samplePaperId)}" class="btn btn-emerald btn-sm">${svgIco("file", "ui-ico-sm")}<span>${pAtt ? `Retake ${r.samplePaperId.includes("mock_") ? `Mock Exam ${r.samplePaperId.split("_").pop()}` : `GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"}`} (${pAtt.score}/${pAtt.total})` : `Start ${r.samplePaperId.includes("mock_") ? `Mock Exam ${r.samplePaperId.split("_").pop()}` : `GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"}`}`}</span></button>` : ""}
               </div>
             </div>
@@ -7973,7 +7973,7 @@ function renderQuizzes() {
                 </div>
                 <div class="quiz-card-actions">
                   <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? (isGtse ? `${svgIco("repeat", "ui-ico-sm")}<span>Report &amp; Rev</span>` : "View Report") : "Answer Key"}</button>
-                  <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (currentClassId === "amu_eee" ? "Start 35-Q Quiz" : (isJee ? "Start 75-Q Quiz" : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")))}</button>
+                  <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (currentClassId === "amu_eee" ? "Start 30-Q Quiz" : (isJee ? "Start 75-Q Quiz" : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")))}</button>
                 </div>
               </div>`;
           }).join("")}
@@ -8104,10 +8104,10 @@ function renderExams() {
   const samples = isGtse ? [...ntsArchiveFromExams, ...rawSamples] : rawSamples;
   const exHead = document.querySelector("#tab-exams h2");
   if (exHead) {
-    exHead.textContent = currentClassId === "amu_eee" ? "AMU EEE 2027 — 4 Cumulative Checkpoint Mock Exams (Day 10, 20, 30 & 40)" : isJeeEx ? "JEE (Main) 2027 — 3 Cumulative PYQ Mock Exams (Day 5, 10 & 15)" : (isGtse ? `GTSE Class ${gtseStd} Sample Papers (GTSE Sample Paper 1 & 2)` : "3 Scheduled Cumulative Mock Exams (9:00 PM – 10:30 PM)");
+    exHead.textContent = currentClassId === "amu_eee" ? "AMU EEE 2027 — 8 Cumulative Checkpoint Mock Exams (Days 5, 10, 15, 20, 25, 30, 35 & 40)" : isJeeEx ? "JEE (Main) 2027 — 3 Cumulative PYQ Mock Exams (Day 5, 10 & 15)" : (isGtse ? `GTSE Class ${gtseStd} Sample Papers (GTSE Sample Paper 1 & 2)` : "3 Scheduled Cumulative Mock Exams (9:00 PM – 10:30 PM)");
   }
   document.getElementById("examsPageSub").textContent = currentClassId === "amu_eee"
-    ? "Cumulative AMU EEE papers (Days 1–10, 1–20, 1–30, 1–40): 75 MCQs (25 Physics + 25 Chemistry + 25 Mathematics) · 300 Marks · 180 Mins · +4 / -1 · Zero Overlap."
+    ? "Cumulative AMU EEE papers (every 5th day — Days 5, 10, 15, 20, 25, 30, 35 & 40 Grand Mock): 60 MCQs (20 Physics + 20 Chemistry + 20 Mathematics) · 240 Marks · 120 Mins · +4 / -1 · Zero Overlap."
     : isJeeEx
     ? "Cumulative JEE-pattern papers: 75 MCQs (25 Physics + 25 Chemistry + 25 Mathematics) · 300 Marks · 180 Mins · +4 Correct, -1 Wrong · Zero Overlap."
     : (isGtse

@@ -161,7 +161,7 @@ Suppose you have never studied equilibrium before. Let's build every piece from 
 1. **Manipulating Equilibrium Constants ($K$ Rules):**
    - **Reverse the reaction:** $K' = \frac{1}{K}$
    - **Multiply coefficients by $n$:** $K' = K^n$ (halving $\implies \sqrt{K}$; doubling $\implies K^2$)
-   - **Add two (or more) reactions:** $K_{\text{net}} = K_1 \times K_2 \times K_3 \cdots$ (multiply, never add!)
+   - **Add two (or more) reactions:** $K_{\text{net}} = K_1 \times K_2 \times K_3 \cdot s$ (multiply, never add!)
 2. **Connecting $K_p$ and $K_c$:**
    $$K_p = K_c(RT)^{\Delta n_g}$$
    - If $\Delta n_g = 0$ (e.g., $\text{H}_2(g) + \text{I}_2(g) \rightleftharpoons 2\text{HI}(g)$): $K_p = K_c$, dimensionless!

@@ -350,7 +350,7 @@ Imagine driving from Aligarh to Delhi and looking at your car's speedometer. You
    c) $1$
    d) $7$
 
-7. **[AMUEEE 2023]** $\lim_{n \to \infty} \left(\cos\frac{x}{2}\cos\frac{x}{2^2}\cos\frac{x}{2^3}\cdots\cos\frac{x}{2^n}\right)$ is equal to:
+7. **[AMUEEE 2023]** $\lim_{n \to \infty} \left(\cos\frac{x}{2}\cos\frac{x}{2^2}\cos\frac{x}{2^3}\cdot s\cos\frac{x}{2^n}\right)$ is equal to:
    a) $\frac{\cos x}{x}$
    b) $\frac{\tan x}{x}$
    c) $\frac{x}{\cos x}$
@@ -416,7 +416,7 @@ Imagine driving from Aligarh to Delhi and looking at your car's speedometer. You
     c) $\frac{(x + \cos x)\sec^2 x - (1 - \sin x)\tan x}{\tan^2 x}$
     d) $\frac{1 - \sin x}{\sec^2 x}$
 
-18. **[AMUEEE Pattern Practice]** If $f(x) = x^{100}/100 + x^{99}/99 + \cdots + x^2/2 + x + 1$, then $f'(1)$ equals:
+18. **[AMUEEE Pattern Practice]** If $f(x) = x^{100}/100 + x^{99}/99 + \cdot s + x^2/2 + x + 1$, then $f'(1)$ equals:
     a) $99$
     b) $100$
     c) $100$
@@ -611,10 +611,10 @@ Imagine driving from Aligarh to Delhi and looking at your car's speedometer. You
 12. **c:** Rationalize: $\lim_{x \to 0} \frac{(1 + 2x) - (1 - 2x)}{x(\sqrt{1 + 2x} + \sqrt{1 - 2x})} = \lim_{x \to 0} \frac{4}{\sqrt{1 + 2x} + \sqrt{1 - 2x}} = \frac{4}{2} = 2$.
 13. **a:** $\text{LHL} = k(2)^2 = 4k$ and $\text{RHL} = 3(2) + 2 = 8$. Equating gives $4k = 8 \implies k = 2$.
 14. **d:** $\text{RHL} = \lim_{x \to 3^+} \frac{x - 3}{x - 3} = +1$ and $\text{LHL} = \lim_{x \to 3^-} \frac{-(x - 3)}{x - 3} = -1$. Since $\text{LHL} \ne \text{RHL}$, the limit does not exist.
-15. **b:** Using $\sin x = x - \frac{x^3}{6} + \cdots$, we get $\lim_{x \to 0} \frac{-x^3/6 + \cdots}{x^3} = -\frac{1}{6}$.
+15. **b:** Using $\sin x = x - \frac{x^3}{6} + \cdot s$, we get $\lim_{x \to 0} \frac{-x^3/6 + \cdot s}{x^3} = -\frac{1}{6}$.
 16. **c:** $f'(x) = \lim_{h \to 0} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} = \lim_{h \to 0} \frac{-h}{h x(x + h)} = -\frac{1}{x^2}$.
 17. **a:** Quotient rule with $u = x + \cos x$ ($u' = 1 - \sin x$) and $v = \tan x$ ($v' = \sec^2 x$) gives $\frac{(1 - \sin x)\tan x - (x + \cos x)\sec^2 x}{\tan^2 x}$.
-18. **c:** Differentiating term by term gives $f'(x) = x^{99} + x^{98} + \cdots + x + 1 + 0$ (there are $100$ terms, from $x^0$ to $x^{99}$, since the constant term $1$ differentiates to $0$). Therefore $f'(1) = 1 + 1 + \cdots + 1 = 100$.
+18. **c:** Differentiating term by term gives $f'(x) = x^{99} + x^{98} + \cdot s + x + 1 + 0$ (there are $100$ terms, from $x^0$ to $x^{99}$, since the constant term $1$ differentiates to $0$). Therefore $f'(1) = 1 + 1 + \cdot s + 1 = 100$.
 19. **d:** Expand $y = acx^2 + (ad + bc)x + bd$, then differentiate: $\frac{dy}{dx} = 2acx + ad + bc$.
 20. **d:** Product rule: $\cos x\cos x + \sin x(-\sin x) = \cos^2 x - \sin^2 x = \cos 2x$.
 21. **d:** $\lim_{x \to 3} \frac{(x - 3)(x + 3)}{x - 3} = \lim_{x \to 3} (x + 3) = 6$.

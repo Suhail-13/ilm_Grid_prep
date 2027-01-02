@@ -175,7 +175,7 @@ Let $|A| = m$ and $|B| = n$ (for counting relations on $A$, let $|A| = n$):
 2. **Assuming Symmetric Implies Reflexive ($\Delta \subseteq R$):** False! $R = \emptyset$ and $R = \{(1, 2), (2, 1)\}$ are both symmetric yet contain **zero** diagonal pairs!
 3. **Confusing Union with Intersection of Equivalence Relations:** $R \cap S$ is *always* an equivalence relation, whereas $R \cup S$ usually breaks transitivity.
 4. **Checking Only the Formula, Not Domain & Codomain:** $f(x) = x^2$ is *neither* one-one nor onto on $\mathbb{R} \to \mathbb{R}$, **bijective** on $[0, \infty) \to [0, \infty)$, and *onto only* on $\mathbb{R} \to [0, \infty)$! Always read domain and codomain first.
-5. **Picking the Wrong Sign in Quadratic Inverses:** When inverting $f(x) = x + \frac{1}{x}$ or $x^2 - x + 1$, solving the quadratic gives $\pm\sqrt{\cdots}$. Pick $+$ or $-$ so the output lands inside the original **domain** $A$!
+5. **Picking the Wrong Sign in Quadratic Inverses:** When inverting $f(x) = x + \frac{1}{x}$ or $x^2 - x + 1$, solving the quadratic gives $\pm\sqrt{\cdot s}$. Pick $+$ or $-$ so the output lands inside the original **domain** $A$!
 
 #### AMUEEE Speed Shortcuts
 

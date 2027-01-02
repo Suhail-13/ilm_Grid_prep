@@ -1061,7 +1061,7 @@ Enter **Molecular Orbital Theory (MOT)**:
 5. **Hydrogen Bonding — Rules, Strength, and Effects:**
    - **Strength:** Much weaker than a covalent bond ($10\text{–}40\text{ kJ mol}^{-1}$ vs $200\text{–}500\text{ kJ mol}^{-1}$), yet much stronger than ordinary van der Waals forces.
    - **Physical-state dependence:** Magnitude of H-bonding is **maximum in the solid state** (molecules locked close) and **minimum in the gaseous state**.
-   - **Asymmetry in $\text{HF}$:** In solid/gaseous associated $\text{HF}$, the covalent $\text{H}-\text{F}$ distance is shorter than the dotted $\text{H}\cdots\text{F}$ hydrogen bond — hydrogen bonds in $\text{HF}$ are **asymmetric** (zigzag chains!).
+   - **Asymmetry in $\text{HF}$:** In solid/gaseous associated $\text{HF}$, the covalent $\text{H}-\text{F}$ distance is shorter than the dotted $\text{H}\cdot s\text{F}$ hydrogen bond — hydrogen bonds in $\text{HF}$ are **asymmetric** (zigzag chains!).
    - **Classic boiling point order:**
      - $\text{H}_2\text{O}\ (100^\circ\text{C}) > \text{HF}\ (19.5^\circ\text{C}) > \text{NH}_3\ (-33^\circ\text{C})$. Why does $\text{H}_2\text{O}$ beat $\text{HF}$ even though $\text{F}$ is more electronegative? Because **each $\text{H}_2\text{O}$ forms up to $4$ H-bonds** ($2$ $\text{H}$ donors + $2$ lone-pair acceptors), whereas $\text{HF}$ forms only $2$ on average!
      - Group 16 hydrides: $\text{H}_2\text{O} \gg \text{H}_2\text{Te} > \text{H}_2\text{Se} > \text{H}_2\text{S}$.
@@ -1084,7 +1084,7 @@ Enter **Molecular Orbital Theory (MOT)**:
 - **Trap 3 — Reversing $\text{BO}$ of $\text{O}_2$ species:** Adding an electron to $\text{O}_2$ puts it into an **antibonding** $\pi^* 2p$ orbital, so **BO goes DOWN**: $\text{O}_2^+\ (2.5) > \text{O}_2\ (2.0) > \text{O}_2^-\ (1.5) > \text{O}_2^{2-}\ (1.0)$.
 - **Trap 4 — Calling $\text{NO}^-$ diamagnetic:** $\text{NO}$ has $15\text{ e}^-$. Removing $1\text{ e}^-$ gives $\text{NO}^+$ ($14\text{ e}^-$, BO $= 3$, **diamagnetic**); adding $1\text{ e}^-$ gives $\text{NO}^-$ ($16\text{ e}^-$, isoelectronic with $\text{O}_2$, BO $= 2$, **paramagnetic**!).
 - **Trap 5 — Mixing up *o*- and *p*-nitrophenol:** *o* = "**o**wn self" = **intra**molecular (lower b.p., steam-volatile!). *p* = "**p**artner/polymer" = **inter**molecular (higher b.p.).
-- **Trap 6 — Saying $\text{HF}$ has symmetrical H-bonds:** Individual $\text{H}-\text{F}$ covalent bond is shorter than the $\text{H}\cdots\text{F}$ hydrogen bond, so H-bonds in $\text{HF}$ are **asymmetric**! (The rare symmetric case is the $[\text{F}-\text{H}-\text{F}]^-$ bifluoride ion, not neutral $\text{HF}$.)
+- **Trap 6 — Saying $\text{HF}$ has symmetrical H-bonds:** Individual $\text{H}-\text{F}$ covalent bond is shorter than the $\text{H}\cdot s\text{F}$ hydrogen bond, so H-bonds in $\text{HF}$ are **asymmetric**! (The rare symmetric case is the $[\text{F}-\text{H}-\text{F}]^-$ bifluoride ion, not neutral $\text{HF}$.)
 
 #### Speed Shortcuts
 
@@ -1635,7 +1635,7 @@ Compare how bond order, bond strength, and magnetic character change when one el
 17. **b:** LCAO requires combining atomic orbitals to have **same/comparable energy (A)**, **maximum** (not minimum) overlap, and **same symmetry about the molecular axis (C)**. Thus **A and C only**.
 18. **c:** Acetylide ion ($\text{HC}\equiv\text{C}^-$) has $14$ total electrons (isoelectronic with $\text{N}_2$): $\text{BO} = 3$, diamagnetic. $\text{NO}^+$ also has $7 + 8 - 1 = 14$ electrons: $\text{BO} = 3$, diamagnetic!
 19. **a:** $\text{Li}_2\text{O}, \text{CaO}, \text{MgO}, \text{K}_2\text{O}$ contain $\text{O}^{2-}$ (diamagnetic); $\text{Na}_2\text{O}_2$ contains $\text{O}_2^{2-}$ ($18\text{ e}^-$, diamagnetic). Only **$\text{KO}_2$** contains superoxide $\text{O}_2^-$ ($17\text{ e}^-$, $1$ unpaired $\text{e}^-$, paramagnetic). Count = **1**.
-20. **c:** Per NCERT/JEE Main official key, Assertion A is taken as true (hydrogen bonding is a special strong dipole–dipole interaction). Reason R is false because although fluorine is the most electronegative element, hydrogen bonds in $\text{HF}$ are **asymmetric** (the covalent $\text{H}-\text{F}$ bond is shorter than the $\text{H}\cdots\text{F}$ hydrogen bond).
+20. **c:** Per NCERT/JEE Main official key, Assertion A is taken as true (hydrogen bonding is a special strong dipole–dipole interaction). Reason R is false because although fluorine is the most electronegative element, hydrogen bonds in $\text{HF}$ are **asymmetric** (the covalent $\text{H}-\text{F}$ bond is shorter than the $\text{H}\cdot s\text{F}$ hydrogen bond).
 21. **d:** For central N in $\text{NO}_3^-$ ($1$ double + $2$ single bonds, $0$ lone pairs): $V = 5, L = 0, B = 8 \Rightarrow \text{FC} = 5 - 0 - \frac{8}{2} = \mathbf{+1}$.
 22. **a:** $\text{BeCl}_2$ ($4\text{ e}^-$ around Be) and $\text{BF}_3$ ($6\text{ e}^-$ around B) both have incomplete octets. ($\text{SF}_6, \text{PCl}_5$ are expanded octets; $\text{NO}$ is odd-electron; $\text{CO}_2, \text{CH}_4$ obey the octet rule.)
 23. **d:** For two equal $\text{C}-\text{Cl}$ bond dipoles $\mu_0$ at angle $\theta$, $\mu_{\text{net}} = 2\mu_0\cos(\theta/2)$. *o*-dichlorobenzene ($\theta = 60^\circ$) gives $\sqrt{3}\mu_0$ (largest!), *m*- ($120^\circ$) gives $\mu_0$, and *p*- ($180^\circ$) gives $0$.

@@ -2,8 +2,8 @@
 
 ## Complete List of AMUEEE Topics
 
-- **Topic 23.1: Terminology, Ligands, Werner's Theory and IUPAC Nomenclature** — Double salt vs coordination compound (complex), coordination entity and counter-ions, central metal atom/ion (Lewis acid), ligands (Lewis bases) classified by denticity (monodentate, bidentate, tridentate, hexadentate/polydentate), ambidentate and flexidentate ligands, chelating ligands and the chelate effect (ring stability), coordination number (CN), oxidation state, homoleptic vs heteroleptic complexes, coordination polyhedra, Werner's theory (primary vs secondary valencies, conductivity and $\text{AgCl}$ precipitation tests), stability and instability constants ($\beta_n = K_1 K_2 \cdots K_n$), and complete IUPAC rules for naming mononuclear coordination compounds (and writing formulas from names).
-- **Topic 23.2: Bonding (VBT & CFT), Isomerism, Colour, Magnetism and Applications** — Valence Bond Theory (VBT): inner-orbital ($d^2sp^3$) vs outer-orbital ($sp^3d^2$) octahedral complexes, square planar ($dsp^2$) vs tetrahedral ($sp^3$) complexes, high-spin vs low-spin, spin-only magnetic moment $\mu = \sqrt{n(n+2)}\;\text{BM}$, limitations of VBT; Crystal Field Theory (CFT): octahedral splitting ($t_{2g}$ and $e_g$, $\Delta_o$), tetrahedral splitting ($e$ and $t_2$, $\Delta_t \approx \frac{4}{9}\Delta_o$), spectrochemical series ($\text{I}^- < \cdots < \text{CN}^- < \text{CO}$), pairing energy ($P$) vs $\Delta_o$, CFSE calculations, origin of colour ($d\text{–}d$ transition and complementary colour rule), synergic bonding in metal carbonyls; structural isomerism (ionisation, hydrate/solvate, linkage, coordination) and stereoisomerism (geometrical: *cis*/*trans*, *fac*/*mer*; optical: enantiomers and chirality); importance in biology (chlorophyll, haemoglobin, vitamin $\text{B}_{12}$, carboxypeptidase), qualitative analysis (DMG, brown ring, Prussian blue, Nessler's reagent), extraction/metallurgy (cyanide process, Mond process), water hardness ($\text{EDTA}$), and medicine (cisplatin, chelation therapy).
+- **Topic 23.1: Terminology, Ligands, Werner's Theory and IUPAC Nomenclature** — Double salt vs coordination compound (complex), coordination entity and counter-ions, central metal atom/ion (Lewis acid), ligands (Lewis bases) classified by denticity (monodentate, bidentate, tridentate, hexadentate/polydentate), ambidentate and flexidentate ligands, chelating ligands and the chelate effect (ring stability), coordination number (CN), oxidation state, homoleptic vs heteroleptic complexes, coordination polyhedra, Werner's theory (primary vs secondary valencies, conductivity and $\text{AgCl}$ precipitation tests), stability and instability constants ($\beta_n = K_1 K_2 \cdot s K_n$), and complete IUPAC rules for naming mononuclear coordination compounds (and writing formulas from names).
+- **Topic 23.2: Bonding (VBT & CFT), Isomerism, Colour, Magnetism and Applications** — Valence Bond Theory (VBT): inner-orbital ($d^2sp^3$) vs outer-orbital ($sp^3d^2$) octahedral complexes, square planar ($dsp^2$) vs tetrahedral ($sp^3$) complexes, high-spin vs low-spin, spin-only magnetic moment $\mu = \sqrt{n(n+2)}\;\text{BM}$, limitations of VBT; Crystal Field Theory (CFT): octahedral splitting ($t_{2g}$ and $e_g$, $\Delta_o$), tetrahedral splitting ($e$ and $t_2$, $\Delta_t \approx \frac{4}{9}\Delta_o$), spectrochemical series ($\text{I}^- < \cdot s < \text{CN}^- < \text{CO}$), pairing energy ($P$) vs $\Delta_o$, CFSE calculations, origin of colour ($d\text{–}d$ transition and complementary colour rule), synergic bonding in metal carbonyls; structural isomerism (ionisation, hydrate/solvate, linkage, coordination) and stereoisomerism (geometrical: *cis*/*trans*, *fac*/*mer*; optical: enantiomers and chirality); importance in biology (chlorophyll, haemoglobin, vitamin $\text{B}_{12}$, carboxypeptidase), qualitative analysis (DMG, brown ring, Prussian blue, Nessler's reagent), extraction/metallurgy (cyanide process, Mond process), water hardness ($\text{EDTA}$), and medicine (cisplatin, chelation therapy).
 
 ---
 
@@ -311,7 +311,7 @@ Follow these **7 exact steps** in order — never guess!
 When a metal $\text{M}$ grabs $n$ ligands stepwise in water:
 $$\text{M} + \text{L} \xrightleftharpoons{K_1} \text{ML}, \quad \text{ML} + \text{L} \xrightleftharpoons{K_2} \text{ML}_2, \quad \dots, \quad \text{ML}_{n-1} + \text{L} \xrightleftharpoons{K_n} \text{ML}_n$$
 The **overall stability constant $\beta_n$** is the **product** of stepwise constants:
-$$\beta_n = K_1 \times K_2 \times \cdots \times K_n \implies \log \beta_n = \log K_1 + \log K_2 + \cdots + \log K_n$$
+$$\beta_n = K_1 \times K_2 \times \cdot s \times K_n \implies \log \beta_n = \log K_1 + \log K_2 + \cdot s + \log K_n$$
 The **instability (dissociation) constant** is simply the reciprocal: $K_{\text{inst}} = 1/\beta_n$. Larger $\beta_n$ $\implies$ thermodynamically more stable complex!
 
 #### 4. Symbols & Conditions
@@ -572,7 +572,7 @@ Two simple models answer all three:
   - **Geometrical isomers** keep identical bonds, yet put matching bodyguards **next to each other (*cis*, $90^\circ$)** vs **across the table (*trans*, $180^\circ$)**, or **on one triangular corner (*fac*)** vs **across a flat equator (*mer*)**!
   - **Optical isomers** are exact **left-hand / right-hand mirror images** (non-superimposable!) that twist plane-polarised light in opposite directions ($d$ and $l$ enantiomers).
 
-<svg id="u23t2-cft-splitting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Crystal Field Theory splitting diagram comparing octahedral eg/t2g Delta_o (left) and inverted tetrahedral t2/e Delta_t = 4/9 Delta_o (right), plus high-spin vs low-spin rule for d6">
+<svg id="u23t2-cft-splitting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Crystal Field Theory splitting diagram comparing octahedral eg/t2g Delta_o (left) and inverted tetrahedral t^2/e Delta_t = 4/9 Delta_o (right), plus high-spin vs low-spin rule for d6">
   <rect x="2" y="2" width="876" height="406" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="440" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Crystal Field Splitting: Octahedral (Δₒ) vs Tetrahedral (Δₜ ≈ 4/9 Δₒ)</text>
   <text x="440" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">Strong bullies (CN⁻, CO) create a HUGE Δₒ (low spin, paired) | Weak bullies (I⁻, Br⁻, Cl⁻, F⁻) create a SMALL Δₒ (high spin, unpaired)</text>
@@ -657,11 +657,11 @@ Two simple models answer all three:
   <line x1="594" y1="194" x2="844" y2="194" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
   <text x="640" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" font-weight="bold" fill="#475569">Barycentre</text>
 
-  <!-- Inverted split: t2 UP by 0.4 Delta_t (20 px -> y=174), e DOWN by 0.6 Delta_t (29 px -> y=223) => total gap 49 px (~4/9 of 110 px!) -->
+  <!-- Inverted split: t^2 UP by 0.4 Delta_t (20 px -> y=174), e DOWN by 0.6 Delta_t (29 px -> y=223) => total gap 49 px (~4/9 of 110 px!) -->
   <line x1="680" y1="194" x2="704" y2="174" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
   <line x1="680" y1="194" x2="704" y2="223" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3,3"/>
 
-  <!-- t2 UP -->
+  <!-- t^2 UP -->
   <g stroke="#dc2626" stroke-width="3">
     <line x1="704" y1="174" x2="727" y2="174"/>
     <line x1="732" y1="174" x2="755" y2="174"/>
@@ -904,7 +904,7 @@ In $[\text{Ni(CO)}_4], [\text{Fe(CO)}_5], [\text{Cr(CO)}_6], [\text{Mn}_2(\text{
 #### 5. Common Mistakes & Traps
 
 1. **Forgetting the sign flip in tetrahedral splitting:** Students apply $-0.4$ to $t_2$ and $+0.6$ to $e$. **Wrong!** In tetrahedral, **$e$ is DOWN ($-0.6\Delta_t$)** and **$t_2$ is UP ($+0.4\Delta_t$)**!
-2. **Writing `g` subscripts for tetrahedral orbitals:** Never write $t_{2g}$ or $e_g$ for tetrahedral! Tetrahedra lack a centre of inversion (`gerade` symmetry), so write **`e` and `t2`** only!
+2. **Writing `g` subscripts for tetrahedral orbitals:** Never write $t_{2g}$ or $e_g$ for tetrahedral! Tetrahedra lack a centre of inversion (`gerade` symmetry), so write **`e` and `t^2`** only!
 3. **Thinking `[Co(H2O)6]3+` is paramagnetic like `[CoF6]3-`:** With $\text{Co}^{3+}$ (high charge $+3$), even $\text{H}_2\text{O}$ and $\text{C}_2\text{O}_4^{2-}$ act as **strong-field ligands**, making $[\text{Co(H}_2\text{O)}_6]^{3+}$ and $[\text{Co(C}_2\text{O}_4)_3]^{3-}$ **low-spin, $d^2sp^3$, diamagnetic ($n = 0$)**!
 4. **Saying tetrahedral `[MABXL]` has geometrical isomers:** It has **0 geometrical isomers** (all corners adjacent!), though it DOES have **2 optical enantiomers**!
 5. **Confusing `colour absorbed` with `colour seen`:** A complex absorbing **shorter wavelength (higher energy, violet/blue)** *looks* **yellow/orange** — NOT blue!

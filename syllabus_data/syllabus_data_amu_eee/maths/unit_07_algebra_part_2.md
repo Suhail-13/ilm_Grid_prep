@@ -425,7 +425,7 @@ In Class 10 coordinate geometry, you learned a formula for the area of a triangl
    - **Zero row/column:** If all entries of a row or column are $0$, $\det(A) = 0$.
    - **Splitting sum:** If a row (or column) is a sum of two terms, the determinant splits into a sum of two determinants with all other rows unchanged.
    - **Row/Column addition invariance:** $R_i \to R_i + k R_j$ (or $C_i \to C_i + k C_j$, $i \neq j$) leaves $\det(A)$ **completely unchanged**!
-   - **Triangular/Diagonal matrices:** $\det(A)$ equals the product of the main diagonal entries $a_{11} a_{22} \cdots a_{nn}$.
+   - **Triangular/Diagonal matrices:** $\det(A)$ equals the product of the main diagonal entries $a_{11} a_{22} \cdot s a_{nn}$.
    - **Product rule:** $\det(AB) = \det(A) \cdot \det(B)$. Hence $\det(A^m) = [\det(A)]^m$ and $\det(A^{-1}) = \frac{1}{\det(A)}$.
 
 3. **Minors, Cofactors, and Area of a Triangle:**

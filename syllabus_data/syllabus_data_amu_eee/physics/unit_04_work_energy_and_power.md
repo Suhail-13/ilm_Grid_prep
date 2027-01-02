@@ -773,7 +773,7 @@ $$\Delta K_{\text{loss}} = \frac{1}{2}\left(\frac{m_1 m_2}{m_1 + m_2}\right)(u_1
 10. **b:** Loss $\Delta K = \frac{1}{2}\frac{m_1 m_2}{m_1 + m_2}u^{2}$, and $K_i = \frac{1}{2}m_1 u^{2}$. Thus $\frac{\Delta K}{K_i} = \frac{m_2}{m_1 + m_2}$.
 11. **d:** Fractional KE transferred $= \frac{4 m_1 m_2}{(m_1 + m_2)^{2}} = \frac{4(1)(12)}{(1 + 12)^{2}} = \frac{48}{169}$.
 12. **a:** Total distance $D = h\left(\frac{1 + e^{2}}{1 - e^{2}}\right) = 10\left(\frac{1 + 0.25}{1 - 0.25}\right) = 10 \times \frac{5}{3} = \frac{50}{3}\text{ m}$.
-13. **c:** $T = t_0 + 2e t_0 + 2e^{2} t_0 + \cdots = t_0\left(1 + \frac{2e}{1 - e}\right) = \sqrt{\frac{2h}{g}}\left(\frac{1 + e}{1 - e}\right)$.
+13. **c:** $T = t_0 + 2e t_0 + 2e^{2} t_0 + \cdot s = t_0\left(1 + \frac{2e}{1 - e}\right) = \sqrt{\frac{2h}{g}}\left(\frac{1 + e}{1 - e}\right)$.
 14. **b:** $|\Delta\vec{p}| = |m(-u) - mu| = 2mu$.
 15. **d:** With no external impulse, total linear momentum is always conserved, while kinetic energy partially dissipates into heat/sound.
 

@@ -939,7 +939,7 @@ In Class 10, you learned $\sin\theta$, $\cos\theta$, and $\tan\theta$ inside a r
   - $\tan\theta \tan(60^\circ - \theta) \tan(60^\circ + \theta) = \tan 3\theta$.
   (Example: $\sin 20^\circ \sin 40^\circ \sin 80^\circ = \frac{1}{4}\sin 60^\circ = \frac{\sqrt{3}}{8}$ in 3 seconds!)
 - **Shortcut 2 (Angle Plug-In for Identities — under 25 s):** Whenever an MCQ asks "$\text{expression in }\theta$ equals..." with four options, plug in a clean non-degenerate angle like $\theta = 0^\circ$, $30^\circ$, or $45^\circ$ (making sure no denominator becomes $0$) and match the value!
-- **Shortcut 3 (Complementary-Pair Cancellation — under 15 s):** In products like $\tan 1^\circ \tan 2^\circ \cdots \tan 89^\circ$ or sums like $\sin^2 1^\circ + \sin^2 2^\circ + \cdots + \sin^2 89^\circ$, pair $\theta$ with $90^\circ - \theta$: every tan pair multiplies to $1$, and every $\sin^2$ pair adds to $1$.
+- **Shortcut 3 (Complementary-Pair Cancellation — under 15 s):** In products like $\tan 1^\circ \tan 2^\circ \cdot s \tan 89^\circ$ or sums like $\sin^2 1^\circ + \sin^2 2^\circ + \cdot s + \sin^2 89^\circ$, pair $\theta$ with $90^\circ - \theta$: every tan pair multiplies to $1$, and every $\sin^2$ pair adds to $1$.
 
 ### Solved Examples (Topic 1.3)
 
@@ -1316,7 +1316,7 @@ b) $120$
 c) $180$
 d) $40$
 
-32. **[Practice Question]** The value of $\sin^2 5^\circ + \sin^2 10^\circ + \sin^2 15^\circ + \cdots + \sin^2 85^\circ$ is
+32. **[Practice Question]** The value of $\sin^2 5^\circ + \sin^2 10^\circ + \sin^2 15^\circ + \cdot s + \sin^2 85^\circ$ is
 a) $8$
 b) $\frac{17}{2}$
 c) $9$
@@ -1444,7 +1444,7 @@ d) $x = (2n + 1)\frac{\pi}{2}$ or $x = n\pi + (-1)^{n+1}\frac{\pi}{6}$
 29. **d:** Rearrange as $\sin x(1 + \sin^2 x) = 1 - \sin^2 x = \cos^2 x$. Square both sides and substitute $\sin^2 x = 1 - c^2$ (letting $c = \cos x$): $(1 - c^2)(2 - c^2)^2 = c^4 \implies (1 - c^2)(4 - 4c^2 + c^4) = c^4 \implies 4 - 8c^2 + 5c^4 - c^6 = c^4$. Rearranging yields $c^6 - 4c^4 + 8c^2 = 4$.
 30. **c:** Use $\sec^2\theta - \tan^2\theta = 1 \implies (\sec\theta + \tan\theta)(\sec\theta - \tan\theta) = 1$. Since $\sec\theta + \tan\theta = 3$, we get $\sec\theta - \tan\theta = \frac{1}{3}$. Adding both equations gives $2\sec\theta = \frac{10}{3} \implies \sec\theta = \frac{5}{3} \implies \cos\theta = \frac{3}{5}$.
 31. **c:** Let $e, t, m$ be the counts facing only engine, only transmission, and only mileage problems respectively, and let $x$ be the count facing all three (with zero facing exactly two). Then $e + t + m + x = 360$. Individual totals give $e + x = 180$, $t + x = 240$, $m + x = 300$. Adding these three gives $(e + t + m + x) + 2x = 720 \implies 360 + 2x = 720 \implies 2x = 360 \implies x = 180$.
-32. **b:** There are $\frac{85 - 5}{5} + 1 = 17$ terms. Pair complementary angles using $\sin(90^\circ - \theta) = \cos\theta$: $(\sin^2 5^\circ + \sin^2 85^\circ) + (\sin^2 10^\circ + \sin^2 80^\circ) + \cdots + (\sin^2 40^\circ + \sin^2 50^\circ) + \sin^2 45^\circ$. That makes $8$ pairs each equal to $1$, plus $\left(\frac{1}{\sqrt{2}}\right)^2 = \frac{1}{2}$, giving $8 + \frac{1}{2} = \frac{17}{2}$.
+32. **b:** There are $\frac{85 - 5}{5} + 1 = 17$ terms. Pair complementary angles using $\sin(90^\circ - \theta) = \cos\theta$: $(\sin^2 5^\circ + \sin^2 85^\circ) + (\sin^2 10^\circ + \sin^2 80^\circ) + \cdot s + (\sin^2 40^\circ + \sin^2 50^\circ) + \sin^2 45^\circ$. That makes $8$ pairs each equal to $1$, plus $\left(\frac{1}{\sqrt{2}}\right)^2 = \frac{1}{2}$, giving $8 + \frac{1}{2} = \frac{17}{2}$.
 33. **c:** Rewrite as $x\cos\theta = 1 + \sin\theta$. Square both sides: $x^2(1 - \sin^2\theta) = (1 + \sin\theta)^2 \implies x^2(1 - \sin\theta)(1 + \sin\theta) = (1 + \sin\theta)^2$. Dividing by $1 + \sin\theta \neq 0$ gives $x^2 - x^2\sin\theta = 1 + \sin\theta \implies x^2 - (1 + x^2)\sin\theta = 1$.
 34. **a:** The minimum of $3\sin x + 4\cos x$ is $-\sqrt{3^2 + 4^2} = -\sqrt{25} = -5$. Adding the constant $7$ gives the minimum value $7 - 5 = 2$.
 35. **a:** For real roots, discriminant $\Delta = (p + 1)^2 - 4(p + 4) \ge 0 \implies p^2 - 2p - 15 \ge 0 \implies (p - 5)(p + 3) \ge 0 \implies A = (-\infty, -3] \cup [5, \infty)$. With $B = [-3, 5)$: $A \cap B = \{-3\}$ (true), $B - A = (-3, 5)$ (true), $A \cup B = \mathbb{R}$ (true). However, $5 \in A$ and $5 \notin B$, so $A - B = (-\infty, -3) \cup [5, \infty)$, NOT $(-\infty, -3) \cup (5, \infty)$. Hence (a) is **not** true.

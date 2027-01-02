@@ -26,7 +26,7 @@ In Class 10, you found simple chances like rolling a $6$ on a fair die ($\frac{1
    For events $A$ and $B$ with $P(B) > 0$, the probability of $A$ *given* that $B$ has already occurred is $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$. Cross-multiplying gives the **multiplication theorem**: $P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)$. For three events: $P(A \cap B \cap C) = P(A)\,P(B \mid A)\,P(C \mid A \cap B)$ (the "without-replacement" chain rule).
 
 2. **Independent Events:**
-   Events $A$ and $B$ are **independent** iff $P(A \cap B) = P(A)\,P(B)$ (equivalently $P(A \mid B) = P(A)$ whenever $P(B) > 0$). If $A$ and $B$ are independent, then $(A, B')$, $(A', B)$, and $(A', B')$ are all independent too! Thus $P(\text{at least one occurs}) = 1 - P(A_1')P(A_2')\cdots P(A_n')$.
+   Events $A$ and $B$ are **independent** iff $P(A \cap B) = P(A)\,P(B)$ (equivalently $P(A \mid B) = P(A)$ whenever $P(B) > 0$). If $A$ and $B$ are independent, then $(A, B')$, $(A', B)$, and $(A', B')$ are all independent too! Thus $P(\text{at least one occurs}) = 1 - P(A_1')P(A_2')\cdot s P(A_n')$.
 
 3. **Law of Total Probability & Bayes' Theorem:**
    Let $E_1, E_2, \dots, E_n$ be a **partition** of the sample space (pairwise disjoint, union $= S$, all $P(E_i) > 0$). Any event $A$ splits cleanly along those branches:

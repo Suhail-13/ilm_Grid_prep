@@ -153,7 +153,7 @@ Think about drawing the graph of a function on graph paper with a pencil. In Cla
 #### AMUEEE Speed Shortcuts
 
 * **L'Hôpital's Rule for continuity constants:** When finding $f(a)$ for a $\frac{0}{0}$ form (like $\frac{1 - \tan x}{4x - \pi}$ as $x \to \pi/4$), differentiate numerator and denominator separately once instead of lengthy trig identities!
-* **Infinite tower / nested expression trick:** For $y = f(x)^{f(x)^{\cdots}}$ or $y = e^{x + y}$, replace the repeating tail with $y$, take logs, and differentiate implicitly in 2 lines.
+* **Infinite tower / nested expression trick:** For $y = f(x)^{f(x)^{\cdot s}}$ or $y = e^{x + y}$, replace the repeating tail with $y$, take logs, and differentiate implicitly in 2 lines.
 * **Non-differentiability count for $|g(x)|$:** For a polynomial $g(x)$, $|g(x)|$ is non-differentiable **only at simple (odd-multiplicity) real roots** of $g(x) = 0$; even-multiplicity roots like $(x-3)^2$ or $(x-3)|x-3|$ remain smooth!
 * **Homogeneous implicit relation shortcut:** If a relation reduces to $\frac{y}{x} = \text{constant}$ (e.g. $x^p y^q = (x + y)^{p+q}$ or $\cos^{-1}\frac{x^2 - y^2}{x^2 + y^2} = c$), then $\frac{dy}{dx} = \frac{y}{x}$ immediately!
 * **Repeated factor check for $f(x) = x^p \sin(1/x)$ or $x^p \cos(1/x)$ at $0$:** Continuous iff $p > 0$; differentiable iff $p > 1$; continuous derivative ($f'$) iff $p > 2$. Memorize `0, 1, 2`!
@@ -800,7 +800,7 @@ Differentiation breaks a motion down into tiny pieces: given distance $s(t)$, fi
 * **Symmetric exponential denominator:** For any even function $g(x)$ and any $a > 0$, $\int_{-L}^{L} \frac{g(x)}{1 + a^x}\,dx = \int_0^L g(x)\,dx$ (pairing $x$ and $-x$ wipes out $1 + a^x$!).
 * **Cover-up rule (Heaviside) for partial fractions:** To find $A$ in $\frac{P(x)}{(x - r)Q(x)}$, simply cover up $(x - r)$ and plug $x = r$ into the rest!
 * **Differentiating options:** For tough indefinite integrals in MCQs, differentiating each option and matching the integrand (or testing $x = 0, 1$) often takes 15 seconds.
-* **Wallis's quick formula** ($n \ge 1$ integer): $\int_0^{\pi/2} \sin^n x\,dx = \int_0^{\pi/2} \cos^n x\,dx = \frac{(n-1)(n-3)\cdots}{n(n-2)\cdots} \times \left(\frac{\pi}{2}\text{ if }n\text{ even, }1\text{ if }n\text{ odd}\right)$.
+* **Wallis's quick formula** ($n \ge 1$ integer): $\int_0^{\pi/2} \sin^n x\,dx = \int_0^{\pi/2} \cos^n x\,dx = \frac{(n-1)(n-3)\cdot s}{n(n-2)\cdot s} \times \left(\frac{\pi}{2}\text{ if }n\text{ even, }1\text{ if }n\text{ odd}\right)$.
 * **Log-trig classic:** $\int_0^{\pi/2} \ln(\sin x)\,dx = \int_0^{\pi/2} \ln(\cos x)\,dx = -\frac{\pi}{2}\ln 2$, and $\int_0^{\pi/2} \ln(\tan x)\,dx = 0$.
 
 ### Solved Examples
