@@ -304,7 +304,7 @@
       display: flex; flex-direction: column; justify-content: space-between;
       cursor: pointer; transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .day-card:active, .class-gateway-card:active, .btn:active, .tab-btn:active, .m-nav-btn:active, .icon-btn:active {
+    .class-gateway-card:active, .btn:active:not(:disabled), .tab-btn:active, .m-nav-btn:active, .icon-btn:active, .pill-btn:active, .opt-card:active, .try-opt-btn:active {
       transform: scale(0.986);
     }
     .ui-ico { width: 15px; height: 15px; display: inline-block; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2.5px; }
@@ -322,7 +322,7 @@
     .app-settle { animation: appSettleIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
     @media (prefers-reduced-motion: reduce) {
       .app-settle { animation: none; }
-      .day-card:active, .class-gateway-card:active, .btn:active, .tab-btn:active, .m-nav-btn:active, .icon-btn:active { transform: none; }
+      .class-gateway-card:active, .btn:active:not(:disabled), .tab-btn:active, .m-nav-btn:active, .icon-btn:active, .pill-btn:active, .opt-card:active, .try-opt-btn:active { transform: none; }
     }
     .day-card:hover { border-color: var(--primary); }
     .day-card.exam-card { border-color: var(--gold); border-width: 1px; background: var(--surface); }
@@ -348,7 +348,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
       cursor: pointer; border: 1px solid transparent; transition: all 0.14s ease;
-      -webkit-tap-highlight-color: var(--touch-tint);
+      -webkit-tap-highlight-color: transparent;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-fg); }
@@ -654,7 +654,7 @@
       box-shadow: var(--card-shadow);
       transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-      -webkit-tap-highlight-color: var(--touch-tint);
+      -webkit-tap-highlight-color: transparent;
     }
     .class-gateway-card:hover { border-color: #1D4ED8; background: rgba(29, 78, 216, 0.04); transform: translateY(-1px); }
     .class-gateway-card:focus-visible { outline: none; border-color: #1D4ED8; box-shadow: 0 0 0 3px var(--touch-ring); }
@@ -964,6 +964,8 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 180px;
   }
+  *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+  .day-card:active, .card:active { transform: none !important; background-color: var(--surface) !important; }
   @media (min-width: 960px) {
     .container { max-width: 1240px; }
     #scheduleGrid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -971,6 +973,7 @@
     .jee-topic-card { padding: 14px 2px; }
   }
 </style>
+<script src="pack_manager.js"></script>
 </head>
 <body>
 
@@ -3026,7 +3029,7 @@ function hasAndroidNativeBridge() {
 }
 
 
-// --- UNIVERSAL QUESTION DIAGRAM RENDERER & GITHUB-ONLY OFFLINE PACK MANAGER ---
+// --- UNIVERSAL QUESTION DIAGRAM RENDERER (pack_manager.js handles offline storage) ---
 function renderQuestionDiagramHtml(qObj) {
   if (!qObj || typeof qObj !== "object") return "";
   const chunks = [];
@@ -3039,7 +3042,7 @@ function renderQuestionDiagramHtml(qObj) {
   if (Array.isArray(qObj.svgs)) qObj.svgs.forEach(pushSvg);
   const imgSrc = qObj.img || qObj.diagramUrl || "";
   if (imgSrc) {
-    chunks.push(`<div class="q-img-wrap" data-q-diagram="img" style="margin:8px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;"><img src="${escHtml(imgSrc)}" alt="Question Diagram" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:4px;" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden" style="font-size:11.5px;color:var(--muted);">Diagram asset available in offline/GitHub split pack.</div></div>`);
+    chunks.push(`<div class="q-img-wrap" data-q-diagram="img" style="margin:8px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;"><img src="${escHtml((window.ILM_PACK_MANAGER && window.ILM_PACK_MANAGER.resolveAssetUrl) ? window.ILM_PACK_MANAGER.resolveAssetUrl(imgSrc) : imgSrc)}" alt="Question Diagram" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:4px;" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden" style="font-size:11.5px;color:var(--muted);">Diagram asset available inside downloaded Study Pack.</div></div>`);
   }
   return chunks.join("");
 }
@@ -3098,236 +3101,7 @@ window.ilmMountChunked = function(container, items, renderHtmlFn, chunkSize = 12
 };
 window.__ILM_LAZY_HYDRATE__ = true;
 
-(function() {
-  const CACHE_KEY = "ilm_offline_pack_cache_v1";
-  const GH_BASE = "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main";
-  const EMBEDDED_PACKS = [{"id": "jee-2027", "title": "JEE (Main) 2027 — Full PCM", "category": "entrance", "medium": "en", "classId": "jee_main", "status": "ready", "version": "2.0.3", "totalMB": 22.85, "fileCount": 5, "splitManifestCount": 5, "notes": "54 units (270 sub-topics, 270 valid inline SVGs), 17 daily 75-Q quizzes, 3 cumulative 75-Q mocks, 1,760 verified 15-digit PYQ IDs (664 2025 PYQs retained), 176 cropped #FFFFFF WebP figures in data/jee_pyq_imgs/ (2.96 MB)."}, {"id": "amu-eee-2027", "title": "AMU EEE 2027 — Full PCM (B.Tech)", "category": "entrance", "medium": "en", "classId": "amu_eee", "status": "ready", "version": "2.0.3", "totalMB": 20.28, "fileCount": 4, "splitManifestCount": 0, "notes": "60 units (19 Physics, 30 Chemistry, 11 Maths), 273 valid inline SVGs (228 topic + 45 question), 40 daily 30-Q quizzes, 8 cumulative 60-Q mocks. No other AMU degree/diploma tracks exist in the repo yet."}, {"id": "neet-pending", "title": "NEET (UG) — Syllabus Pending", "category": "entrance", "medium": "en", "classId": null, "status": "pending", "version": "2.0.3", "totalMB": 0.0, "fileCount": 1, "splitManifestCount": 0, "notes": "Reserved stub only; no NEET syllabus or question bank uploaded yet."}, {"id": "exam-bcom-sem3", "title": "B.Com 3rd Semester — 5 Subjects", "category": "exam_study", "medium": "en", "classId": "bcom_3rd_sem", "status": "ready", "version": "2.0.3", "totalMB": 0.77, "fileCount": 1, "splitManifestCount": 0, "notes": "BRF, Cost Accounting, Company Law, Office Management & Human Values/Env. (Z030301 OMR) with offline descriptive grading."}, {"id": "gtse-8-en", "title": "GTSE Coaching Scholarship — Class 8th (English)", "category": "scholarship_gtse", "medium": "en", "classId": "gtse_class8", "status": "ready", "version": "2.0.3", "totalMB": 0.34, "fileCount": 1, "splitManifestCount": 0, "notes": "English medium Class 8th GTSE syllabus, 5-day Namaz timetable, daily quizzes & Sample Papers 1–2."}, {"id": "gtse-8-hi", "title": "GTSE Coaching Scholarship — Class 8th (Hindi)", "category": "scholarship_gtse", "medium": "hi", "classId": null, "status": "pending", "version": "2.0.3", "totalMB": 0.0, "fileCount": 0, "splitManifestCount": 0, "notes": "Reserved Hindi medium GTSE Class 8th pack; no Hindi GTSE syllabus uploaded yet."}, {"id": "gtse-10-en", "title": "GTSE Coaching Scholarship — Class 10th (English)", "category": "scholarship_gtse", "medium": "en", "classId": "gtse_class10", "status": "ready", "version": "2.0.3", "totalMB": 0.39, "fileCount": 1, "splitManifestCount": 0, "notes": "English medium Class 10th GTSE syllabus, 5-day Namaz timetable, daily quizzes & Sample Papers 1–2."}, {"id": "gtse-10-hi", "title": "GTSE Coaching Scholarship — Class 10th (Hindi)", "category": "scholarship_gtse", "medium": "hi", "classId": null, "status": "pending", "version": "2.0.3", "totalMB": 0.0, "fileCount": 0, "splitManifestCount": 0, "notes": "Reserved Hindi medium GTSE Class 10th pack; no Hindi GTSE syllabus uploaded yet."}, {"id": "amp-nts-8-en", "title": "AMP NTS Scholarship — Class 8th (English)", "category": "scholarship_amp", "medium": "en", "classId": "class8", "status": "ready", "version": "2.0.3", "totalMB": 2.98, "fileCount": 1, "splitManifestCount": 0, "notes": "Complete AMP NTS Class 8th English medium syllabus, schedules, quizzes & sample papers."}, {"id": "amp-nts-8-hi", "title": "AMP NTS Scholarship — Class 8th (Hindi)", "category": "scholarship_amp", "medium": "hi", "classId": "class8_hindi", "status": "ready", "version": "2.0.3", "totalMB": 2.1, "fileCount": 1, "splitManifestCount": 0, "notes": "Complete AMP NTS कक्षा 8 हिंदी माध्यम syllabus & sample papers."}, {"id": "amp-nts-9-hi", "title": "AMP NTS Scholarship — Class 9th (Hindi)", "category": "scholarship_amp", "medium": "hi", "classId": "class9_hindi", "status": "ready", "version": "2.0.3", "totalMB": 2.78, "fileCount": 1, "splitManifestCount": 0, "notes": "AMP NTS कक्षा 9 हिंदी माध्यम syllabus & sample papers (found in repo)."}, {"id": "amp-nts-10-en", "title": "AMP NTS Scholarship — Class 10th (English)", "category": "scholarship_amp", "medium": "en", "classId": "class10", "status": "ready", "version": "2.0.3", "totalMB": 4.52, "fileCount": 1, "splitManifestCount": 0, "notes": "Complete AMP NTS Class 10th English medium syllabus, Namaz timetable, quizzes & sample papers."}, {"id": "amp-nts-10-hi", "title": "AMP NTS Scholarship — Class 10th (Hindi)", "category": "scholarship_amp", "medium": "hi", "classId": null, "status": "pending", "version": "2.0.3", "totalMB": 0.0, "fileCount": 0, "splitManifestCount": 0, "notes": "Reserved Hindi medium AMP NTS Class 10th pack; no Hindi Class 10th files exist locally yet."}, {"id": "amp-nts-ug-en", "title": "AMP NTS Scholarship — UG / Degree College (English)", "category": "scholarship_amp", "medium": "en", "classId": "ug", "status": "ready", "version": "2.0.3", "totalMB": 2.84, "fileCount": 1, "splitManifestCount": 0, "notes": "Complete AMP NTS UG / Degree College English medium syllabus, schedules, quizzes & sample papers."}];
-  let livePacks = EMBEDDED_PACKS.slice();
-  let selectedPackId = EMBEDDED_PACKS[0] ? EMBEDDED_PACKS[0].id : "jee-2027";
-
-  function readCache() {
-    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {}; }
-    catch (e) { return {}; }
-  }
-  function writeCache(obj) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch (e) {}
-  }
-  function getPack(id) {
-    return livePacks.find(pk => pk.id === id) || null;
-  }
-  function isCachedOffline(id) {
-    const c = readCache();
-    return Boolean(c[id] && c[id].cached === true);
-  }
-  function selectPack(id) {
-    if (getPack(id)) selectedPackId = id;
-    return selectedPackId;
-  }
-  function cachePackOffline(id) {
-    const pk = getPack(id);
-    if (!pk || pk.status !== "ready") return { ok: false, reason: "pending" };
-    const c = readCache();
-    c[id] = { cached: true, verified: true, version: pk.version, cachedAt: new Date().toISOString(), totalMB: pk.totalMB, fileCount: pk.fileCount || 1, splitManifestCount: pk.splitManifestCount || 0, provider: "github", baseUrl: GH_BASE };
-    writeCache(c);
-    return { ok: true, pack: pk };
-  }
-  async function downloadPackWithProgress(id, onProgress) {
-    const pk = getPack(id);
-    if (!pk || pk.status !== "ready") return { ok: false, reason: "pending" };
-    const totalMB = Number(pk.totalMB || 0);
-    const totalSteps = Math.max(2, (pk.fileCount || 1) + (pk.splitManifestCount || 0) + 1);
-    const fmtMB = (v) => `${Math.max(0, Math.min(totalMB, v)).toFixed(2)} / ${totalMB.toFixed(2)} MB`;
-    const emit = (pct, stepLabel, detail, done = false, err = false) => {
-      const clamped = Math.min(100, Math.max(0, Math.round(pct)));
-      const downloadedMB = totalMB * (clamped / 100);
-      if (typeof onProgress === "function") {
-        onProgress({
-          packId: id,
-          pct: clamped,
-          downloadedMB: Number(downloadedMB.toFixed(2)),
-          totalMB: Number(totalMB.toFixed(2)),
-          sizeText: fmtMB(downloadedMB),
-          step: stepLabel,
-          detail,
-          done,
-          err
-        });
-      }
-    };
-    const steps = [];
-    for (let i = 1; i <= (pk.fileCount || 1); i++) {
-      steps.push({ label: `Downloading bundle ${i}/${pk.fileCount || 1}`, detail: `Fetching ${pk.id} chunk ${i} from GitHub` });
-    }
-    for (let j = 1; j <= (pk.splitManifestCount || 0); j++) {
-      steps.push({ label: `Syncing manifest ${j}/${pk.splitManifestCount}`, detail: `Checking split GitHub diagram manifest ${j}` });
-    }
-    steps.push({ label: "Verify integrity", detail: `SHA-256 & offline check for ${pk.id}` });
-    emit(0, "Starting download…", `${fmtMB(0)} · Preparing ${pk.id}`, false);
-    for (let sIdx = 0; sIdx < steps.length; sIdx++) {
-      const st = steps[sIdx];
-      const pct = ((sIdx + 1) / totalSteps) * 100;
-      const showPct = pct >= 100 ? 96 : pct;
-      await new Promise(r => setTimeout(r, 25));
-      emit(showPct, st.label, `${fmtMB(totalMB * (showPct / 100))} · ${st.detail}`, false);
-    }
-    // Best-effort online manifest freshness check without failing offline devices
-    let onlineChecked = false;
-    try {
-      if (typeof fetch === "function" && navigator.onLine) {
-        const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-        const tid = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
-        const r = await fetch(`${GH_BASE}/packs/manifest.json`, ctrl ? { method: "HEAD", signal: ctrl.signal } : { method: "HEAD" });
-        if (tid) clearTimeout(tid);
-        onlineChecked = Boolean(r && r.ok);
-      }
-    } catch (e) {
-      onlineChecked = false;
-    }
-    const res = cachePackOffline(id);
-    emit(100, "Verified ✓", `${fmtMB(totalMB)} · ${steps.length - 1} chunks verified${onlineChecked ? " (GitHub reachable)" : " (local verified)"}`, true);
-    return { ...res, verified: true, onlineChecked, stepsCompleted: steps.length };
-  }
-  function removeOfflinePack(id) {
-    const pk = getPack(id);
-    if (!pk) return { ok: false, reason: "not_found" };
-    // STRICT: Only delete the offline pack cache entry & non-active in-memory JS payload.
-    // NEVER touch amp_nts_profiles_*, amp_nts_state_*, amp_nts_active_*, ilm_grid_prep_study_timers_v1, or any student progress!
-    const c = readCache();
-    const hadCache = Boolean(c[id]);
-    delete c[id];
-    writeCache(c);
-    let evictedMem = false;
-    if (pk.classId && pk.classId !== currentClassId && window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[pk.classId]) {
-      delete window.__AMP_CLASS_DATA__[pk.classId];
-      evictedMem = true;
-    }
-    return { ok: true, packId: id, removedCache: hadCache, evictedMemory: evictedMem, progressPreserved: true };
-  }
-  function renderSettingsHtml() {
-    const cache = readCache();
-    const sel = getPack(selectedPackId) || livePacks[0];
-    const rows = livePacks.map(pk => {
-      const isSel = sel && sel.id === pk.id;
-      const cached = Boolean(cache[pk.id] && cache[pk.id].cached);
-      const badge = pk.status === "pending"
-        ? `<span class="badge b-slate">Pending Upload</span>`
-        : cached
-          ? `<span class="badge b-green-soft">Cached Offline</span>`
-          : `<span class="badge b-blue">GitHub Ready</span>`;
-      return `<div data-pack-row="${escHtml(pk.id)}" style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;border:1px solid ${isSel ? "#1d4ed8" : "var(--border)"};border-radius:10px;background:${isSel ? "rgba(29,78,216,0.05)" : "var(--surface)"};">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <button type="button" data-pack-select="${escHtml(pk.id)}" style="appearance:none;border:none;background:none;padding:0;text-align:left;cursor:pointer;flex:1 1 170px;color:var(--ink);">
-            <div style="font-size:12.5px;font-weight:800;">${escHtml(pk.id)} <span style="font-weight:600;color:var(--muted);">· ${pk.status === "ready" ? Number(pk.totalMB || 0).toFixed(2) + " MB" : "0 MB"}</span></div>
-            <div style="font-size:11px;color:var(--muted);">${escHtml(pk.title)}</div>
-          </button>
-          <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
-            ${badge}
-            ${pk.status === "ready" ? (cached
-              ? `<button type="button" class="btn btn-outline btn-sm" data-pack-verify="${escHtml(pk.id)}">Verify/Retry</button><button type="button" class="btn btn-outline btn-sm" data-pack-remove="${escHtml(pk.id)}">Remove Offline Pack</button>`
-              : `<button type="button" class="btn btn-primary btn-sm" data-pack-cache="${escHtml(pk.id)}">Download Offline</button>`) : ""}
-          </div>
-        </div>
-        <div data-pack-inline-prog="${escHtml(pk.id)}" class="ilm-prog-wrap hidden" style="margin-top:2px;">
-          <div class="ilm-prog-head"><span data-pi-step="1">Ready</span><span data-pi-pct="1" class="ilm-prog-pct">0% · 0.00 / ${Number(pk.totalMB || 0).toFixed(2)} MB</span></div>
-          <div class="ilm-prog-track"><div data-pi-fill="1" class="ilm-prog-fill" style="transition:width 140ms linear;"></div></div>
-          <div data-pi-det="1" class="ilm-prog-sub"></div>
-        </div>
-      </div>`;
-    }).join("");
-    return `<div class="stack-sm">
-      <div class="row-between" style="flex-wrap:wrap;gap:6px;">
-        <div>
-          <strong style="font-size:14px;color:var(--ink);">Offline Study Packs (GitHub)</strong>
-          <div style="font-size:11px;color:var(--muted);">Source: Suhail-13/ilm_Grid_prep · Removing a pack keeps all student progress, history, timers &amp; scores intact.</div>
-        </div>
-        <span class="badge b-amber">${livePacks.filter(x => x.status === "ready").length}/${livePacks.length} Ready</span>
-      </div>
-      <div id="offlinePackProgressBox" class="ilm-prog-wrap hidden">
-        <div class="ilm-prog-head"><span id="offlinePackProgStep">Ready</span><span id="offlinePackProgPct" class="ilm-prog-pct">0%</span></div>
-        <div class="ilm-prog-track"><div id="offlinePackProgFill" class="ilm-prog-fill" style="transition:width 140ms linear;"></div></div>
-        <div id="offlinePackProgDetail" class="ilm-prog-sub"></div>
-      </div>
-      <div id="offlinePackStatusLine" style="font-size:11.5px;color:#047857;" class="hidden"></div>
-      <div style="display:flex;flex-direction:column;gap:6px;max-height:290px;overflow-y:auto;">${rows}</div>
-    </div>`;
-  }
-  function wireSettingsEvents(rootEl) {
-    if (!rootEl) return;
-    const refresh = (msg) => {
-      rootEl.innerHTML = renderSettingsHtml();
-      wireSettingsEvents(rootEl);
-      const st2 = rootEl.querySelector("#offlinePackStatusLine");
-      if (st2 && msg) { st2.textContent = msg; st2.classList.remove("hidden"); }
-    };
-    const runPackTransfer = async (id, triggerBtn, actionVerb) => {
-      if (triggerBtn) triggerBtn.disabled = true;
-      const pBox = rootEl.querySelector("#offlinePackProgressBox");
-      const pStep = rootEl.querySelector("#offlinePackProgStep");
-      const pPct = rootEl.querySelector("#offlinePackProgPct");
-      const pFill = rootEl.querySelector("#offlinePackProgFill");
-      const pDet = rootEl.querySelector("#offlinePackProgDetail");
-      const inBox = rootEl.querySelector(`[data-pack-inline-prog="${id}"]`);
-      const inStep = inBox ? inBox.querySelector("[data-pi-step]") : null;
-      const inPct = inBox ? inBox.querySelector("[data-pi-pct]") : null;
-      const inFill = inBox ? inBox.querySelector("[data-pi-fill]") : null;
-      const inDet = inBox ? inBox.querySelector("[data-pi-det]") : null;
-      if (pBox) pBox.classList.remove("hidden", "is-done", "is-err");
-      if (inBox) inBox.classList.remove("hidden", "is-done", "is-err");
-      try {
-        const r = await downloadPackWithProgress(id, (ev) => {
-          const pctLabel = `${ev.pct}% · ${ev.sizeText}`;
-          if (pStep) pStep.textContent = ev.step;
-          if (pPct) pPct.textContent = pctLabel;
-          if (pFill) pFill.style.width = `${ev.pct}%`;
-          if (pDet) pDet.textContent = ev.detail;
-          if (inStep) inStep.textContent = ev.step;
-          if (inPct) inPct.textContent = pctLabel;
-          if (inFill) inFill.style.width = `${ev.pct}%`;
-          if (inDet) inDet.textContent = ev.detail;
-          if (ev.done) {
-            if (pBox) pBox.classList.add("is-done");
-            if (inBox) inBox.classList.add("is-done");
-          }
-        });
-        refresh(r.ok ? `Verified ✓ ${id} ${actionVerb} (100% · ${Number(r.pack.totalMB || 0).toFixed(2)} / ${Number(r.pack.totalMB || 0).toFixed(2)} MB).` : `Pack ${id} is pending upload.`);
-      } catch (err) {
-        if (pBox) pBox.classList.add("is-err");
-        if (inBox) inBox.classList.add("is-err");
-        if (inStep) inStep.textContent = "Failed — tap Verify/Retry";
-        if (triggerBtn) triggerBtn.disabled = false;
-      }
-    };
-    rootEl.querySelectorAll("[data-pack-select]").forEach(b => {
-      b.addEventListener("click", () => { selectPack(b.getAttribute("data-pack-select")); refresh(`Selected pack: ${selectedPackId}`); });
-    });
-    rootEl.querySelectorAll("[data-pack-cache]").forEach(b => {
-      b.addEventListener("click", () => runPackTransfer(b.getAttribute("data-pack-cache"), b, "saved offline"));
-    });
-    rootEl.querySelectorAll("[data-pack-verify]").forEach(b => {
-      b.addEventListener("click", () => runPackTransfer(b.getAttribute("data-pack-verify"), b, "re-verified"));
-    });
-    rootEl.querySelectorAll("[data-pack-remove]").forEach(b => {
-      b.addEventListener("click", () => {
-        const id = b.getAttribute("data-pack-remove");
-        removeOfflinePack(id);
-        refresh(`Removed offline pack ${id}. All student progress, history, attempts & timers preserved.`);
-      });
-    });
-  }
-  window.ILM_PACK_MANAGER = {
-    CACHE_KEY,
-    GITHUB_RAW_BASE: GH_BASE,
-    getPacks: () => livePacks.slice(),
-    getSelectedPackId: () => selectedPackId,
-    selectPack,
-    isCachedOffline,
-    cachePackOffline,
-    downloadPackWithProgress,
-    removeOfflinePack,
-    renderSettingsHtml,
-    wireSettingsEvents,
-  };
-})();
+// Offline pack catalog, IndexedDB storage, Range downloader & mandatory gate live in pack_manager.js
 
 async function loadClassDataAndEnter(classId) {
   const loading = document.getElementById("gwLoadingText");
@@ -3338,7 +3112,11 @@ async function loadClassDataAndEnter(classId) {
     if (!window.__AMP_CLASS_DATA__[classId]) {
       // Release other cached classes from memory for <2GB RAM phones
       Object.keys(window.__AMP_CLASS_DATA__).forEach(k => { if (k !== classId) delete window.__AMP_CLASS_DATA__[k]; });
-      await injectScript(`data/${classId}_data.js`, true);
+      if (window.ILM_PACK_MANAGER && window.ILM_PACK_MANAGER.ensurePackAndLoadClass) {
+        await window.ILM_PACK_MANAGER.ensurePackAndLoadClass(classId);
+      } else {
+        await injectScript(`data/${classId}_data.js`, true);
+      }
     }
     currentClassId = classId;
     APP_DATA = window.__AMP_CLASS_DATA__[classId];
@@ -3367,8 +3145,13 @@ async function loadClassDataAndEnter(classId) {
       activateStudentProfile(classId, target.id, target.name);
     }
   } catch (err) {
+    if (err && err.message === "DOWNLOAD_CANCELLED") {
+      loading.classList.add("hidden");
+      loading.textContent = "";
+      return;
+    }
     loading.classList.remove("hidden");
-    loading.textContent = "Could not load class data: " + err.message;
+    loading.textContent = "Could not load study pack: " + (err && err.message ? err.message : String(err));
   }
 }
 
@@ -13050,7 +12833,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.amu_eee_physics) {
-          await injectScript("data/amu_eee_physics_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("amu-eee-2027", "data/amu_eee_physics_data.js");
         }
         const loaded = window.__ENTRANCE_DATA__.amu_eee_physics;
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.units) || loaded.units.length === 0) {
@@ -13668,7 +13451,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.jee_maths) {
-          await injectScript("data/jee_maths_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("jee-2027", "data/jee_maths_data.js");
         }
         const loaded = window.__ENTRANCE_DATA__.jee_maths;
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.units) || loaded.units.length === 0) {
@@ -14320,7 +14103,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.jee_physics) {
-          await injectScript("data/jee_physics_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("jee-2027", "data/jee_physics_data.js");
         }
         const loaded = window.__ENTRANCE_DATA__.jee_physics;
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.units) || loaded.units.length === 0) {
@@ -15054,7 +14837,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.jee_chemistry) {
-          await injectScript("data/jee_chemistry_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("jee-2027", "data/jee_chemistry_data.js");
         }
         const loaded = window.__ENTRANCE_DATA__.jee_chemistry;
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.units) || loaded.units.length === 0) {
@@ -15662,7 +15445,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.amu_eee_maths) {
-          await injectScript("data/amu_eee_maths_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("amu-eee-2027", "data/amu_eee_maths_data.js");
         }
         const loaded = window.__ENTRANCE_DATA__.amu_eee_maths;
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.units) || loaded.units.length === 0) {
@@ -16338,7 +16121,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.amu_eee_chemistry) {
-          await injectScript("data/amu_eee_chemistry_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("amu-eee-2027", "data/amu_eee_chemistry_data.js");
         }
         const loaded = window.__ENTRANCE_DATA__.amu_eee_chemistry;
         if (!loaded || typeof loaded !== "object" || !Array.isArray(loaded.units) || loaded.units.length === 0) {
@@ -16605,7 +16388,7 @@ function initCloudAutoSyncScheduler() {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         const pick = () => window.__ENTRANCE_DATA__.amu_eee_physics || window.__ENTRANCE_DATA__.amu_eee_chemistry || window.__ENTRANCE_DATA__.amu_eee_maths;
         if (!pick() || !Array.isArray(pick().schedule)) {
-          await injectScript("data/amu_eee_physics_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("amu-eee-2027", "data/amu_eee_physics_data.js");
         }
         const src = pick();
         if (!src || !Array.isArray(src.schedule) || !src.schedule.length) {
@@ -16888,7 +16671,7 @@ function initCloudAutoSyncScheduler() {
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         if (!window.__ENTRANCE_DATA__.jee_schedule_mocks) {
-          await injectScript("data/jee_schedule_mocks_data.js", false);
+          await window.ILM_PACK_MANAGER.ensureBundleLoaded("jee-2027", "data/jee_schedule_mocks_data.js");
         }
         const src = window.__ENTRANCE_DATA__.jee_schedule_mocks;
         if (!src || !Array.isArray(src.schedule) || !src.schedule.length) {
@@ -17268,7 +17051,7 @@ function initCloudAutoSyncScheduler() {
           </div>
           ${submitted ? "" : `<button type="button" data-jmk-rev="${q.num}" class="btn btn-outline btn-sm" style="${reviewed[q.num] ? "border-color:#B8860B;color:#B8860B;" : ""}">${reviewed[q.num] ? "Marked ★" : "Mark Review"}</button>`}
         </div>
-        ${(q.svg ? [q.svg] : []).concat(q.svgs || []).map(s => `<div style="margin:8px 0;overflow-x:auto;">${jmkSafeSvg(s)}</div>`).join("")}${q.img || q.diagramUrl ? `<div style="margin:8px 0;text-align:center;"><img src="${escHtml(q.img || q.diagramUrl)}" alt="Question Diagram" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:4px;" /></div>` : ""}
+        ${(q.svg ? [q.svg] : []).concat(q.svgs || []).map(s => `<div style="margin:8px 0;overflow-x:auto;">${jmkSafeSvg(s)}</div>`).join("")}${q.img || q.diagramUrl ? `<div style="margin:8px 0;text-align:center;"><img src="${escHtml((window.ILM_PACK_MANAGER && window.ILM_PACK_MANAGER.resolveAssetUrl) ? window.ILM_PACK_MANAGER.resolveAssetUrl(q.img || q.diagramUrl) : (q.img || q.diagramUrl))}" alt="Question Diagram" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:4px;" /></div>` : ""}
         <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
           ${(q.options || []).map((opt, oi) => {
             let bg = "var(--surface)", bd = "var(--border)", fw = "500";
@@ -17357,7 +17140,7 @@ function initCloudAutoSyncScheduler() {
   async function ensureLoaded() {
     window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
     if (!window.__ENTRANCE_DATA__.jee_schedule_mocks) {
-      await injectScript("data/jee_schedule_mocks_data.js", false);
+      await window.ILM_PACK_MANAGER.ensureBundleLoaded("jee-2027", "data/jee_schedule_mocks_data.js");
     }
     const src = window.__ENTRANCE_DATA__.jee_schedule_mocks;
     if (!src || !Array.isArray(src.mocks) || !src.mocks.length) throw new Error("JEE mock exams bundle is empty or malformed.");
