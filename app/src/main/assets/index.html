@@ -903,7 +903,25 @@
       body { background: #fff; }
       .print-break { page-break-inside: avoid; }
     }
-  </style>
+  
+  .btimer-bar { display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; padding:3px 7px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11.5px; margin-top:4px; }
+  .btimer-bar.btimer-running { border-color:#1d4ed8; background:#eff6ff; }
+  .btimer-bar.btimer-paused { border-color:#b8860b; background:#fffbeb; }
+  .btimer-bar.btimer-done { border-color:#15803d; background:#ecfdf5; }
+  .btimer-disp { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; font-size:12px; color:#1e242b; letter-spacing:0.02em; min-width:44px; text-align:center; }
+  .btimer-bar.btimer-running .btimer-disp { color:#1d4ed8; }
+  .btimer-bar.btimer-paused .btimer-disp { color:#92400e; }
+  .btimer-bar.btimer-done .btimer-disp { color:#15803d; }
+  .btimer-state { font-size:10px; font-weight:800; padding:1px 5px; border-radius:999px; background:#e2e8f0; color:#334155; text-transform:uppercase; letter-spacing:0.03em; }
+  .btimer-bar.btimer-running .btimer-state { background:#dbeafe; color:#1d4ed8; }
+  .btimer-bar.btimer-paused .btimer-state { background:#fef3c7; color:#92400e; }
+  .btimer-bar.btimer-done .btimer-state { background:#dcfce7; color:#15803d; }
+  .btimer-btn { appearance:none; border:1px solid #cbd5e1; background:#ffffff; color:#1e242b; border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer; line-height:1.35; }
+  .btimer-btn:hover:not(:disabled) { border-color:#1d4ed8; color:#1d4ed8; }
+  .btimer-btn.btimer-primary { background:#1d4ed8; border-color:#1d4ed8; color:#ffffff; }
+  .btimer-btn.btimer-pause { background:#b8860b; border-color:#b8860b; color:#ffffff; }
+  .btimer-btn:disabled { opacity:0.5; cursor:default; }
+</style>
 </head>
 <body>
 
@@ -1696,6 +1714,143 @@
   </footer>
 
 <script>
+
+// --- REUSABLE PERSISTENT COUNTDOWN TIMERS (JEE & AMU EEE STUDY BLOCKS, TOPICS & REVISIONS) ---
+// Quizzes & Mock Exams are intentionally excluded; their own timers remain untouched.
+(function () {
+  const STORE_KEY = "ilm_grid_prep_study_timers_v1";
+  let tickId = null;
+
+  function loadAll() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveAll(obj) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function fmtDur(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const hh = Math.floor(s / 3600);
+    const mm = Math.floor((s % 3600) / 60);
+    const ss = s % 60;
+    if (hh > 0) return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+    return `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+  }
+  function fullKey(timerId) {
+    return `${currentClassId || "global"}::${timerId}`;
+  }
+  function getLiveState(key, totalSec) {
+    const all = loadAll();
+    const tSec = Math.max(60, Math.floor(Number(totalSec) || 60));
+    let st = all[key];
+    if (!st || typeof st !== "object") {
+      return { key, total: tSec, remaining: tSec, running: false, endAt: null, done: false };
+    }
+    const baseTotal = Math.max(60, Math.floor(Number(st.total) || tSec));
+    if (st.running && st.endAt) {
+      const rem = Math.max(0, Math.round((Number(st.endAt) - Date.now()) / 1000));
+      if (rem <= 0) {
+        st = { total: baseTotal, remaining: 0, running: false, endAt: null, done: true };
+        all[key] = st; saveAll(all);
+        return { key, ...st };
+      }
+      return { key, total: baseTotal, remaining: rem, running: true, endAt: Number(st.endAt), done: false };
+    }
+    const rem = Math.max(0, Math.min(baseTotal, Math.floor(Number(st.remaining ?? baseTotal))));
+    return { key, total: baseTotal, remaining: rem, running: false, endAt: null, done: Boolean(st.done || rem === 0) };
+  }
+  function statusMeta(st) {
+    if (st.done || st.remaining === 0) return { cls: "btimer-done", state: "Done ✓", action: "Done", btnCls: "btimer-btn", disabled: true };
+    if (st.running) return { cls: "btimer-running", state: "Running", action: "Pause", btnCls: "btimer-btn btimer-pause", disabled: false };
+    if (st.remaining < st.total) return { cls: "btimer-paused", state: "Paused", action: "Resume", btnCls: "btimer-btn btimer-primary", disabled: false };
+    return { cls: "btimer-idle", state: "Ready", action: "Start", btnCls: "btimer-btn btimer-primary", disabled: false };
+  }
+  function syncNode(el) {
+    if (!el) return;
+    const key = el.dataset.btimerKey;
+    const totalSec = Number(el.dataset.btimerTotal) || 60;
+    const st = getLiveState(key, totalSec);
+    const meta = statusMeta(st);
+    el.className = `btimer-bar ${meta.cls}`;
+    const disp = el.querySelector("[data-btimer-disp]");
+    const stEl = el.querySelector("[data-btimer-state]");
+    const togBtn = el.querySelector("[data-btimer-toggle]");
+    if (disp) disp.textContent = fmtDur(st.remaining);
+    if (stEl) stEl.textContent = meta.state;
+    if (togBtn) {
+      togBtn.textContent = meta.action;
+      togBtn.className = meta.btnCls;
+      togBtn.disabled = meta.disabled;
+    }
+  }
+  function ensureTicker() {
+    if (tickId) return;
+    tickId = setInterval(() => {
+      const nodes = document.querySelectorAll(".btimer-bar.btimer-running[data-btimer-key]");
+      if (!nodes.length) {
+        const all = loadAll();
+        if (!Object.values(all).some(x => x && x.running)) {
+          clearInterval(tickId); tickId = null;
+        }
+        return;
+      }
+      nodes.forEach(syncNode);
+    }, 1000);
+  }
+  function toggle(key, totalSec) {
+    const all = loadAll();
+    const st = getLiveState(key, totalSec);
+    if (st.done || st.remaining <= 0) return;
+    if (st.running) {
+      all[key] = { total: st.total, remaining: st.remaining, running: false, endAt: null, done: false };
+    } else {
+      all[key] = { total: st.total, remaining: st.remaining, running: true, endAt: Date.now() + st.remaining * 1000, done: false };
+      ensureTicker();
+    }
+    saveAll(all);
+    document.querySelectorAll(`[data-btimer-key="${CSS.escape ? CSS.escape(key) : key}"]`).forEach(syncNode);
+  }
+  function reset(key, totalSec) {
+    const all = loadAll();
+    const tSec = Math.max(60, Math.floor(Number(totalSec) || 60));
+    all[key] = { total: tSec, remaining: tSec, running: false, endAt: null, done: false };
+    saveAll(all);
+    document.querySelectorAll(`[data-btimer-key="${CSS.escape ? CSS.escape(key) : key}"]`).forEach(syncNode);
+  }
+  function renderHtml(timerId, durationMins, labelOpt = "", idAttr = "") {
+    const totalSec = Math.max(60, Math.round((Number(durationMins) || 15) * 60));
+    const key = fullKey(timerId);
+    const st = getLiveState(key, totalSec);
+    if (st.running) ensureTicker();
+    const meta = statusMeta(st);
+    const safeId = idAttr ? ` id="${escHtml(idAttr)}"` : "";
+    return `<span class="btimer-bar ${meta.cls}" data-btimer-key="${escHtml(key)}" data-btimer-total="${totalSec}">` +
+      `${labelOpt ? `<span style="font-size:10.5px;font-weight:700;color:var(--ink-2);">${escHtml(labelOpt)}</span>` : ""}` +
+      `<span class="btimer-disp" data-btimer-disp${safeId}>${fmtDur(st.remaining)}</span>` +
+      `<span class="btimer-state" data-btimer-state>${escHtml(meta.state)}</span>` +
+      `<button type="button" class="${meta.btnCls}" data-btimer-toggle${meta.disabled ? " disabled" : ""}>${escHtml(meta.action)}</button>` +
+      `<button type="button" class="btimer-btn" data-btimer-reset>Reset</button>` +
+    `</span>`;
+  }
+
+  document.addEventListener("click", (e) => {
+    const tog = e.target.closest("[data-btimer-toggle]");
+    if (tog) {
+      e.preventDefault(); e.stopPropagation();
+      const bar = tog.closest("[data-btimer-key]");
+      if (bar) toggle(bar.dataset.btimerKey, Number(bar.dataset.btimerTotal) || 60);
+      return;
+    }
+    const rst = e.target.closest("[data-btimer-reset]");
+    if (rst) {
+      e.preventDefault(); e.stopPropagation();
+      const bar = rst.closest("[data-btimer-key]");
+      if (bar) reset(bar.dataset.btimerKey, Number(bar.dataset.btimerTotal) || 60);
+    }
+  }, true);
+
+  window.ILM_BLOCK_TIMERS = { renderHtml, toggle, reset, getLiveState, fmtDur, syncAll: () => document.querySelectorAll("[data-btimer-key]").forEach(syncNode) };
+})();
+
 window.__AMP_CLASS_DATA__ = window.__AMP_CLASS_DATA__ || {};
 const LETTERS = ["A", "B", "C", "D"];
 const NAMAZ_PRAYERS = [
@@ -4142,10 +4297,14 @@ function renderGtseScheduleGrid(grid, filtered) {
           const cArr = customWins && Array.isArray(customWins[sl.key]) && customWins[sl.key].length ? customWins[sl.key].join(" · ") : "";
           const shownLabel = cArr || sl.label;
           const shownWin = cArr ? "Custom post-prayer block" : (sl.window || "");
+          const blockMinsMap = { fajr: 240, zuhr: 120, asr: 105, maghrib: Number(d.revisionMins) || 90 };
+          const bTimerHtml = (isPostPrayerTrack && sl.key !== "isha" && window.ILM_BLOCK_TIMERS && blockMinsMap[sl.key])
+            ? `<div style="margin-top:3px;">${window.ILM_BLOCK_TIMERS.renderHtml(`day${d.day}_slot_${sl.key}`, blockMinsMap[sl.key], sl.key === "maghrib" ? "Rev" : "Block")}</div>`
+            : "";
           return `
             <label class="slot-row" title="Starts after completing the prayer (not at instant Adhan)">
               <input type="checkbox" data-gtse-slot="${sk}" ${state.slotsChecked[sk] ? "checked" : ""} class="slot-cb" />
-              <div><span class="${jeeSlotCls[sl.key] || "c-blue"}">${escHtml(shownLabel)}${shownWin ? ` (${escHtml(shownWin)})` : ""}:</span> <span>${escHtml(sl.text || "")}</span></div>
+              <div style="flex:1;min-width:0;"><span class="${jeeSlotCls[sl.key] || "c-blue"}">${escHtml(shownLabel)}${shownWin ? ` (${escHtml(shownWin)})` : ""}:</span> <span>${escHtml(sl.text || "")}</span>${bTimerHtml}</div>
             </label>`;
         }).join("")}
         ${isPostPrayerTrack ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan). Optional internal breakfast/exercise break &amp; ${escHtml(d.breakBufferMins || "5–10")} min pauses supported.</div>` : (d.pauseFriendly ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Pause/resume friendly — brief ${escHtml(d.breakBufferMins || "5–10")} min household breaks won't break progress or timers.</div>` : "")}`
@@ -5775,10 +5934,11 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
           <article class="jee-topic-card" data-jee-topic-code="${escHtml(t.code)}" style="padding:12px 0;border-top:2px solid var(--gold-bd, #e5d5a7);">
             <div class="jee-tp-step-head row-between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <h4 style="margin:0;font-size:15.5px;font-weight:800;color:var(--ink);flex:1 1 220px;">Topic ${escHtml(t.code)}: ${renderGtseMathHtml(t.title || "")}</h4>
-              <div class="row" style="gap:5px;flex-wrap:wrap;">
+              <div class="row" style="gap:5px;flex-wrap:wrap;align-items:center;">
                 <span class="badge b-blue" data-jee-ts="${escHtml(t.code)}">⏱ ${escHtml(t.startTime)} – ${escHtml(t.endTime)}</span>
                 <span class="badge b-amber">${Number(t.durationMins) || 18} min</span>
                 ${t.slotLabel ? `<span class="badge b-slate">${escHtml(t.slotLabel)}</span>` : ""}
+                ${window.ILM_BLOCK_TIMERS ? window.ILM_BLOCK_TIMERS.renderHtml(`topic_${unit.id}_${t.code}`, Number(t.durationMins) || 18, "Topic") : ""}
               </div>
             </div>
 
@@ -6518,7 +6678,7 @@ function renderGtseRevisionSheetHtml(d) {
         <div class="syl-body gtse-math">
           ${renderJeeUnitSummaryCardHtml(ch)}
           <details class="jee-cp-toggle" style="margin-top:6px;">
-            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (${escHtml(cpPoolLabel)} · tap to toggle)</summary>
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;"><span>Expand Checkpoint / Deep Mind (${escHtml(cpPoolLabel)} · tap to toggle)</span>${window.ILM_BLOCK_TIMERS ? window.ILM_BLOCK_TIMERS.renderHtml(`rev_cp_d${rEnd}_${ch.id}`, Math.max(10, Math.round(cpMinsC / Math.max(1, curUnits.length))), "CP") : ""}</summary>
             ${renderJeeDeepUnitRevisionHtml(ch)}
           </details>
         </div>
@@ -6589,7 +6749,7 @@ function renderGtseRevisionSheetHtml(d) {
         <div class="syl-body gtse-math">
           ${renderJeeUnitSummaryCardHtml(ch)}
           <details class="jee-cp-toggle" style="margin-top:6px;">
-            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (~${cpM}m total pool · tap to toggle)</summary>
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;"><span>Expand Checkpoint / Deep Mind (~${cpM}m total pool · tap to toggle)</span>${window.ILM_BLOCK_TIMERS ? window.ILM_BLOCK_TIMERS.renderHtml(`rev_cp_d${d.day}_${ch.id}`, Math.max(10, Math.round(cpM / Math.max(1, dayChaps.length))), "CP") : ""}</summary>
             ${renderJeeDeepUnitRevisionHtml(ch)}
           </details>
         </div>
@@ -7478,6 +7638,9 @@ function renderRevisionTab() {
   }
 
   const buildTimerBar = (dayNum, mins) => {
+    if ((currentClassId === "jee_main" || currentClassId === "amu_eee") && window.ILM_BLOCK_TIMERS) {
+      return window.ILM_BLOCK_TIMERS.renderHtml(`rev_d${dayNum}`, mins, "Revision", `rev-timer-${dayNum}`);
+    }
     const isAct = activeRevTimer.day === dayNum && activeRevTimer.running;
     const isPaused = activeRevTimer.day === dayNum && !activeRevTimer.running && activeRevTimer.remaining > 0 && activeRevTimer.remaining < activeRevTimer.total;
     const disp = activeRevTimer.day === dayNum ? formatTime(activeRevTimer.remaining) : formatTime(mins * 60);
