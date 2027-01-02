@@ -4202,7 +4202,7 @@ function renderGtseScheduleGrid(grid, filtered) {
     const revMinsCard = getRecommendedRevisionMins(d);
     const isCumRevCard = Boolean(d.isCumulativeRev && Array.isArray(d.cumRevRange) && d.cumRevRange.length === 2);
     const revBtnLabel = isCumRevCard
-      ? `Start Revision (D${d.cumRevRange[0]}–${d.cumRevRange[1]} · ${revMinsCard}m)`
+      ? `Start Revision (D${d.day} + D${d.cumRevRange[0]}–${d.cumRevRange[1]} · ${revMinsCard}m)`
       : `Start Revision (${revMinsCard}m)`;
     const footerHtml = isExamDay
       ? `<div class="row-between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--emerald-bd);flex-wrap:wrap;gap:6px;">
@@ -5790,7 +5790,7 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
           </article>`;
       }).join("")}
       <div style="font-size:12px;color:var(--muted);padding:8px 10px;border:1px dashed var(--border);border-radius:8px;background:var(--surface-2);">
-        Unit-End <strong>${ueCnt}-Q Bank</strong> (${Math.round(ueCnt/2)} PYQs + ${Math.round(ueCnt/2)} Practice) is kept intact, tagged &amp; searchable inside the <strong>Quizzes → Unit-End Question Bank</strong> drawer (not stacked here).
+        Unit-End <strong>${ueCnt}-Q Non-Overlapping Bank</strong> is kept intact, tagged &amp; searchable inside the <strong>Quizzes → Unit-End Question Bank</strong> drawer (not stacked here).
       </div>
     </div>`;
 }
@@ -6459,44 +6459,74 @@ function renderGtseRevisionSheetHtml(d) {
   if (revObj && revObj.isCumulative && Array.isArray(revObj.cumulativeRange) && revObj.cumulativeRange.length === 2) {
     const [rStart, rEnd] = revObj.cumulativeRange;
     const totalMins = getRecommendedRevisionMins(d);
-    const sumMinsC = Number(d.revSummaryMins) || Math.round(totalMins * 0.56);
-    const cpMinsC = Number(d.revCheckpointMins) || (totalMins - sumMinsC);
+    const sumMinsC = Number(revObj.revSummaryMins || d.revSummaryMins) || Math.round(totalMins * 0.56);
+    const cpMinsC = Number(revObj.revCheckpointMins || d.revCheckpointMins) || (totalMins - sumMinsC);
+    const baseDayMins = Number(revObj.baseDayMins || d.baseDayMins) || 90;
+    const baseSumM = Number(revObj.baseSummaryMins) || 50;
+    const baseCpM = Number(revObj.baseCheckpointMins) || 40;
+    const sweepMins = Number(revObj.cumulativeSweepMins || d.cumulativeSweepMins) || Math.max(30, totalMins - baseDayMins);
+    const sweepSumM = Number(revObj.cumulativeSweepSummaryMins || d.cumulativeSweepSummaryMins) || Math.round(sweepMins * 0.58);
+    const sweepCpM = Number(revObj.cumulativeSweepCheckpointMins || d.cumulativeSweepCheckpointMins) || (sweepMins - sweepSumM);
+    const totalHrsTxt = totalMins >= 60 ? `${(totalMins / 60).toFixed(totalMins % 60 === 0 ? 0 : 1)} hrs` : `${totalMins} min`;
     const schDays = (APP_DATA && APP_DATA.schedule || []).filter(s => Number(s.day) >= rStart && Number(s.day) <= rEnd);
     const totalUnits = schDays.reduce((acc, s) => acc + ((s.modules || []).length), 0);
+    const curDayObj = schDays.find(s => Number(s.day) === Number(rEnd)) || d;
+    const curUnits = (curDayObj.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+    const priorDays = schDays.filter(s => Number(s.day) < Number(rEnd));
+    const priorUnits = priorDays.reduce((acc, s) => acc + ((s.modules || []).length), 0);
+
+    const renderUnitInline = (ch, defaultOpen = false, cpPoolLabel = "") => (isJeeRev && ch.isPerTopicJee) ? `
+      <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" style="margin-bottom:8px;" ${defaultOpen ? "open" : ""}>
+        <summary><span style="flex:1;min-width:0;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-blue">Summary + ${(ch.topics||[]).length} Topics</span></summary>
+        <div class="syl-body gtse-math">
+          ${renderJeeUnitSummaryCardHtml(ch)}
+          <details class="jee-cp-toggle" style="margin-top:6px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (${escHtml(cpPoolLabel)} · tap to toggle)</summary>
+            ${renderJeeDeepUnitRevisionHtml(ch)}
+          </details>
+        </div>
+      </details>` : `
+      <div style="padding:6px 0;border-bottom:1px dashed var(--border);">
+        <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
+        ${(Array.isArray(ch.theoryPoints) && ch.theoryPoints.length) ? `<ul class="lesson-list" style="margin:4px 0 0;">${ch.theoryPoints.slice(0, 5).map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul>` : ""}
+      </div>`;
+
     return `
       <div class="syl-section-block" data-cum-rev-bundle="${rStart}-${rEnd}" style="margin-bottom:8px;">
-        <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <strong style="color:var(--primary);font-size:14px;">Cumulative Unit Summaries &amp; Deep Revision · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
-          <span class="badge b-amber">After Maghrib · ${totalMins} min (~${sumMinsC}m Summary + ~${cpMinsC}m Checkpoint)</span>
+        <div class="jee-rev-split" style="padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2);margin-bottom:10px;">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:3px;">
+            <strong style="color:var(--ink);font-size:13.5px;">Inline Combined Bundle: Day ${rEnd} + Cumulative Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
+            <span class="badge b-amber">After Maghrib · ${totalMins} min (${totalHrsTxt})</span>
+          </div>
+          <div>Combined Budget: ~<strong>${sumMinsC} min</strong> Unit Summaries + ~<strong>${cpMinsC} min</strong> Expandable Deep Mind Checkpoints (everything inline — no external jumps). After Isha 75-Q Quiz + Analysis stays scheduled next.</div>
         </div>
-        ${schDays.map(sd => {
-          const dUnits = (sd.modules || []).map(id => sylMap.get(id)).filter(Boolean);
-          const dayMin = Math.max(8, Math.round((totalMins * dUnits.length) / Math.max(1, totalUnits)));
-          return `
-            <details class="syl-acc" style="margin-bottom:6px;" ${Number(sd.day) === Number(rEnd) ? "open" : ""}>
-              <summary>
-                <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Unit Summaries</span>
-                <span class="badge b-slate">${dayMin} min</span>
-              </summary>
-              <div class="syl-body gtse-math">
-                ${dUnits.map(ch => (isJeeRev && ch.isPerTopicJee) ? `
-                  <details class="syl-acc" style="margin-bottom:6px;" ${Number(sd.day) === Number(rEnd) ? "open" : ""}>
-                    <summary><span style="flex:1;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-blue">Summary + ${(ch.topics||[]).length} Topics</span></summary>
-                    <div class="syl-body">
-                      ${renderJeeUnitSummaryCardHtml(ch)}
-                      <details class="jee-cp-toggle" style="margin-top:6px;">
-                        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (~${cpMinsC}m pool · tap to toggle)</summary>
-                        ${renderJeeDeepUnitRevisionHtml(ch)}
-                      </details>
-                    </div>
-                  </details>` : `
-                  <div style="padding:6px 0;border-bottom:1px dashed var(--border);">
-                    <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
-                    ${(Array.isArray(ch.theoryPoints) && ch.theoryPoints.length) ? `<ul class="lesson-list" style="margin:4px 0 0;">${ch.theoryPoints.slice(0, 5).map(p => `<li class="math-font" style="font-size:12.5px;">${renderGtseMathHtml(p)}</li>`).join("")}</ul>` : ""}
-                  </div>`).join("")}
-              </div>
-            </details>`;
-        }).join("")}
+
+        <section data-rev-part="current-day-${rEnd}" style="padding:8px 0 10px;border-bottom:2px solid var(--gold-bd, #e5d5a7);margin-bottom:12px;">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <strong style="color:var(--primary);font-size:14px;">• Part 1: Day ${rEnd} Revision (${escHtml(curDayObj.label || d.label)} · ${curUnits.length} Units)</strong>
+            <span class="badge b-blue">${baseDayMins} min (~${baseSumM}m Summary + ~${baseCpM}m Checkpoint)</span>
+          </div>
+          ${curUnits.map(ch => renderUnitInline(ch, true, `~${baseCpM}m Day ${rEnd} pool`)).join("")}
+        </section>
+
+        <section data-rev-part="cumulative-span-${rStart}-${rEnd}">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <strong style="color:var(--primary);font-size:14px;">• Part 2: Cumulative Days ${rStart}–${rEnd} Sweep (Prior Days ${rStart}–${rEnd - 1} · ${priorUnits} Units)</strong>
+            <span class="badge b-amber">+${sweepMins} min (~${sweepSumM}m Summary + ~${sweepCpM}m Checkpoint)</span>
+          </div>
+          ${priorDays.map(sd => {
+            const dUnits = (sd.modules || []).map(id => sylMap.get(id)).filter(Boolean);
+            const dayMin = Math.max(8, Math.round((sweepMins * dUnits.length) / Math.max(1, priorUnits)));
+            return `
+              <details class="syl-acc" data-cum-day="${sd.day}" data-cum-cplbl="~${sweepCpM}m cumulative pool" style="margin-bottom:6px;">
+                <summary>
+                  <span style="min-width:0;flex:1;"><strong>Day ${sd.day} (${escHtml(sd.label)})</strong> · ${dUnits.length} Unit Summaries (inline)</span>
+                  <span class="badge b-slate">${dayMin} min</span>
+                </summary>
+                <div class="syl-body gtse-math" data-cum-day-host="${sd.day}"></div>
+              </details>`;
+          }).join("")}
+        </section>
       </div>`;
   }
   const dayChaps = (d.modules || []).map(id => sylMap.get(id)).filter(Boolean);
@@ -7565,7 +7595,40 @@ function renderRevisionTab() {
   listEl.querySelectorAll("[data-rev-cp]").forEach(cb => cb.addEventListener("change", () => {
     state.revisionsDone[cb.dataset.revCp] = cb.checked; saveState();
   }));
+  const bindCumDayLazy = (scope) => {
+    if (!scope) return;
+    scope.querySelectorAll("details[data-cum-day]").forEach(cd => {
+      if (cd.dataset.cumWired === "1") return;
+      cd.dataset.cumWired = "1";
+      cd.addEventListener("toggle", () => {
+        if (!cd.open) return;
+        const cHost = cd.querySelector("[data-cum-day-host]");
+        if (!cHost || cHost.dataset.loaded === "1") return;
+        const cDayNum = Number(cd.dataset.cumDay);
+        const cSch = (APP_DATA.schedule || []).find(s => Number(s.day) === cDayNum);
+        const sylM = new Map((APP_DATA.syllabus || []).map(ch => [ch.id, ch]));
+        const cUnits = ((cSch && cSch.modules) || []).map(id => sylM.get(id)).filter(Boolean);
+        const cpLbl = cd.dataset.cumCplbl || "cumulative pool";
+        cHost.innerHTML = cUnits.map(ch => (currentClassId === "jee_main" && ch.isPerTopicJee) ? `
+          <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" style="margin-bottom:8px;" open>
+            <summary><span style="flex:1;min-width:0;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-blue">Summary + ${(ch.topics||[]).length} Topics</span></summary>
+            <div class="syl-body gtse-math">
+              ${renderJeeUnitSummaryCardHtml(ch)}
+              <details class="jee-cp-toggle" style="margin-top:6px;">
+                <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (${escHtml(cpLbl)} · tap to toggle)</summary>
+                ${renderJeeDeepUnitRevisionHtml(ch)}
+              </details>
+            </div>
+          </details>` : `
+          <div style="padding:6px 0;border-bottom:1px dashed var(--border);">
+            <strong><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span>${escHtml(ch.title)}</strong>
+          </div>`).join("");
+        cHost.dataset.loaded = "1";
+      });
+    });
+  };
   if (currentClassId === "jee_main") {
+    bindCumDayLazy(listEl);
     listEl.querySelectorAll("details[id^='rev-day-']").forEach(det => det.addEventListener("toggle", () => {
       if (!det.open) return;
       const dn = Number(det.id.replace("rev-day-", ""));
@@ -7574,6 +7637,7 @@ function renderRevisionTab() {
         const dObj = (APP_DATA.schedule || []).find(x => Number(x.day) === dn);
         if (dObj) {
           host.innerHTML = renderGtseRevisionSheetHtml(dObj);
+          bindCumDayLazy(host);
           host.querySelectorAll("[data-rev-cp]").forEach(cb => cb.addEventListener("change", () => {
             state.revisionsDone[cb.dataset.revCp] = cb.checked; saveState();
           }));
