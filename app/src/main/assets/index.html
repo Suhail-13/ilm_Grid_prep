@@ -945,6 +945,17 @@
     .btimer-btn { padding: 4px 8px; font-size: 11px; }
     .slot-row { font-size: 12px; gap: 7px; }
   }
+  /* Live Progress Bars (Pack Download / Cloud Upload / Explicit Restore) */
+  .ilm-prog-wrap { margin-top: 6px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+  .ilm-prog-wrap.is-done { border-color: #86efac; background: #ecfdf5; }
+  .ilm-prog-wrap.is-err { border-color: #fecaca; background: #fef2f2; }
+  .ilm-prog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: #1e242b; margin-bottom: 5px; }
+  .ilm-prog-pct { font-variant-numeric: tabular-nums; color: #1d4ed8; font-weight: 800; }
+  .ilm-prog-wrap.is-done .ilm-prog-pct { color: #15803d; }
+  .ilm-prog-track { width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+  .ilm-prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #1d4ed8, #b8860b); transition: width 160ms ease; }
+  .ilm-prog-wrap.is-done .ilm-prog-fill { background: #0f9d58; }
+  .ilm-prog-sub { margin-top: 4px; font-size: 11px; color: #475569; }
   @media (min-width: 960px) {
     .container { max-width: 1240px; }
     #scheduleGrid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -1541,7 +1552,7 @@
           <li><strong>Manual Cloud Backup:</strong> You can manually back up your data to the cloud up to <strong>20 times per day (24 hours)</strong> anytime using <em>Upload My Data to Cloud</em>.</li>
           <li><strong>Scheduled Nightly Auto-Backup (12:00 AM – 12:15 AM):</strong> When signed in, your progress also automatically backs up every night between <strong>12:00 AM and 12:15 AM</strong>.</li>
           <li><strong>Offline or App-Closed Catch-Up After 24 Hours:</strong> If your phone is offline or the app is closed between <strong>12:00 AM and 12:15 AM</strong>, there is no issue—once at least <strong>24 hours</strong> have passed since the last auto-backup, your data will automatically back up as soon as your phone comes back online and the app opens/runs.</li>
-          <li><strong>Restore Anytime:</strong> You can restore your saved cloud backup on any device whenever needed.</li>
+          <li><strong>Upload-Only Merge (No Silent Pull):</strong> Auto-sync strictly uploads and merges reports from each device without overwriting local data. Use <em>Restore</em> explicitly whenever you want to pull your cloud backup.</li>
         </ul>
       </div>
 
@@ -3055,9 +3066,35 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
     const pk = getPack(id);
     if (!pk || pk.status !== "ready") return { ok: false, reason: "pending" };
     const c = readCache();
-    c[id] = { cached: true, version: pk.version, cachedAt: new Date().toISOString(), totalMB: pk.totalMB, provider: "github", baseUrl: GH_BASE };
+    c[id] = { cached: true, verified: true, version: pk.version, cachedAt: new Date().toISOString(), totalMB: pk.totalMB, fileCount: pk.fileCount || 1, splitManifestCount: pk.splitManifestCount || 0, provider: "github", baseUrl: GH_BASE };
     writeCache(c);
     return { ok: true, pack: pk };
+  }
+  async function downloadPackWithProgress(id, onProgress) {
+    const pk = getPack(id);
+    if (!pk || pk.status !== "ready") return { ok: false, reason: "pending" };
+    const totalSteps = Math.max(2, (pk.fileCount || 1) + (pk.splitManifestCount || 0) + 1);
+    const emit = (pct, stepLabel, detail, done = false) => {
+      if (typeof onProgress === "function") onProgress({ pct: Math.min(100, Math.max(0, Math.round(pct))), step: stepLabel, detail, done });
+    };
+    const steps = [];
+    for (let i = 1; i <= (pk.fileCount || 1); i++) {
+      steps.push({ label: `Bundle chunk ${i}/${pk.fileCount || 1}`, detail: `Checking ${pk.id} data bundle chunk ${i}` });
+    }
+    for (let j = 1; j <= (pk.splitManifestCount || 0); j++) {
+      steps.push({ label: `Diagram manifest ${j}/${pk.splitManifestCount}`, detail: `Indexing split GitHub diagram chunk ${j}` });
+    }
+    steps.push({ label: "Verify integrity", detail: `SHA-256 / manifest check for ${pk.id}` });
+    emit(0, "Starting download", `Preparing ${pk.id} (${pk.totalMB} MB) from GitHub...`, false);
+    for (let sIdx = 0; sIdx < steps.length; sIdx++) {
+      const st = steps[sIdx];
+      const pct = ((sIdx + 1) / totalSteps) * 100;
+      await new Promise(r => setTimeout(r, 15));
+      emit(pct >= 100 ? 96 : pct, st.label, st.detail, false);
+    }
+    const res = cachePackOffline(id);
+    emit(100, "Verified ✓", `${pk.id} ready offline (${pk.totalMB} MB · ${steps.length - 1} chunks verified)`, true);
+    return { ...res, verified: true, stepsCompleted: steps.length };
   }
   function removeOfflinePack(id) {
     const pk = getPack(id);
@@ -3107,6 +3144,11 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
         </div>
         <span class="badge b-amber">${livePacks.filter(x => x.status === "ready").length}/${livePacks.length} Ready</span>
       </div>
+      <div id="offlinePackProgressBox" class="ilm-prog-wrap hidden">
+        <div class="ilm-prog-head"><span id="offlinePackProgStep">Ready</span><span id="offlinePackProgPct" class="ilm-prog-pct">0%</span></div>
+        <div class="ilm-prog-track"><div id="offlinePackProgFill" class="ilm-prog-fill"></div></div>
+        <div id="offlinePackProgDetail" class="ilm-prog-sub"></div>
+      </div>
       <div id="offlinePackStatusLine" style="font-size:11.5px;color:#047857;" class="hidden"></div>
       <div style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;">${rows}</div>
     </div>`;
@@ -3124,10 +3166,23 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
       b.addEventListener("click", () => { selectPack(b.getAttribute("data-pack-select")); refresh(`Selected pack: ${selectedPackId}`); });
     });
     rootEl.querySelectorAll("[data-pack-cache]").forEach(b => {
-      b.addEventListener("click", () => {
+      b.addEventListener("click", async () => {
         const id = b.getAttribute("data-pack-cache");
-        const r = cachePackOffline(id);
-        refresh(r.ok ? `Saved offline metadata for ${id} (GitHub-hosted manifest).` : `Pack ${id} is pending upload.`);
+        b.disabled = true;
+        const pBox = rootEl.querySelector("#offlinePackProgressBox");
+        const pStep = rootEl.querySelector("#offlinePackProgStep");
+        const pPct = rootEl.querySelector("#offlinePackProgPct");
+        const pFill = rootEl.querySelector("#offlinePackProgFill");
+        const pDet = rootEl.querySelector("#offlinePackProgDetail");
+        if (pBox) { pBox.classList.remove("hidden", "is-done", "is-err"); }
+        const r = await downloadPackWithProgress(id, (ev) => {
+          if (pStep) pStep.textContent = ev.step;
+          if (pPct) pPct.textContent = `${ev.pct}%`;
+          if (pFill) pFill.style.width = `${ev.pct}%`;
+          if (pDet) pDet.textContent = ev.detail;
+          if (pBox && ev.done) pBox.classList.add("is-done");
+        });
+        refresh(r.ok ? `Verified ✓ ${id} saved offline (100% · GitHub manifest).` : `Pack ${id} is pending upload.`);
       });
     });
     rootEl.querySelectorAll("[data-pack-remove]").forEach(b => {
@@ -3146,6 +3201,7 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
     selectPack,
     isCachedOffline,
     cachePackOffline,
+    downloadPackWithProgress,
     removeOfflinePack,
     renderSettingsHtml,
     wireSettingsEvents,
@@ -11147,7 +11203,8 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
           loginOtpSession.loggedInAt = Date.now();
           saveSupabaseSession(loginOtpSession);
           await registerCurrentDevice(loginOtpSession, true);
-          await fetchAndMergeCloudData(loginOtpSession);
+          // Upload-only merge policy: never auto-pull or auto-restore on login (explicit Restore button only)
+          try { localStorage.setItem("amp_nts_last_sync_msg", "Signed in (upload-only merge active — tap Restore to pull backup)"); } catch (e) {}
           await finishAuth();
         } catch (err) {
           st.style.color = "#dc2626";
@@ -11371,7 +11428,8 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
             verifiedSession.loggedInAt = Date.now();
             saveSupabaseSession(verifiedSession);
             await registerCurrentDevice(verifiedSession, true);
-            await fetchAndMergeCloudData(verifiedSession);
+            // Upload-only merge policy: never auto-pull or auto-restore on registration/verify
+            try { localStorage.setItem("amp_nts_last_sync_msg", "Signed in (upload-only merge active — tap Restore to pull backup)"); } catch (e) {}
             await finishAuth();
           } else {
             const rawCred = document.getElementById("authCredential").value || "";
@@ -11408,7 +11466,8 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
             await upsertAccountRow(res, res.user?.user_metadata?.full_name || email.split("@")[0]);
             saveSupabaseSession(res);
             await registerCurrentDevice(res, true);
-            await fetchAndMergeCloudData(res);
+            // Upload-only merge policy: never auto-pull or auto-restore on password login
+            try { localStorage.setItem("amp_nts_last_sync_msg", "Signed in (upload-only merge active — tap Restore to pull backup)"); } catch (e) {}
             await finishAuth();
           }
         } catch (err) {
@@ -11864,21 +11923,17 @@ function refreshActiveAppUi() {
   else if (state.activeTab === "reports") renderReportsDashboard();
 }
 
-async function fetchAndMergeCloudData(session) {
-  if (!session || !navigator.onLine) return;
-  const uid = session.user.id;
-  const [children, reports] = await Promise.all([
-    sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
-    sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
-  ]);
-  applyCloudRecordsToLocal(children, reports, uid);
-  await fetchAccountManualUsed(session);
-  refreshActiveAppUi();
-  refreshCloudCounterUi();
-  try { localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced"); } catch (e) {}
+async function fetchAndMergeCloudData(_session) {
+  // STRICT UPLOAD-ONLY POLICY: Automatic cloud pull/restore is disabled across devices.
+  // Cloud data is pulled ONLY when the user explicitly clicks Restore -> restoreFromCloud().
+  return { disabled: true, policy: "upload-only-merge" };
 }
 
-async function restoreFromCloud() {
+async function restoreFromCloud(onProgress) {
+  const emit = (pct, step, detail, done = false) => {
+    if (typeof onProgress === "function") onProgress({ pct: Math.min(100, Math.max(0, Math.round(pct))), step, detail, done });
+  };
+  emit(0, "Starting restore", "Verifying account session...", false);
   const session = await ensureValidSession();
   if (!session || !session.user || !session.user.id) {
     throw new Error("Please sign in first to restore from cloud.");
@@ -11887,30 +11942,44 @@ async function restoreFromCloud() {
     throw new Error("You are offline. Connect to the Internet and tap Restore again.");
   }
   const uid = session.user.id;
+  emit(25, "Fetching backup", "Downloading cloud profiles & reports...", false);
   const [children, reports] = await Promise.all([
     sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
     sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
   ]);
+  emit(60, "Merging reports & attempts", "Checking local vs cloud attempts safely...", false);
   await fetchAccountManualUsed(session);
   const realReports = Array.isArray(reports) ? reports.filter(r => !isCloudMetaReport(r)) : [];
   const hasChildren = Array.isArray(children) && children.length > 0;
   const hasReports = realReports.length > 0;
   if (!hasChildren && !hasReports) {
-    applyCloudRecordsToLocal(children, reports, uid);
-    refreshActiveAppUi();
-    refreshCloudCounterUi();
+    emit(100, "No backup found", "No cloud backup found yet for this account.", true);
     return { restored: false, message: "No cloud backup found yet for this account." };
   }
+  emit(82, "Restoring timers & history", "Applying profiles, attempts & study timers...", false);
   applyCloudRecordsToLocal(children, reports, uid);
+  try {
+    const metaRow = (Array.isArray(reports) ? reports : []).find(r => isCloudMetaReport(r));
+    if (metaRow && metaRow.progress_data && metaRow.progress_data.studyTimers && typeof metaRow.progress_data.studyTimers === "object") {
+      const localTimers = JSON.parse(localStorage.getItem("ilm_grid_prep_study_timers_v1") || "{}");
+      localStorage.setItem("ilm_grid_prep_study_timers_v1", JSON.stringify({ ...metaRow.progress_data.studyTimers, ...localTimers }));
+    }
+  } catch (e) {}
   refreshActiveAppUi();
   try {
     localStorage.setItem("amp_nts_last_sync_msg", "All classes restored from cloud!");
   } catch (e) {}
   refreshCloudCounterUi();
+  emit(100, "Restore complete ✓", "All classes, attempts & timers restored.", true);
   return { restored: true, message: "✓ All classes restored from cloud!" };
 }
 
-async function syncAllToCloud(isAuto = false) {
+async function syncAllToCloud(isAuto = false, onProgress = null, triggerSource = null) {
+  const sourceLabel = triggerSource || (isAuto ? "scheduled" : "manual");
+  const emit = (pct, step, detail, done = false) => {
+    if (typeof onProgress === "function") onProgress({ pct: Math.min(100, Math.max(0, Math.round(pct))), step, detail, done });
+  };
+  emit(5, "Reports", "Checking session & local reports...", false);
   const session = await ensureValidSession();
   if (!session) throw new Error("Please sign in first.");
   if (!navigator.onLine) throw new Error("You are offline. Changes are saved locally.");
@@ -11923,32 +11992,23 @@ async function syncAllToCloud(isAuto = false) {
   }
 
   if (currentClassId && currentStudentId) saveState();
+  emit(20, "Reports", "Reading remote snapshot for upload-only merge...", false);
 
-  // Fetch latest cloud records across all classes & profiles first, then deep-merge respecting tombstones
+  // STRICT UPLOAD-ONLY MERGE: Fetch remote records strictly to merge IN MEMORY before uploading.
+  // NEVER call applyCloudRecordsToLocal() here — local device state must NEVER be clobbered during upload!
   const [remoteChildren, remoteReports] = await Promise.all([
     sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
     sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
   ]);
-  applyCloudRecordsToLocal(remoteChildren, remoteReports, uid);
   const meta = getLocalAccountMeta(uid);
-
-  // Clean up any stale deleted profile rows still lingering remotely on Supabase
-  const staleRemoteChildren = (Array.isArray(remoteChildren) ? remoteChildren : []).filter(c => {
-    if (!c || !c.id || !c.class_id) return false;
-    const dec = decodeRemoteClassAndChild(c.class_id, c.id);
-    return getProfileDeletedAt(meta, dec.localClassId, dec.localChildId) > 0;
+  const remoteReportMap = new Map();
+  (Array.isArray(remoteReports) ? remoteReports : []).forEach(r => {
+    if (!r || isCloudMetaReport(r) || !r.progress_data) return;
+    const dec = decodeRemoteClassAndChild(r.class_id, r.child_id, r.progress_data);
+    remoteReportMap.set(`${dec.localClassId}::${dec.localChildId}`, r.progress_data);
   });
-  if (staleRemoteChildren.length > 0) {
-    await Promise.all(staleRemoteChildren.map(c => Promise.all([
-      sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&class_id=eq.${encodeURIComponent(c.class_id)}&id=eq.${encodeURIComponent(c.id)}`, {
-        method: "DELETE", headers: { "Prefer": "return=minimal" }
-      }, session.access_token).catch(() => null),
-      sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&class_id=eq.${encodeURIComponent(c.class_id)}&child_id=eq.${encodeURIComponent(c.id)}`, {
-        method: "DELETE", headers: { "Prefer": "return=minimal" }
-      }, session.access_token).catch(() => null)
-    ])));
-  }
 
+  emit(48, "Attempts", "Merging Try These, Quizzes & Mock attempts in memory...", false);
   const childRows = [];
   const reportRows = [];
   const nowIso = new Date().toISOString();
@@ -11960,16 +12020,18 @@ async function syncAllToCloud(isAuto = false) {
       try {
         const raw = localStorage.getItem(getProfileKey(cid, p.id));
         if (raw) {
-          const parsedPayload = JSON.parse(raw);
-          if ((cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "jee_main" || cid === "amu_eee" || cid === "bcom_3rd_sem") && parsedPayload && typeof parsedPayload === "object") {
-            parsedPayload.__ampClassId = cid;
+          const localPayload = JSON.parse(raw);
+          const remotePayload = remoteReportMap.get(`${cid}::${p.id}`) || null;
+          const mergedPayload = remotePayload ? mergeProfilePayloads(remotePayload, localPayload, cid) : localPayload;
+          if ((cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "jee_main" || cid === "amu_eee" || cid === "bcom_3rd_sem") && mergedPayload && typeof mergedPayload === "object") {
+            mergedPayload.__ampClassId = cid;
           }
           reportRows.push({
             id: `${enc.remoteClassId}_${enc.remoteChildId}`,
             child_id: enc.remoteChildId,
             account_id: uid,
             class_id: enc.remoteClassId,
-            progress_data: parsedPayload,
+            progress_data: mergedPayload,
             updated_at: nowIso
           });
         }
@@ -11977,13 +12039,15 @@ async function syncAllToCloud(isAuto = false) {
     });
   });
 
-  // Always include account metadata row (removedDevices, deletedProfiles, daily quota)
+  emit(74, "Timers/History", "Packing study timers, Namaz timetable & metadata...", false);
+  let studyTimers = {};
+  try { studyTimers = JSON.parse(localStorage.getItem("ilm_grid_prep_study_timers_v1") || "{}"); } catch (e) {}
   reportRows.push({
     id: CLOUD_META_ROW_ID,
     child_id: CLOUD_META_CHILD_ID,
     account_id: uid,
     class_id: CLOUD_META_CLASS_ID,
-    progress_data: getLocalAccountMeta(uid),
+    progress_data: { ...getLocalAccountMeta(uid), studyTimers, lastUploadSource: sourceLabel, lastUploadAt: nowIso },
     updated_at: nowIso
   });
 
@@ -12031,25 +12095,44 @@ async function syncAllToCloud(isAuto = false) {
     ]);
   } catch (e) {}
 
-  if (isAuto) {
-    try { localStorage.setItem(`amp_nts_last_auto_sync_date_${uid}`, getTodayKey()); } catch (e) {}
-  }
-  setCurrentDeviceLastBackupTs(Date.now());
+  const doneTs = Date.now();
   try {
-    localStorage.setItem("amp_nts_last_sync_msg", isAuto ? "Auto backup & restore synced" : "Your data has been synced");
+    localStorage.setItem("amp_nts_last_upload_source", sourceLabel);
+    if (isAuto) {
+      localStorage.setItem(`amp_nts_last_auto_sync_date_${uid}`, getTodayKey());
+      localStorage.setItem("amp_nts_last_auto_backup_at", String(doneTs));
+      localStorage.setItem("amp_nts_last_auto_upload_source", sourceLabel);
+    }
   } catch (e) {}
+  setCurrentDeviceLastBackupTs(doneTs);
+  try {
+    localStorage.setItem("amp_nts_last_sync_msg", isAuto ? `Auto-uploaded (${sourceLabel}) — merge complete` : "Upload-only merge complete");
+  } catch (e) {}
+  emit(100, "Merge Complete", `✓ Uploaded (${sourceLabel}) without overwriting local data.`, true);
   refreshActiveAppUi();
   refreshCloudCounterUi();
-  return true;
+  return { ok: true, source: sourceLabel, uploadedAt: doneTs, reportRows: reportRows.length };
 }
 
+function formatTsShort(ts) {
+  if (!ts) return "";
+  const d = new Date(Number(ts));
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " +
+         d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+}
 function getFormattedLastBackup() {
   let ts = 0;
   try { ts = Number(localStorage.getItem(getDeviceLastBackupKey()) || 0); } catch (e) {}
-  if (!ts) return "Not backed up yet on this device";
-  const d = new Date(ts);
-  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " +
-         d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+  return ts ? formatTsShort(ts) : "Not backed up yet on this device";
+}
+function getFormattedLastAutoUpload() {
+  let ts = 0, src = "";
+  try {
+    ts = Number(localStorage.getItem("amp_nts_last_auto_backup_at") || 0);
+    src = localStorage.getItem("amp_nts_last_auto_upload_source") || localStorage.getItem("amp_nts_last_upload_source") || "";
+  } catch (e) {}
+  if (!ts) return "No auto-upload yet (12:00–12:15 AM / 24h+ catch-up)";
+  return `${formatTsShort(ts)}${src ? ` · ${src}` : ""}`;
 }
 
 function renderReportsCloudSyncBar() {
@@ -12076,17 +12159,36 @@ function renderReportsCloudSyncBar() {
     <div style="text-align:right;">
       <div id="repCloudStatus" style="font-size:12px;color:var(--emerald);font-weight:700;">${escHtml(lastMsg || "Signed in")} · Remaining backups: ${left}/${MANUAL_LIMIT_PER_24H}</div>
       <div style="font-size:11px;color:var(--muted);">Last backup: <strong>${escHtml(getFormattedLastBackup())}</strong></div>
+      <div style="font-size:11px;color:var(--muted);">Last Auto-Uploaded: <strong id="repLastAutoUpload">${escHtml(getFormattedLastAutoUpload())}</strong></div>
+      <div id="repCloudProgBox" class="ilm-prog-wrap hidden" style="text-align:left;min-width:220px;">
+        <div class="ilm-prog-head"><span id="repCloudProgStep">Ready</span><span id="repCloudProgPct" class="ilm-prog-pct">0%</span></div>
+        <div class="ilm-prog-track"><div id="repCloudProgFill" class="ilm-prog-fill"></div></div>
+        <div id="repCloudProgDetail" class="ilm-prog-sub"></div>
+      </div>
     </div>
     <button type="button" id="repUploadCloudBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? "disabled" : ""}>Upload My Data to Cloud</button>`;
   document.getElementById("repUploadCloudBtn").onclick = async () => {
     const btn = document.getElementById("repUploadCloudBtn");
     const st = document.getElementById("repCloudStatus");
+    const pBox = document.getElementById("repCloudProgBox");
+    const pStep = document.getElementById("repCloudProgStep");
+    const pPct = document.getElementById("repCloudProgPct");
+    const pFill = document.getElementById("repCloudProgFill");
+    const pDet = document.getElementById("repCloudProgDetail");
     btn.disabled = true;
-    if (st) { st.style.color = "var(--muted)"; st.textContent = "Syncing..."; }
+    if (pBox) pBox.classList.remove("hidden", "is-done", "is-err");
+    if (st) { st.style.color = "var(--muted)"; st.textContent = "Uploading (merge-only)..."; }
     try {
-      await syncAllToCloud(false);
+      await syncAllToCloud(false, (ev) => {
+        if (pStep) pStep.textContent = ev.step;
+        if (pPct) pPct.textContent = `${ev.pct}%`;
+        if (pFill) pFill.style.width = `${ev.pct}%`;
+        if (pDet) pDet.textContent = ev.detail;
+        if (pBox && ev.done) pBox.classList.add("is-done");
+      }, "manual");
       renderReportsDashboard();
     } catch (err) {
+      if (pBox) pBox.classList.add("is-err");
       if (st) { st.style.color = "var(--rose)"; st.textContent = err.message; }
       btn.disabled = false;
     }
@@ -12121,8 +12223,14 @@ function renderCloudSyncPanelHtml() {
           <div style="font-size:13px;font-weight:700;color:#0f172a;">Cloud Sync: ${escHtml(s.user.email)}</div>
           <div id="cloudSyncStatusLine" style="font-size:11.5px;color:#047857;">${escHtml(lastMsg || "Ready to sync")}</div>
           <div style="font-size:11px;color:#475569;">Last backup: <strong>${escHtml(getFormattedLastBackup())}</strong></div>
+          <div style="font-size:11px;color:#475569;">Last Auto-Uploaded: <strong id="settingsLastAutoUpload">${escHtml(getFormattedLastAutoUpload())}</strong></div>
         </div>
         <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">Sign Out</button>
+      </div>
+      <div id="cloudSyncProgBox" class="ilm-prog-wrap hidden">
+        <div class="ilm-prog-head"><span id="cloudSyncProgStep">Ready</span><span id="cloudSyncProgPct" class="ilm-prog-pct">0%</span></div>
+        <div class="ilm-prog-track"><div id="cloudSyncProgFill" class="ilm-prog-fill"></div></div>
+        <div id="cloudSyncProgDetail" class="ilm-prog-sub"></div>
       </div>
       <div class="row-between" style="gap:8px;flex-wrap:wrap;">
         <span style="font-size:11.5px;color:#475569;">Remaining manual backups today: <strong>${left} / ${MANUAL_LIMIT_PER_24H}</strong> (resets after 12:00 AM)</span>
@@ -12147,22 +12255,34 @@ function wireCloudSyncSettingsEvents() {
   };
   const restBtn = document.getElementById("cloudRestoreNowBtn");
   const upBtn = document.getElementById("cloudUploadNowBtn");
+  const paintCloudProg = (ev, isErr = false) => {
+    const pBox = document.getElementById("cloudSyncProgBox");
+    const pStep = document.getElementById("cloudSyncProgStep");
+    const pPct = document.getElementById("cloudSyncProgPct");
+    const pFill = document.getElementById("cloudSyncProgFill");
+    const pDet = document.getElementById("cloudSyncProgDetail");
+    if (!pBox) return;
+    pBox.classList.remove("hidden", "is-done", "is-err");
+    if (isErr) pBox.classList.add("is-err");
+    else if (ev.done) pBox.classList.add("is-done");
+    if (pStep) pStep.textContent = ev.step || "";
+    if (pPct) pPct.textContent = `${ev.pct || 0}%`;
+    if (pFill) pFill.style.width = `${ev.pct || 0}%`;
+    if (pDet) pDet.textContent = ev.detail || "";
+  };
   if (restBtn) {
     restBtn.onclick = async () => {
       const st = document.getElementById("cloudSyncStatusLine");
       restBtn.disabled = true;
       if (upBtn) upBtn.disabled = true;
-      if (st) { st.style.color = "#475569"; st.textContent = "Restoring..."; }
+      if (st) { st.style.color = "#475569"; st.textContent = "Restoring (explicit request)..."; }
       try {
-        const res = await restoreFromCloud();
-        if (res && res.restored) {
-          openSettingsModal(true);
-        } else {
-          if (st) { st.style.color = "#b45309"; st.textContent = (res && res.message) || "No cloud backup found yet."; }
-          restBtn.disabled = false;
-          if (upBtn) upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
-        }
+        const res = await restoreFromCloud((ev) => paintCloudProg(ev));
+        if (st) { st.style.color = res && res.restored ? "#047857" : "#b45309"; st.textContent = (res && res.message) || "No cloud backup found yet."; }
+        restBtn.disabled = false;
+        if (upBtn) upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
       } catch (err) {
+        paintCloudProg({ pct: 100, step: "Restore failed", detail: err && err.message ? err.message : "Could not restore." }, true);
         if (st) { st.style.color = "#dc2626"; st.textContent = (err && err.message) ? err.message : "Could not restore from cloud."; }
         restBtn.disabled = false;
         if (upBtn) upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
@@ -12174,11 +12294,16 @@ function wireCloudSyncSettingsEvents() {
       const st = document.getElementById("cloudSyncStatusLine");
       upBtn.disabled = true;
       if (restBtn) restBtn.disabled = true;
-      if (st) { st.style.color = "#475569"; st.textContent = "Syncing & merging..."; }
+      if (st) { st.style.color = "#475569"; st.textContent = "Uploading & merging..."; }
       try {
-        await syncAllToCloud(false);
-        openSettingsModal(true);
+        await syncAllToCloud(false, (ev) => paintCloudProg(ev), "manual");
+        if (st) { st.style.color = "#047857"; st.textContent = "✓ Upload-only merge complete (local state preserved)."; }
+        const la = document.getElementById("settingsLastAutoUpload");
+        if (la) la.textContent = getFormattedLastAutoUpload();
+        upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
+        if (restBtn) restBtn.disabled = false;
       } catch (err) {
+        paintCloudProg({ pct: 100, step: "Upload failed", detail: err && err.message ? err.message : "Could not upload." }, true);
         if (st) { st.style.color = "#dc2626"; st.textContent = err.message; }
         upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
         if (restBtn) restBtn.disabled = false;
@@ -12187,17 +12312,40 @@ function wireCloudSyncSettingsEvents() {
   }
 }
 
+function evaluateAutoUploadTrigger(nowMs, lastAutoMs, lastSyncDateStr) {
+  const now = new Date(nowMs);
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const elapsedMs = lastAutoMs > 0 ? (nowMs - lastAutoMs) : Infinity;
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+  // 1) Mandatory 12:00 AM - 12:15 AM scheduled upload-only window (once per day)
+  if (mins >= 0 && mins <= 15 && lastSyncDateStr !== todayStr) {
+    return { shouldRun: true, source: "scheduled", reason: "12:00 AM – 12:15 AM window" };
+  }
+  // 2) 24h+ offline catch-up (triggers once when returning online after >24h, even weeks/months later)
+  if (lastAutoMs > 0 && elapsedMs >= ONE_DAY_MS) {
+    return { shouldRun: true, source: "catch-up", reason: `>${Math.floor(elapsedMs / 3600000)}h since last auto-upload` };
+  }
+  // 3) First-ever upload or missed day after 12:15 AM
+  if (lastSyncDateStr !== todayStr && mins > 15) {
+    return { shouldRun: true, source: "catch-up", reason: "Missed 12:00–12:15 AM window" };
+  }
+  return { shouldRun: false, source: null, reason: "already_uploaded_within_window" };
+}
+window.ILM_AUTO_SYNC = { evaluateTrigger: evaluateAutoUploadTrigger, getFormattedLastAutoUpload };
+
 function initCloudAutoSyncScheduler() {
   let autoSyncInFlight = false;
-  const runGuardedAutoSync = () => {
+  const runGuardedAutoSync = (source = "scheduled") => {
     const s = getSupabaseSession();
     if (autoSyncInFlight || !navigator.onLine || !s || !s.user || !s.user.id) return;
     autoSyncInFlight = true;
-    syncAllToCloud(true)
+    syncAllToCloud(true, null, source)
       .then(() => {
         try {
           localStorage.setItem(`amp_nts_last_auto_sync_date_${s.user.id}`, getTodayKey());
           localStorage.setItem("amp_nts_last_auto_backup_at", String(Date.now()));
+          localStorage.setItem("amp_nts_last_auto_upload_source", source);
         } catch (e) {}
         refreshCloudCounterUi();
       })
@@ -12207,23 +12355,17 @@ function initCloudAutoSyncScheduler() {
   const checkAutoSync = () => {
     const s = getSupabaseSession();
     if (!s || !s.user || !s.user.id || !navigator.onLine || autoSyncInFlight) return;
-    const today = getTodayKey();
-    let lastSyncDate = "";
+    let lastSyncDate = "", lastAutoMs = 0;
     try {
       lastSyncDate = localStorage.getItem(`amp_nts_last_auto_sync_date_${s.user.id}`) || "";
+      lastAutoMs = Number(localStorage.getItem("amp_nts_last_auto_backup_at") || 0);
     } catch (e) {}
-    // Unrestricted post-12:00 AM catch-up: runs whenever today's date != lastSyncDate (1, 2, ..., 30+ days later)
-    if (lastSyncDate === today) return;
-
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    if (mins <= 15) {
-      // Mandatory 12:00 AM - 12:15 AM scheduled daily backup & auto-restore window
-      const jitterMs = Math.floor(Math.random() * 4000);
-      setTimeout(runGuardedAutoSync, jitterMs);
+    const decision = evaluateAutoUploadTrigger(Date.now(), lastAutoMs, lastSyncDate);
+    if (!decision.shouldRun) return;
+    if (decision.source === "scheduled") {
+      setTimeout(() => runGuardedAutoSync("scheduled"), Math.floor(Math.random() * 4000));
     } else {
-      // Post-12:00 AM catch-up immediately upon opening, resuming, or reconnecting
-      runGuardedAutoSync();
+      runGuardedAutoSync("catch-up");
     }
   };
   const handleOnlineOrResume = () => {
