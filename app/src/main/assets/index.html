@@ -391,12 +391,10 @@
     .c-blue { color: var(--primary); font-weight: 700; }
   .c-indigo { color: #b8860b; font-weight: 700; }
   .c-gold { color: #b8860b; font-weight: 700; }
-  .prayer-slot-row { border-left: 3px solid #cbd5e1; padding-left: 9px !important; border-radius: 0 8px 8px 0; background: #ffffff; }
-  .prayer-slot-fajr { border-left-color: #0f9d58; }
-  .prayer-slot-zuhr { border-left-color: #1d4ed8; }
-  .prayer-slot-asr { border-left-color: #b8860b; }
-  .prayer-slot-maghrib { border-left-color: #c59b27; }
-  .prayer-slot-isha { border-left-color: #1d4ed8; background: #f8fafc; }
+  .prayer-slot-row { border-left: none !important; border-bottom: 1px solid #f1f5f9; border-radius: 8px; padding: 8px 6px !important; background: #ffffff; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+  .prayer-slot-row:last-of-type { border-bottom: none; }
+  .prayer-slot-fajr, .prayer-slot-zuhr, .prayer-slot-asr, .prayer-slot-maghrib { border-left: none !important; background: #ffffff; }
+  .prayer-slot-isha { border-left: none !important; background: #f8fafc; }
 
     /* Day Study Room */
     .slot-banner { border-radius: 14px; padding: 13px 15px; border: 1px solid; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -913,23 +911,46 @@
     }
   
   #syllabusSubjectsList details.syl-acc { contain: layout style; }
-  .btimer-bar { display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; padding:3px 7px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11.5px; margin-top:4px; }
+  .btimer-bar { display:inline-flex; align-items:center; gap:6px; flex-wrap:nowrap; white-space:nowrap; max-width:100%; padding:4px 8px; border-radius:10px; border:1px solid #e2e8f0; background:#f8fafc; font-size:11.5px; margin-top:5px; box-sizing:border-box; }
   .btimer-bar.btimer-running { border-color:#1d4ed8; background:#eff6ff; }
   .btimer-bar.btimer-paused { border-color:#b8860b; background:#fffbeb; }
   .btimer-bar.btimer-done { border-color:#15803d; background:#ecfdf5; }
-  .btimer-disp { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; font-size:12px; color:#1e242b; letter-spacing:0.02em; min-width:44px; text-align:center; }
-  .btimer-bar.btimer-running .btimer-disp { color:#1d4ed8; }
-  .btimer-bar.btimer-paused .btimer-disp { color:#92400e; }
-  .btimer-bar.btimer-done .btimer-disp { color:#15803d; }
-  .btimer-state { font-size:10px; font-weight:800; padding:1px 5px; border-radius:999px; background:#e2e8f0; color:#334155; text-transform:uppercase; letter-spacing:0.03em; }
+  .btimer-disp { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; font-weight:800; font-size:11.5px; color:#1e242b; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:2px 6px; letter-spacing:0.02em; flex-shrink:0; }
+  .btimer-bar.btimer-running .btimer-disp { color:#1d4ed8; border-color:#bfdbfe; }
+  .btimer-bar.btimer-paused .btimer-disp { color:#92400e; border-color:#fde68a; }
+  .btimer-bar.btimer-done .btimer-disp { color:#15803d; border-color:#86efac; }
+  .btimer-state { font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; background:#e2e8f0; color:#334155; text-transform:uppercase; letter-spacing:0.03em; flex-shrink:0; }
+  .btimer-state:empty { display:none; }
   .btimer-bar.btimer-running .btimer-state { background:#dbeafe; color:#1d4ed8; }
   .btimer-bar.btimer-paused .btimer-state { background:#fef3c7; color:#92400e; }
   .btimer-bar.btimer-done .btimer-state { background:#dcfce7; color:#15803d; }
-  .btimer-btn { appearance:none; border:1px solid #cbd5e1; background:#ffffff; color:#1e242b; border-radius:6px; padding:2px 7px; font-size:11px; font-weight:700; cursor:pointer; line-height:1.35; }
+  .btimer-btn { appearance:none; border:1px solid #cbd5e1; background:#ffffff; color:#1e242b; border-radius:7px; padding:4px 9px; min-height:26px; font-size:11px; font-weight:700; cursor:pointer; line-height:1.2; white-space:nowrap; flex-shrink:0; }
   .btimer-btn:hover:not(:disabled) { border-color:#1d4ed8; color:#1d4ed8; }
   .btimer-btn.btimer-primary { background:#1d4ed8; border-color:#1d4ed8; color:#ffffff; }
   .btimer-btn.btimer-pause { background:#b8860b; border-color:#b8860b; color:#ffffff; }
   .btimer-btn:disabled { opacity:0.5; cursor:default; }
+  /* Sub-topic dot & arrow hierarchy */
+  .jee-bullet-head { display:flex; align-items:baseline; gap:6px; font-weight:800; color:var(--ink); }
+  .jee-dot-marker { color:#b8860b; font-size:14px; line-height:1; flex-shrink:0; }
+  .jee-clean-lines { display:flex; flex-direction:column; gap:4px; margin:4px 0 8px 10px; }
+  .jee-arrow-line { display:flex; align-items:flex-start; gap:6px; margin:0; padding-left:4px; line-height:1.58; }
+  .jee-arrow-glyph { color:#1d4ed8; font-weight:800; font-size:12.5px; line-height:1.5; flex-shrink:0; }
+  /* Mobile-first (390px) & desktop-adaptive (1366px+) polish */
+  @media (max-width: 520px) {
+    .container { padding: 0 10px; }
+    .day-card, .card { padding: 12px; }
+    .btn-sm { white-space: nowrap; padding: 6px 9px; font-size: 11.5px; }
+    .btimer-bar { padding: 3px 6px; gap: 5px; }
+    .btimer-disp { font-size: 11px; padding: 2px 5px; }
+    .btimer-btn { padding: 4px 8px; font-size: 11px; }
+    .slot-row { font-size: 12px; gap: 7px; }
+  }
+  @media (min-width: 960px) {
+    .container { max-width: 1240px; }
+    #scheduleGrid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .syl-body { max-width: 1080px; }
+    .jee-topic-card { padding: 14px 2px; }
+  }
 </style>
 </head>
 <body>
@@ -1369,8 +1390,8 @@
           </div>
           <div class="row" style="font-size:12.5px; color:var(--muted); font-weight:600;">
             <span id="scheduleWindowBadge"><strong>Window:</strong> Dec 2 – Dec 16</span>
-            <span><strong>Hall Ticket:</strong> Dec 14</span>
-            <span><strong>Exam:</strong> Dec 19 (11 AM)</span>
+            <span id="scheduleHallTicketBadge"><strong>Hall Ticket:</strong> Dec 14</span>
+            <span id="scheduleExamBadge"><strong>Exam:</strong> Dec 19 (11 AM)</span>
           </div>
         </div>
         <div id="scheduleGrid" class="grid-2"></div>
@@ -1771,7 +1792,7 @@
     if (st.done || st.remaining === 0) return { cls: "btimer-done", state: "Done ✓", action: "Done", btnCls: "btimer-btn", disabled: true };
     if (st.running) return { cls: "btimer-running", state: "Running", action: "Pause", btnCls: "btimer-btn btimer-pause", disabled: false };
     if (st.remaining < st.total) return { cls: "btimer-paused", state: "Paused", action: "Resume", btnCls: "btimer-btn btimer-primary", disabled: false };
-    return { cls: "btimer-idle", state: "Ready", action: "Start", btnCls: "btimer-btn btimer-primary", disabled: false };
+    return { cls: "btimer-idle", state: "", action: "Start", btnCls: "btimer-btn btimer-primary", disabled: false };
   }
   function syncNode(el) {
     if (!el) return;
@@ -1833,7 +1854,7 @@
     const meta = statusMeta(st);
     const safeId = idAttr ? ` id="${escHtml(idAttr)}"` : "";
     return `<span class="btimer-bar ${meta.cls}" data-btimer-key="${escHtml(key)}" data-btimer-total="${totalSec}">` +
-      `${labelOpt ? `<span style="font-size:10.5px;font-weight:700;color:var(--ink-2);">${escHtml(labelOpt)}</span>` : ""}` +
+      `${labelOpt && labelOpt !== "Block" && labelOpt !== "Topic" ? `<span style="font-size:10.5px;font-weight:700;color:var(--ink-2);flex-shrink:0;">${escHtml(labelOpt)}</span>` : ""}` +
       `<span class="btimer-disp" data-btimer-disp${safeId}>${fmtDur(st.remaining)}</span>` +
       `<span class="btimer-state" data-btimer-state>${escHtml(meta.state)}</span>` +
       `<button type="button" class="${meta.btnCls}" data-btimer-toggle${meta.disabled ? " disabled" : ""}>${escHtml(meta.action)}</button>` +
@@ -3204,19 +3225,22 @@ function activateStudentProfile(classId, studentId, name) {
 }
 
 function updateHeaderAndHero() {
-  const isJee = currentClassId === "jee_main" || currentClassId === "amu_eee";
+  const isAmu = currentClassId === "amu_eee";
+  const isJee = currentClassId === "jee_main" || isAmu;
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || isJee;
   const isBcom = currentClassId === "bcom_3rd_sem";
   const gtseGradeLabel = currentClassId === "gtse_class10" ? "Class 10" : "Class 8";
-  const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : isJee ? "JEE (Main) 2027" : isGtse ? `${gtseGradeLabel} GTSE` : isBcom ? "B.Com 3rd Sem" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+  const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : isAmu ? "AMU EEE 2027" : isJee ? "JEE (Main) 2027" : isGtse ? `${gtseGradeLabel} GTSE` : isBcom ? "B.Com 3rd Sem" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
   const totalDays = (APP_DATA && Array.isArray(APP_DATA.schedule) && APP_DATA.schedule.length) ? APP_DATA.schedule.length : 15;
   document.getElementById("headerBrandTitle").textContent = `ilm Grid prep · ${cLabel}`;
   document.getElementById("headerBrandSub").textContent = APP_DATA.meta.exam_date || "100% Offline Study Companion";
   document.getElementById("studentBadgeBtn").textContent = (state.studentName || "Student") + " ▾";
   document.getElementById("heroEyebrow").textContent = APP_DATA.meta.exam_name;
-  const winShort = isJee ? "Jan 2–21" : isBcom ? "Dec 21 – Jan 4" : currentClassId === "class8" ? "Dec 6–16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10–18" : "Dec 2–16";
-  const winLong  = isJee ? "Jan 2 – Jan 18 (54 Units) · Jan 19–20 Light Rev · Exam: Jan 21" : isBcom ? "Dec 21 – Jan 4 (Target: By the 4th)" : currentClassId === "class8" ? "Dec 6 – Dec 16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10 – Dec 17 (+ Dec 18 Practice)" : "Dec 2 – Dec 16";
-  document.getElementById("heroGreetingTitle").textContent = isJee
+  const winShort = isAmu ? "Jan 23 – Mar 3" : isJee ? "Jan 2–21" : isBcom ? "Dec 21 – Jan 4" : currentClassId === "class8" ? "Dec 6–16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10–18" : "Dec 2–16";
+  const winLong  = isAmu ? "Jan 23 – Mar 3 (60 Units · 40 Days)" : isJee ? "Jan 2 – Jan 18 (54 Units) · Jan 19–20 Light Rev · Exam: Jan 21" : isBcom ? "Dec 21 – Jan 4 (Target: By the 4th)" : currentClassId === "class8" ? "Dec 6 – Dec 16" : (currentClassId === "class8_hindi" || currentClassId === "class9_hindi") ? "Dec 10 – Dec 17 (+ Dec 18 Practice)" : "Dec 2 – Dec 16";
+  document.getElementById("heroGreetingTitle").textContent = isAmu
+    ? `Assalamu Alaikum, ${state.studentName}! — AMU EEE 2027 (40-Day PCM → 8 Cumulative Mocks)`
+    : isJee
     ? `Assalamu Alaikum, ${state.studentName}! — JEE (Main) 2027 (Jan 2–18 PCM → Jan 21 Exam)`
     : (isGtse
     ? `Assalamu Alaikum, ${state.studentName}! — GTSE ${gtseGradeLabel} Sprint (Dec 22 Eve – Dec 26 → Dec 27 Exam)`
@@ -3236,14 +3260,18 @@ function updateHeaderAndHero() {
   const schedTabBtn = document.getElementById("planScheduleTabBtn");
   if (schedTabBtn) {
     schedTabBtn.classList.remove("hidden");
-    schedTabBtn.innerHTML = `${svgIco("calendar", "ui-ico-sm")}<span>${isJee ? "Jan 2–21 Schedule" : isGtse ? "Dec 22–27 Schedule" : `${escHtml(winShort)} Schedule`}</span>`;
+    schedTabBtn.innerHTML = `${svgIco("calendar", "ui-ico-sm")}<span>${isAmu ? "Jan 23 – Mar 3 Schedule" : isJee ? "Jan 2–21 Schedule" : isGtse ? "Dec 22–27 Schedule" : `${escHtml(winShort)} Schedule`}</span>`;
   }
   const wkAllBtn = document.getElementById("weekFilterAllBtn");
-  if (wkAllBtn) wkAllBtn.textContent = isJee ? "All 20 Days" : isGtse ? "All 6 Days" : `All ${totalDays} Days`;
+  if (wkAllBtn) wkAllBtn.textContent = isAmu ? "All 40 Days" : isJee ? "All 20 Days" : isGtse ? "All 6 Days" : `All ${totalDays} Days`;
   const w1Btn = document.querySelector('#weekFilters [data-week="1"]');
   const w2Btn = document.querySelector('#weekFilters [data-week="2"]');
   const w3Btn = document.querySelector('#weekFilters [data-week="3"]');
-  if (isJee) {
+  if (isAmu) {
+    if (w1Btn) w1Btn.textContent = "Days 1–15 (Mocks 1–3)";
+    if (w2Btn) w2Btn.textContent = "Days 16–30 (Mocks 4–6)";
+    if (w3Btn) w3Btn.textContent = "Days 31–40 (Mocks 7–8)";
+  } else if (isJee) {
     if (w1Btn) w1Btn.textContent = "Days 1–5 (Mock 1)";
     if (w2Btn) w2Btn.textContent = "Days 6–10 (Mock 2)";
     if (w3Btn) w3Btn.textContent = "Days 11–15 (Mock 3)";
@@ -3270,6 +3298,14 @@ function updateHeaderAndHero() {
   }
   const winBadge = document.getElementById("scheduleWindowBadge");
   if (winBadge) winBadge.innerHTML = `<strong>Window:</strong> ${winLong}`;
+  const htBadge = document.getElementById("scheduleHallTicketBadge");
+  if (htBadge) htBadge.classList.toggle("hidden", currentClassId === "jee_main" || currentClassId === "amu_eee");
+  const exBadge = document.getElementById("scheduleExamBadge");
+  if (exBadge) {
+    if (currentClassId === "jee_main") exBadge.innerHTML = `<strong>Exam:</strong> Jan 21, 2027`;
+    else if (currentClassId === "amu_eee") exBadge.innerHTML = `<strong>Grand Mock:</strong> Mar 3, 2027`;
+    else exBadge.innerHTML = `<strong>Exam:</strong> Dec 19 (11 AM)`;
+  }
 
   const strat = document.getElementById("strategyCard");
   strat.classList.toggle("hidden", currentClassId === "class8" || isGtse || isBcom || state.strategyDismissed);
@@ -5395,6 +5431,12 @@ function renderScheduleGrid() {
   const grid = document.getElementById("scheduleGrid");
   const filtered = APP_DATA.schedule.filter(d => {
     if (state.weekFilter === "all") return true;
+    if (currentClassId === "amu_eee") {
+      const dn = Number(d.day) || 0;
+      if (state.weekFilter === "1") return dn >= 1 && dn <= 15;
+      if (state.weekFilter === "2") return dn >= 16 && dn <= 30;
+      return dn >= 31;
+    }
     if (currentClassId === "bcom_3rd_sem") {
       const dn = Number(d.day) || 0;
       if (state.weekFilter === "1") return dn >= 1 && dn <= 6;
@@ -5918,9 +5960,10 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
   const wDelta = Number(unit.tryTheseDelta) || 0;
   const wDeltaTxt = wDelta > 0 ? `+${wDelta} PYQs` : (wDelta < 0 ? `${wDelta} Practice` : "0 shift");
   const wTotalTT = topics.reduce((acc, x) => acc + (Array.isArray(x.tryThese) ? x.tryThese.length : 0), 0);
-  // Bullet Rule: bullets strictly on section/label headings; explanations render as clean non-bulleted lines
+  // Sub-topic hierarchy: highlighted dot (•) on headings/labels + clean indented arrow (→) explanation lines beneath
+  const dotHead = (label, extraStyle = "") => `<div class="syl-part-label jee-bullet-head"${extraStyle ? ` style="${extraStyle}"` : ""}><span class="jee-dot-marker" aria-hidden="true">•</span><span>${label}</span></div>`;
   const linesHtml = (arr, colorStyle = "") => Array.isArray(arr) && arr.length
-    ? `<div class="jee-clean-lines" style="margin:3px 0 8px 14px;">${arr.map(x => `<p class="math-font jee-clean-line" style="margin:3px 0;line-height:1.58;${colorStyle || "color:var(--ink);"}">${renderGtseMathHtml(x)}</p>`).join("")}</div>`
+    ? `<div class="jee-clean-lines">${arr.map(x => `<p class="math-font jee-clean-line jee-arrow-line" style="${colorStyle || "color:var(--ink);"}"><span class="jee-arrow-glyph" aria-hidden="true">→</span><span>${renderGtseMathHtml(x)}</span></p>`).join("")}</div>`
     : "";
   return `
     <div class="jee-topics-seq" data-jee-unit-topics="${escHtml(unit.id)}" style="display:flex;flex-direction:column;gap:14px;">
@@ -5957,28 +6000,28 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
             </div>
 
             <div class="jee-tp-step-explain syl-section-block" style="margin-bottom:8px;">
-              ${hookPts.length ? `<div class="syl-part-label jee-bullet-head">• Daily-Life Hook &amp; Intuition:</div>${linesHtml(hookPts)}` : ""}
-              ${explPts.length ? `<div class="syl-part-label jee-bullet-head">• Core Concept Notes:</div>${linesHtml(explPts)}` : ""}
-              ${formPts.length ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);"><div class="syl-part-label jee-bullet-head">• Formulas, Symbols &amp; Conditions:</div>${linesHtml(formPts)}</div>` : ""}
-              ${trapPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label jee-bullet-head" style="color:var(--rose);">• Common Mistakes &amp; Traps:</div>${linesHtml(trapPts, "color:var(--ink-2);")}</div>` : ""}
-              ${scPts.length ? `<div style="margin-top:6px;"><div class="syl-part-label jee-bullet-head" style="color:var(--emerald);">• JEE Main Speed Shortcuts:</div>${linesHtml(scPts, "color:var(--ink-2);")}</div>` : ""}
+              ${hookPts.length ? `${dotHead("Daily-Life Hook &amp; Intuition:")}${linesHtml(hookPts)}` : ""}
+              ${explPts.length ? `${dotHead("Core Concept Notes:")}${linesHtml(explPts)}` : ""}
+              ${formPts.length ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${dotHead("Formulas, Symbols &amp; Conditions:")}${linesHtml(formPts)}</div>` : ""}
+              ${trapPts.length ? `<div style="margin-top:6px;">${dotHead("Common Mistakes &amp; Traps:", "color:var(--rose);")}${linesHtml(trapPts, "color:var(--ink-2);")}</div>` : ""}
+              ${scPts.length ? `<div style="margin-top:6px;">${dotHead(currentClassId === "amu_eee" ? "Speed Shortcuts &amp; Recall:" : "JEE Main Speed Shortcuts:", "color:var(--emerald);")}${linesHtml(scPts, "color:var(--ink-2);")}</div>` : ""}
             </div>
 
             ${svgs.length ? `
               <div class="jee-tp-step-svg syl-section-block" style="margin-bottom:8px;">
-                <div class="syl-part-label jee-bullet-head">• Inline Concept Diagram (${svgs.length}):</div>
+                ${dotHead(`Inline Concept Diagram (${svgs.length}):`)}
                 ${svgs.map(sv => `<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;overflow-x:auto;margin:4px 0;">${sv}</div>`).join("")}
               </div>` : ""}
 
             ${exs.length ? `
               <div class="jee-tp-step-examples syl-section-block" style="margin-bottom:8px;">
-                <div class="syl-part-label jee-bullet-head" style="color:var(--emerald);">• ${exs.length} Solved Examples (Step-by-Step):</div>
+                ${dotHead(`${exs.length} Solved Examples (Step-by-Step):`, "color:var(--emerald);")}
                 ${exs.map((ex, ei) => {
                   const steps = Array.isArray(ex.steps) && ex.steps.length ? ex.steps : (ex.body ? [ex.body] : []);
                   const cleanExTitle = String(ex.title || "").replace(/^Example\s+\d+\s*[·:\-–]?\s*/i, "").trim();
                   return `
                     <div class="gtse-ex-card" style="padding:8px 0;border-bottom:1px dashed var(--border);">
-                      <strong class="jee-bullet-head" style="color:var(--primary);">• Example ${ei + 1}${cleanExTitle ? ` · ${renderGtseMathHtml(cleanExTitle)}` : ""}:</strong>
+                      ${dotHead(`Example ${ei + 1}${cleanExTitle ? ` · ${renderGtseMathHtml(cleanExTitle)}` : ""}:`, "color:var(--primary);font-size:13.5px;")}
                       ${linesHtml(steps)}
                     </div>`;
                 }).join("")}
@@ -5986,7 +6029,7 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
 
             ${tts.length ? `
               <div class="jee-tp-step-try syl-section-block">
-                <div class="syl-part-label jee-bullet-head">• Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs):</div>
+                ${dotHead(`Try These (${tts.length} Questions · ${tts.filter(x => !x.pyq).length} Practice + ${tts.filter(x => x.pyq).length} PYQs):`)}
                 ${tts.map((mq, li) => renderGtseTryTheseCardHtml(unit, mq, Number(mq.flatIdx ?? (tIdx * 15 + li)), scopePrefix, li + 1)).join("")}
                 <details data-lazy-ak-unit="${escHtml(unit.id)}" data-lazy-ak-tidx="${tIdx}" style="margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface-2);">
                   <summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--primary);">Topic ${escHtml(t.code)} Answer Key &amp; Step-by-Step Solutions (${tts.length}/${tts.length})</summary>
