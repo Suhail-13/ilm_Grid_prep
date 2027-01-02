@@ -1,6 +1,6 @@
 # Physics Unit 10 Summary — Unit 10: Oscillations and Waves (Sequence 10 of 20 — Official Unit 10)
 
-Subject: Physics · Unit 10 (P10) · Estimated Recall: 12 min
+Subject: Physics · Unit 10 (P10) · Estimated Recall: 12 min · Weightage: High (237 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 10.1 — Periodic Motion, SHM Equations, Phase & Energy

@@ -1,6 +1,6 @@
 # Mathematics Unit 03 Summary — Unit 3: Matrices and Determinants (Sequence 07 of 14 — Official Unit 03)
 
-Subject: Mathematics · Unit 03 (M03) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 03 (M03) · Estimated Recall: 12 min · Weightage: High (276 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 3.1 — Matrices, Types of Matrices & Algebra of Matrices (Addition, Scalar Multiplication, Matrix Multiplication, Transpose)

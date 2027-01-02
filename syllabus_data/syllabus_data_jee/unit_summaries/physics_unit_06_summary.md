@@ -1,6 +1,6 @@
 # Physics Unit 06 Summary — Unit 06: Gravitation (Sequence 06 of 20 — Official Unit 06)
 
-Subject: Physics · Unit 06 (P06) · Estimated Recall: 12 min
+Subject: Physics · Unit 06 (P06) · Estimated Recall: 12 min · Weightage: Medium (159 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 6.1 — Universal Law of Gravitation, Superposition & Gravitational Field

@@ -1,6 +1,6 @@
 # Mathematics Unit 01 Summary — JEE (Main) 2027 Mathematics — Complete 14-Unit Prerequisite Sequence
 
-Subject: Mathematics · Unit 01 (M01) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 01 (M01) · Estimated Recall: 12 min · Weightage: High (258 PYQs 2019–2026) · Try These: 76 (+1 PYQs)
 
 • Core Concepts & Definitions:
 Topic 1.1 — Sets and Their Representation; Types of Sets; Subsets and Power Set

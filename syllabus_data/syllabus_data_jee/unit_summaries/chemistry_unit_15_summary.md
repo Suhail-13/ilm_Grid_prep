@@ -1,6 +1,6 @@
 # Chemistry Unit 15 Summary — Unit 15: Hydrocarbons (Sequence 15 of 20 — Official Unit 15 | Organic Chemistry)
 
-Subject: Chemistry · Unit 15 (C15) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 15 (C15) · Estimated Recall: 12 min · Weightage: Medium (168 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 15.1 — Classification, Isomerism, IUPAC & Alkanes

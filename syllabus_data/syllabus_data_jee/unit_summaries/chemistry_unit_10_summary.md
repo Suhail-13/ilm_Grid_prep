@@ -1,6 +1,6 @@
 # Chemistry Unit 10 Summary — Unit 10: p-Block Elements (Sequence 10 of 20 — Official Unit 10 | Inorganic Chemistry)
 
-Subject: Chemistry · Unit 10 (C10) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 10 (C10) · Estimated Recall: 12 min · Weightage: High (200 PYQs 2019–2026) · Try These: 76 (+1 PYQs)
 
 • Core Concepts & Definitions:
 Topic 10.1 — Group 13 Elements (Boron Family — $ns^2 np^1$, Radius/IE/EN Trends, Inert Pair Effect & Anomalous Boron)

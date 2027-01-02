@@ -1,6 +1,6 @@
 # Chemistry Unit 09 Summary — Unit 09: Classification of Elements and Periodicity in Properties (Sequence 03 of 20 — Official Unit 09 | Inorganic Chemistry)
 
-Subject: Chemistry · Unit 09 (C09) · Estimated Recall: 10 min
+Subject: Chemistry · Unit 09 (C09) · Estimated Recall: 10 min · Weightage: Low (130 PYQs 2019–2026) · Try These: 63 (-12 Practice)
 
 • Core Concepts & Definitions:
 Topic 9.1 — Modern Periodic Law, Present Form of the Periodic Table & $s, p, d, f$ Blocks

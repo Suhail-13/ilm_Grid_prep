@@ -1,6 +1,6 @@
 # Mathematics Unit 13 Summary — JEE (Main) 2027 Mathematics — Complete 14-Unit Prerequisite Sequence
 
-Subject: Mathematics · Unit 13 (M13) · Estimated Recall: 10 min
+Subject: Mathematics · Unit 13 (M13) · Estimated Recall: 10 min · Weightage: High (257 PYQs 2019–2026) · Try These: 85 (+10 PYQs)
 
 • Core Concepts & Definitions:
 Topic 13.1 — Measures of Central Tendency (Mean, Median, Mode) & Mean Deviation (Ungrouped and Grouped Data)

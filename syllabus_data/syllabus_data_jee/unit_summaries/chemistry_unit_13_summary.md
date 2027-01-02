@@ -1,6 +1,6 @@
 # Chemistry Unit 13 Summary — Unit 13: Purification and Characterisation of Organic Compounds (Sequence 14 of 20 — Official Unit 13 | Organic Chemistry)
 
-Subject: Chemistry · Unit 13 (C13) · Estimated Recall: 10 min
+Subject: Chemistry · Unit 13 (C13) · Estimated Recall: 10 min · Weightage: Low (13 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 13.1 — Purification Methods I — Crystallization, Sublimation, Distillation & Differential Extraction

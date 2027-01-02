@@ -1,6 +1,6 @@
 # Chemistry Unit 17 Summary — Unit 17: Organic Compounds Containing Oxygen (Sequence 17 of 20 — Official Unit 17 | Organic Chemistry)
 
-Subject: Chemistry · Unit 17 (C17) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 17 (C17) · Estimated Recall: 12 min · Weightage: High (345 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 17.1 — Alcohols — Classification, Nomenclature, Preparation, Identification, Dehydration & Acidic Nature

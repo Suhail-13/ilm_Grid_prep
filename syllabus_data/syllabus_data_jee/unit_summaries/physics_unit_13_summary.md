@@ -1,6 +1,6 @@
 # Physics Unit 13 Summary — Unit 13: Magnetic Effects of Current and Magnetism (Sequence 13 of 20 — Official Unit 13)
 
-Subject: Physics · Unit 13 (P13) · Estimated Recall: 10 min
+Subject: Physics · Unit 13 (P13) · Estimated Recall: 10 min · Weightage: High (226 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 13.1 — Biot-Savart Law & Magnetic Field of Currents

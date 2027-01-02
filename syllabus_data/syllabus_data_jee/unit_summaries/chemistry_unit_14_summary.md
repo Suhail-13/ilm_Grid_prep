@@ -1,6 +1,6 @@
 # Chemistry Unit 14 Summary — Unit 14: Some Basic Principles of Organic Chemistry (Sequence 13 of 20 — Official Unit 14 | Organic Chemistry)
 
-Subject: Chemistry · Unit 14 (C14) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 14 (C14) · Estimated Recall: 12 min · Weightage: High (303 PYQs 2019–2026) · Try These: 87 (+12 PYQs)
 
 • Core Concepts & Definitions:
 Topic 14.1 — Ground-Zero Carbon Chemistry — Tetravalency, Bond-Line Drawings, Hybridization, Functional Groups & Homologous Series

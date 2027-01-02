@@ -1,6 +1,6 @@
 # Chemistry Unit 06 Summary — Unit 06: Equilibrium (Sequence 07 of 20 — Official Unit 06 | Physical Chemistry)
 
-Subject: Chemistry · Unit 06 (C06) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 06 (C06) · Estimated Recall: 12 min · Weightage: Medium (173 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 6.1 — Dynamic Equilibrium, Physical Equilibria, Henry's Law, $K_p$, $K_c$, Reaction Quotient ($Q$) & $\Delta G^\circ$

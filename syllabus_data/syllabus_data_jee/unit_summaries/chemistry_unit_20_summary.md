@@ -1,6 +1,6 @@
 # Chemistry Unit 20 Summary — Unit 20: Principles Related to Practical Chemistry (Sequence 20 of 20 — Official Unit 20 | Practical Chemistry)
 
-Subject: Chemistry · Unit 20 (C20) · Estimated Recall: 10 min
+Subject: Chemistry · Unit 20 (C20) · Estimated Recall: 10 min · Weightage: Low (44 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 20.1 — Detection of Extra Elements (N, S, Halogens) & Functional Groups in Organic Compounds

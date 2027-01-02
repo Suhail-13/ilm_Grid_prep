@@ -1,6 +1,6 @@
 # Physics Unit 20 Summary — Unit 20: Experimental Skills (Sequence 20 of 20 — Official Unit 20)
 
-Subject: Physics · Unit 20 (P20) · Estimated Recall: 10 min
+Subject: Physics · Unit 20 (P20) · Estimated Recall: 10 min · Weightage: Low (68 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 20.1 — Vernier Callipers, Screw Gauge & Spherometer — Least Count & Zero Error

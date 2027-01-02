@@ -1,6 +1,6 @@
 # Chemistry Unit 05 Summary — Unit 05: Solutions (Sequence 06 of 20 — Official Unit 05 | Physical Chemistry)
 
-Subject: Chemistry · Unit 05 (C05) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 05 (C05) · Estimated Recall: 12 min · Weightage: Medium (159 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 5.1 — Concentration Terms (Molarity, Molality, Mole Fraction, % w/w, % v/v, ppm & Interconversions)

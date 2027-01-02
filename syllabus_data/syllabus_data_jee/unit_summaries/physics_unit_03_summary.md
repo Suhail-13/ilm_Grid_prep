@@ -1,6 +1,6 @@
 # Physics Unit 03 Summary — Unit 03: Laws of Motion (Sequence 03 of 20 — Official Unit 03)
 
-Subject: Physics · Unit 03 (P03) · Estimated Recall: 12 min
+Subject: Physics · Unit 03 (P03) · Estimated Recall: 12 min · Weightage: Medium (135 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 3.1 — Force, Inertia, Momentum, Newton's Three Laws & Impulse

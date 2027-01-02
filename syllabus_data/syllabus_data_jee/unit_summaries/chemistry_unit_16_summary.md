@@ -1,6 +1,6 @@
 # Chemistry Unit 16 Summary — Unit 16: Organic Compounds Containing Halogens (Sequence 16 of 20 — Official Unit 16 | Organic Chemistry)
 
-Subject: Chemistry · Unit 16 (C16) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 16 (C16) · Estimated Recall: 12 min · Weightage: Low (120 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 16.1 — Classification, IUPAC, Nature of the $\text{C–X}$ Bond & Preparation of Haloalkanes and Haloarenes

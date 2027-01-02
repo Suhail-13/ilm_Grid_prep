@@ -1,6 +1,6 @@
 # Mathematics Unit 10 Summary — Unit 10: Co-ordinate Geometry (Sequence 08 of 14 — Official Unit 10)
 
-Subject: Mathematics · Unit 10 (M10) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 10 (M10) · Estimated Recall: 12 min · Weightage: High (520 PYQs 2019–2026) · Try These: 133 (+58 PYQs)
 
 • Core Concepts & Definitions:
 Topic 10.1 — Rectangular Coordinates, Distance & Section Formulas, Locus, Slope, Parallel/Perpendicular Lines & Triangle Centres

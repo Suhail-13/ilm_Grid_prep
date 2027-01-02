@@ -1,6 +1,6 @@
 # Physics Unit 07 Summary — Unit 07: Properties of Solids and Liquids (Sequence 07 of 20 — Official Unit 07)
 
-Subject: Physics · Unit 07 (P07) · Estimated Recall: 12 min
+Subject: Physics · Unit 07 (P07) · Estimated Recall: 12 min · Weightage: High (313 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 7.1 — Elastic Behaviour, Stress–Strain Curve, Hooke's Law & Moduli of Elasticity

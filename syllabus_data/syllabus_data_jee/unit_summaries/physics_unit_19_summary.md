@@ -1,6 +1,6 @@
 # Physics Unit 19 Summary — Unit 19: Electronic Devices (Sequence 19 of 20 — Official Unit 19)
 
-Subject: Physics · Unit 19 (P19) · Estimated Recall: 10 min
+Subject: Physics · Unit 19 (P19) · Estimated Recall: 10 min · Weightage: Medium (158 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 19.1 — Energy Bands, Intrinsic & Extrinsic Semiconductors

@@ -1,6 +1,6 @@
 # Chemistry Unit 08 Summary — Unit 08: Chemical Kinetics (Sequence 09 of 20 — Official Unit 08 | Physical Chemistry)
 
-Subject: Chemistry · Unit 08 (C08) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 08 (C08) · Estimated Recall: 12 min · Weightage: Medium (151 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 8.1 — Average & Instantaneous Reaction Rate, Stoichiometric Rate Relations & Factors Affecting Rate

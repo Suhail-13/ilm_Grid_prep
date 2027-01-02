@@ -1,6 +1,6 @@
 # Physics Unit 12 Summary — Unit 12: Current Electricity (Sequence 12 of 20 — Official Unit 12)
 
-Subject: Physics · Unit 12 (P12) · Estimated Recall: 12 min
+Subject: Physics · Unit 12 (P12) · Estimated Recall: 12 min · Weightage: High (278 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 12.1 — Electric Current, Drift Velocity, Mobility & Ohm's Law

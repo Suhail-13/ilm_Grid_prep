@@ -1,6 +1,6 @@
 # Mathematics Unit 02 Summary — Unit 2: Complex Numbers and Quadratic Equations (Sequence 03 of 14 — Official Unit 02)
 
-Subject: Mathematics · Unit 02 (M02) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 02 (M02) · Estimated Recall: 12 min · Weightage: High (269 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 2.1 — Imaginary Unit $i$, Complex Numbers as Ordered Pairs, Algebra & Conjugate

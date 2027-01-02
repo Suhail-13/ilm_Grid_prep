@@ -1,6 +1,6 @@
 # Chemistry Unit 19 Summary — Unit 19: Biomolecules (Sequence 19 of 20 — Official Unit 19 | Organic Chemistry)
 
-Subject: Chemistry · Unit 19 (C19) · Estimated Recall: 10 min
+Subject: Chemistry · Unit 19 (C19) · Estimated Recall: 10 min · Weightage: Medium (148 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 19.1 — Carbohydrates I — Classification, Glucose & Fructose

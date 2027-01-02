@@ -2104,6 +2104,12 @@ function getChapterMcqAt(tp, qIdx) {
   const idx = Number(qIdx);
   if (Array.isArray(tp.mcqs) && tp.mcqs[idx]) return tp.mcqs[idx];
   if (Array.isArray(tp.topics) && tp.topics.length) {
+    for (let i = 0; i < tp.topics.length; i++) {
+      const tts = Array.isArray(tp.topics[i] && tp.topics[i].tryThese) ? tp.topics[i].tryThese : [];
+      for (let j = 0; j < tts.length; j++) {
+        if (tts[j] && Number(tts[j].flatIdx) === idx) return tts[j];
+      }
+    }
     const ti = Math.floor(idx / 15);
     const li = idx % 15;
     if (tp.topics[ti] && Array.isArray(tp.topics[ti].tryThese) && tp.topics[ti].tryThese[li]) {
@@ -5699,12 +5705,26 @@ function renderJeeUnitTopicsHtml(unit, scopePrefix) {
   const topics = Array.isArray(unit && unit.topics) ? unit.topics : [];
   if (!topics.length) return "";
   const ueCnt = Number(unit.unitEndCount) || 40;
+  const wTier = unit.weightageTier || "";
+  const wCls = wTier === "High" ? "b-rose-soft" : wTier === "Low" ? "b-green-soft" : "b-amber";
+  const wDelta = Number(unit.tryTheseDelta) || 0;
+  const wDeltaTxt = wDelta > 0 ? `+${wDelta} PYQs` : (wDelta < 0 ? `${wDelta} Practice` : "0 shift");
+  const wTotalTT = topics.reduce((acc, x) => acc + (Array.isArray(x.tryThese) ? x.tryThese.length : 0), 0);
   // Bullet Rule: bullets strictly on section/label headings; explanations render as clean non-bulleted lines
   const linesHtml = (arr, colorStyle = "") => Array.isArray(arr) && arr.length
     ? `<div class="jee-clean-lines" style="margin:3px 0 8px 14px;">${arr.map(x => `<p class="math-font jee-clean-line" style="margin:3px 0;line-height:1.58;${colorStyle || "color:var(--ink);"}">${renderGtseMathHtml(x)}</p>`).join("")}</div>`
     : "";
   return `
     <div class="jee-topics-seq" data-jee-unit-topics="${escHtml(unit.id)}" style="display:flex;flex-direction:column;gap:14px;">
+      ${wTier ? `
+        <div class="row-between" style="gap:6px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12px;">
+          <div class="row" style="gap:5px;flex-wrap:wrap;">
+            <span class="badge ${wCls}">${escHtml(wTier)} Weightage</span>
+            ${unit.pyqHits ? `<span class="badge b-slate">${escHtml(unit.pyqHits)} PYQs (2019–2026)</span>` : ""}
+            <span class="badge b-blue">${wTotalTT} Try These (${escHtml(wDeltaTxt)})</span>
+          </div>
+          ${unit.depthFocus ? `<span style="color:var(--ink-2);">${escHtml(unit.depthFocus)}</span>` : ""}
+        </div>` : ""}
       ${topics.map((t, tIdx) => {
         const svgs = Array.isArray(t.svgs) ? t.svgs : [];
         const exs = Array.isArray(t.examples) ? t.examples : [];
@@ -5786,7 +5806,7 @@ function renderGtseClass8Hub(syl, q, hFilter) {
 
   const filteredSyl = syl.filter(tp => {
     const matchQ = !q || tp.title.toLowerCase().includes(q) || tp.subject.toLowerCase().includes(q) || (tp.summary || "").toLowerCase().includes(q) || (tp.theoryPoints || []).some(p => p.toLowerCase().includes(q));
-    const matchH = hFilter === "all" || tp.heaviness === hFilter;
+    const matchH = hFilter === "all" || tp.heaviness === hFilter || (hFilter === "Heavy" && tp.weightageTier === "High") || (hFilter === "Moderate" && tp.weightageTier === "Medium") || (hFilter === "Light" && tp.weightageTier === "Low");
     return matchQ && matchH;
   });
 
@@ -5803,6 +5823,13 @@ function renderGtseClass8Hub(syl, q, hFilter) {
   });
 
   const isJeeHub = currentClassId === "jee_main";
+  const hSel = document.getElementById("syllabusHeavinessFilter");
+  if (hSel) {
+    const optLabels = isJeeHub
+      ? { all: "All Weightages", Light: "Low Weightage", Moderate: "Medium Weightage", Heavy: "High Weightage" }
+      : { all: "All Levels", Light: "Light Topics", Moderate: "Moderate Topics", Heavy: "Heavy Topics" };
+    Array.from(hSel.options).forEach(opt => { if (optLabels[opt.value]) opt.textContent = optLabels[opt.value]; });
+  }
   const paperCardHtml = (ex) => {
     if (!ex) return "";
     const att = state.attempts[ex.id];
@@ -5908,7 +5935,9 @@ function renderGtseClass8Hub(syl, q, hFilter) {
               ${isPerTopicJee ? `<span style="font-size:12px;color:var(--muted);margin-left:6px;">(${tp.topics.length} Topics · ${escHtml(tp.estMins || "")} min)</span>` : (mcqs.length ? `<span style="font-size:12px;color:var(--muted);margin-left:6px;">(${mcqs.length} MCQs)</span>` : "")}
             </span>
             <span class="row" style="gap:6px;flex-shrink:0;">
-              <span class="badge ${hCls}">${escHtml(tp.heaviness)}</span>
+              ${isPerTopicJee && tp.weightageTier
+                ? `<span class="badge ${hCls}">${escHtml(tp.weightageTier)}</span>`
+                : `<span class="badge ${hCls}">${escHtml(tp.heaviness)}</span>`}
               ${done ? `<span class="badge b-green-soft">Done ✓</span>` : ""}
             </span>
           </summary>
@@ -6372,6 +6401,7 @@ function renderJeeUnitSummaryCardHtml(ch) {
       <div class="row-between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px;">
         <div style="font-size:14px;font-weight:800;color:var(--ink);">
           <span class="badge b-blue" style="margin-right:5px;">Unit Summary · ${escHtml(sm.unitCode || "")}</span>
+          ${sm.weightageTier ? `<span class="badge ${sm.weightageTier === "High" ? "b-rose-soft" : sm.weightageTier === "Low" ? "b-green-soft" : "b-amber"}" style="margin-right:5px;">${escHtml(sm.weightageTier)} · ${escHtml(sm.pyqHits || "")} PYQs</span>` : ""}
           ${renderGtseMathHtml(sm.title || ch.title || "")}
         </div>
         <span class="badge b-amber">Recall: ${Number(sm.estRevMins) || 12} min</span>

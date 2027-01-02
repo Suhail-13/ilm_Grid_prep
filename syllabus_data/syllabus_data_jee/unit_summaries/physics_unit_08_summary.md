@@ -1,6 +1,6 @@
 # Physics Unit 08 Summary — Unit 08: Thermodynamics (Sequence 09 of 20 — Official Unit 08)
 
-Subject: Physics · Unit 08 (P08) · Estimated Recall: 12 min
+Subject: Physics · Unit 08 (P08) · Estimated Recall: 12 min · Weightage: Medium (130 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 8.1 — Thermal Equilibrium, Zeroth Law & Thermodynamic State Variables

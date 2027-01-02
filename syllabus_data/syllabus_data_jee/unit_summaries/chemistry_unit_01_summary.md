@@ -1,6 +1,6 @@
 # Chemistry Unit 01 Summary — Unit 01: Some Basic Concepts in Chemistry (Sequence 01 of 20 — Official Unit 01 | Physical Chemistry)
 
-Subject: Chemistry · Unit 01 (C01) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 01 (C01) · Estimated Recall: 12 min · Weightage: Low (140 PYQs 2019–2026) · Try These: 63 (-12 Practice)
 
 • Core Concepts & Definitions:
 Topic 1.1 — Matter and Its Nature, Atom, Molecule, Element, Compound & Dalton's Atomic Theory

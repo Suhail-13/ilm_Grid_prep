@@ -1,6 +1,6 @@
 # Physics Unit 02 Summary — Unit 02: Kinematics (Sequence 02 of 20 — Official Unit 02)
 
-Subject: Physics · Unit 02 (P02) · Estimated Recall: 12 min
+Subject: Physics · Unit 02 (P02) · Estimated Recall: 12 min · Weightage: Medium (190 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 2.1 — Frame of Reference, Distance vs Displacement, Speed, Velocity & Acceleration

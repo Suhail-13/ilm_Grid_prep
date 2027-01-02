@@ -1,6 +1,6 @@
 # Physics Unit 16 Summary — Unit 16: Optics (Sequence 16 of 20 — Official Unit 16)
 
-Subject: Physics · Unit 16 (P16) · Estimated Recall: 12 min
+Subject: Physics · Unit 16 (P16) · Estimated Recall: 12 min · Weightage: High (335 PYQs 2019–2026) · Try These: 83 (+8 PYQs)
 
 • Core Concepts & Definitions:
 Topic 16.1 — Reflection at Plane & Spherical Mirrors, Mirror Formula, Magnification & Parallax

@@ -1,6 +1,6 @@
 # Physics Unit 14 Summary — Unit 14: Electromagnetic Induction and Alternating Currents (Sequence 14 of 20 — Official Unit 14)
 
-Subject: Physics · Unit 14 (P14) · Estimated Recall: 12 min
+Subject: Physics · Unit 14 (P14) · Estimated Recall: 12 min · Weightage: High (239 PYQs 2019–2026) · Try These: 76 (+1 PYQs)
 
 • Core Concepts & Definitions:
 Topic 14.1 — Magnetic Flux, Faraday's Laws & Lenz's Law

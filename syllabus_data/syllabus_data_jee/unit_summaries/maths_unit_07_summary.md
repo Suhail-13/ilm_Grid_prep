@@ -1,6 +1,6 @@
 # Mathematics Unit 07 Summary — Unit 7: Limit, Continuity and Differentiability (Sequence 09 of 14 — Official Unit 07)
 
-Subject: Mathematics · Unit 07 (M07) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 07 (M07) · Estimated Recall: 12 min · Weightage: High (414 PYQs 2019–2026) · Try These: 92 (+17 PYQs)
 
 • Core Concepts & Definitions:
 Topic 7.1 — Real-Valued Functions, Algebra of Functions & Graphs of Simple Functions (Polynomial, Rational, Trig, Log, Exp, Modulus, GIF)

@@ -1,6 +1,6 @@
 # Chemistry Unit 02 Summary — Unit 02: Atomic Structure (Sequence 02 of 20 — Official Unit 02 | Physical Chemistry)
 
-Subject: Chemistry · Unit 02 (C02) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 02 (C02) · Estimated Recall: 12 min · Weightage: Medium (170 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 2.1 — Nature of Electromagnetic Radiation, Photoelectric Effect & Hydrogen Spectrum

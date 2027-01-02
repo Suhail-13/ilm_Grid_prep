@@ -1,6 +1,6 @@
 # Mathematics Unit 14 Summary — Unit 14: Trigonometry (Sequence 02 of 14 — Official Unit 14)
 
-Subject: Mathematics · Unit 14 (M14) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 14 (M14) · Estimated Recall: 12 min · Weightage: Low (173 PYQs 2019–2026) · Try These: 63 (-12 Practice)
 
 • Core Concepts & Definitions:
 Topic 14.1 — Angles, Radian Measure, Trigonometric Functions, Unit Circle, ASTC Signs and Allied Angles

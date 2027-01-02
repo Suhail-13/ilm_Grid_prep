@@ -1,6 +1,6 @@
 # Chemistry Unit 07 Summary — Unit 07: Redox Reactions and Electrochemistry (Sequence 08 of 20 — Official Unit 07 | Physical Chemistry)
 
-Subject: Chemistry · Unit 07 (C07) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 07 (C07) · Estimated Recall: 12 min · Weightage: High (243 PYQs 2019–2026) · Try These: 77 (+2 PYQs)
 
 • Core Concepts & Definitions:
 Topic 7.1 — Oxidation, Reduction, Oxidation Number Rules, Disproportionation & Balancing Redox Reactions

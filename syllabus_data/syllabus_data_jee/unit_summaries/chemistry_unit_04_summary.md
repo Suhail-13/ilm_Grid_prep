@@ -1,6 +1,6 @@
 # Chemistry Unit 04 Summary — Unit 04: Chemical Thermodynamics (Sequence 05 of 20 — Official Unit 04 | Physical Chemistry)
 
-Subject: Chemistry · Unit 04 (C04) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 04 (C04) · Estimated Recall: 12 min · Weightage: Medium (164 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 4.1 — System, Surroundings, Extensive/Intensive Properties, State Functions & Types of Processes

@@ -1,6 +1,6 @@
 # Mathematics Unit 08 Summary — Unit 8: Integral Calculus (Sequence 10 of 14 — Official Unit 08)
 
-Subject: Mathematics · Unit 08 (M08) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 08 (M08) · Estimated Recall: 12 min · Weightage: High (400 PYQs 2019–2026) · Try These: 105 (+30 PYQs)
 
 • Core Concepts & Definitions:
 Topic 8.1 — Indefinite Integral as Anti-Derivative, Fundamental Integrals & Trigonometric Identities

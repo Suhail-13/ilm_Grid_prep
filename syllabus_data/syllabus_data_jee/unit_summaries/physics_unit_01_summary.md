@@ -1,6 +1,6 @@
 # Physics Unit 01 Summary — Unit 01: Units and Measurements (Sequence 01 of 20 — Official Unit 01)
 
-Subject: Physics · Unit 01 (P01) · Estimated Recall: 12 min
+Subject: Physics · Unit 01 (P01) · Estimated Recall: 12 min · Weightage: Medium (187 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 1.1 — Units of Measurements, Systems of Units, SI Units (Fundamental & Derived)

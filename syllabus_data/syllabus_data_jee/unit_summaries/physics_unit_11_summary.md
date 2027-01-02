@@ -1,6 +1,6 @@
 # Physics Unit 11 Summary — Unit 11: Electrostatics (Sequence 11 of 20 — Official Unit 11)
 
-Subject: Physics · Unit 11 (P11) · Estimated Recall: 12 min
+Subject: Physics · Unit 11 (P11) · Estimated Recall: 12 min · Weightage: High (323 PYQs 2019–2026) · Try These: 76 (+1 PYQs)
 
 • Core Concepts & Definitions:
 Topic 11.1 — Electric Charge, Coulomb's Law & Electric Field

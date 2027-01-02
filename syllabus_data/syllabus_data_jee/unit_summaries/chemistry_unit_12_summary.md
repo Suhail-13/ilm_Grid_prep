@@ -1,6 +1,6 @@
 # Chemistry Unit 12 Summary — Unit 12: Coordination Compounds (Sequence 12 of 20 — Official Unit 12 | Inorganic Chemistry)
 
-Subject: Chemistry · Unit 12 (C12) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 12 (C12) · Estimated Recall: 12 min · Weightage: High (253 PYQs 2019–2026) · Try These: 87 (+12 PYQs)
 
 • Core Concepts & Definitions:
 Topic 12.1 — Werner's Theory, Ligands, Denticity, Chelation, Coordination Number & Oxidation State

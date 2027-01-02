@@ -1,6 +1,6 @@
 # Physics Unit 17 Summary — Unit 17: Dual Nature of Matter and Radiation (Sequence 17 of 20 — Official Unit 17)
 
-Subject: Physics · Unit 17 (P17) · Estimated Recall: 12 min
+Subject: Physics · Unit 17 (P17) · Estimated Recall: 12 min · Weightage: Low (114 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 17.1 — Dual Nature of Radiation, Photons, Energy, Momentum, Photon Flux & Radiation Pressure

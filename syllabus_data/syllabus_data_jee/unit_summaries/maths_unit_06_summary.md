@@ -1,6 +1,6 @@
 # Mathematics Unit 06 Summary — Unit 6: Sequence and Series (Sequence 04 of 14 — Official Unit 06)
 
-Subject: Mathematics · Unit 06 (M06) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 06 (M06) · Estimated Recall: 12 min · Weightage: Medium (228 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 6.1 — Sequences, Arithmetic Progression (AP), General Term & Sum of $n$ Terms

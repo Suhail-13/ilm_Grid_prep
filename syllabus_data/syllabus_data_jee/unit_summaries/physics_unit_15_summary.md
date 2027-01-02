@@ -1,6 +1,6 @@
 # Physics Unit 15 Summary — Unit 15: Electromagnetic Waves (Sequence 15 of 20 — Official Unit 15)
 
-Subject: Physics · Unit 15 (P15) · Estimated Recall: 12 min
+Subject: Physics · Unit 15 (P15) · Estimated Recall: 12 min · Weightage: Low (103 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 15.1 — Displacement Current, Conduction Current & Maxwell's Four Equations

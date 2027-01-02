@@ -1,6 +1,6 @@
 # Mathematics Unit 09 Summary — Unit 9: Differential Equations (Sequence 11 of 14 — Official Unit 09)
 
-Subject: Mathematics · Unit 09 (M09) · Estimated Recall: 10 min
+Subject: Mathematics · Unit 09 (M09) · Estimated Recall: 10 min · Weightage: Low (181 PYQs 2019–2026) · Try These: 63 (-12 Practice)
 
 • Core Concepts & Definitions:
 Topic 9.1 — Ordinary Differential Equations — Order, Degree & General vs Particular Solutions

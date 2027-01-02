@@ -1,6 +1,6 @@
 # Physics Unit 09 Summary — Unit 09: Kinetic Theory of Gases (Sequence 08 of 20 — Official Unit 09)
 
-Subject: Physics · Unit 09 (P09) · Estimated Recall: 10 min
+Subject: Physics · Unit 09 (P09) · Estimated Recall: 10 min · Weightage: Low (122 PYQs 2019–2026) · Try These: 63 (-12 Practice)
 
 • Core Concepts & Definitions:
 Topic 9.1 — Perfect Gas Equation, Kinetic Theory Assumptions & Gas Pressure

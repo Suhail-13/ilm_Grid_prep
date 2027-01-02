@@ -1,6 +1,6 @@
 # Chemistry Unit 11 Summary — Unit 11: d- and f-Block Elements (Sequence 11 of 20 — Official Unit 11 | Inorganic Chemistry)
 
-Subject: Chemistry · Unit 11 (C11) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 11 (C11) · Estimated Recall: 12 min · Weightage: High (178 PYQs 2019–2026) · Try These: 80 (+5 PYQs)
 
 • Core Concepts & Definitions:
 Topic 11.1 — Transition Elements — Electronic Configurations, Atomic Radii, Physical Properties & Ionization Enthalpies

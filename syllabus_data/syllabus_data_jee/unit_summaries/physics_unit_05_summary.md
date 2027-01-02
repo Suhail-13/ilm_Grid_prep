@@ -1,6 +1,6 @@
 # Physics Unit 05 Summary — Unit 05: Rotational Motion (Sequence 05 of 20 — Official Unit 05)
 
-Subject: Physics · Unit 05 (P05) · Estimated Recall: 12 min
+Subject: Physics · Unit 05 (P05) · Estimated Recall: 12 min · Weightage: High (272 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 5.1 — Centre of Mass (Two-Particle, Discrete, Continuous Bodies & Cavities)

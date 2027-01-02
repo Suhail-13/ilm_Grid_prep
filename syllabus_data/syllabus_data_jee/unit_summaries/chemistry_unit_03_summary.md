@@ -1,6 +1,6 @@
 # Chemistry Unit 03 Summary — Unit 03: Chemical Bonding and Molecular Structure (Sequence 04 of 20 — Official Unit 03 | Physical Chemistry)
 
-Subject: Chemistry · Unit 03 (C03) · Estimated Recall: 12 min
+Subject: Chemistry · Unit 03 (C03) · Estimated Recall: 12 min · Weightage: High (183 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 3.1 — Kossel–Lewis Approach, Ionic Bonding, Lattice Enthalpy & Fajan's Rule

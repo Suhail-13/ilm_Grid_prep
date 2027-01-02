@@ -1,6 +1,6 @@
 # Physics Unit 04 Summary — Unit 04: Work, Energy and Power (Sequence 04 of 20 — Official Unit 04)
 
-Subject: Physics · Unit 04 (P04) · Estimated Recall: 12 min
+Subject: Physics · Unit 04 (P04) · Estimated Recall: 12 min · Weightage: Low (121 PYQs 2019–2026) · Try These: 62 (-13 Practice)
 
 • Core Concepts & Definitions:
 Topic 4.1 — Work Done by Constant & Variable Forces and Kinetic Energy

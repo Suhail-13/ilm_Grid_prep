@@ -1,6 +1,6 @@
 # Physics Unit 18 Summary — Unit 18: Atoms and Nuclei (Sequence 18 of 20 — Official Unit 18)
 
-Subject: Physics · Unit 18 (P18) · Estimated Recall: 10 min
+Subject: Physics · Unit 18 (P18) · Estimated Recall: 10 min · Weightage: High (225 PYQs 2019–2026) · Try These: 76 (+1 PYQs)
 
 • Core Concepts & Definitions:
 Topic 18.1 — Alpha-Particle Scattering Experiment, Distance of Closest Approach & Rutherford's Model

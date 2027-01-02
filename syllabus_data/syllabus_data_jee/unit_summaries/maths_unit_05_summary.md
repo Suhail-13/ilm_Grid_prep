@@ -1,6 +1,6 @@
 # Mathematics Unit 05 Summary — JEE (Main) 2027 Mathematics — Complete 14-Unit Prerequisite Sequence
 
-Subject: Mathematics · Unit 05 (M05) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 05 (M05) · Estimated Recall: 12 min · Weightage: Medium (191 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 5.1 — Pascal's Triangle & Binomial Expansion for Positive Integral Index

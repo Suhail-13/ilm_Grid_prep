@@ -1,6 +1,6 @@
 # Mathematics Unit 11 Summary — Unit 11: Three Dimensional Geometry (Sequence 13 of 14 — Official Unit 11)
 
-Subject: Mathematics · Unit 11 (M11) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 11 (M11) · Estimated Recall: 12 min · Weightage: High (294 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 11.1 — Coordinates of a Point in 3D Space, Octants, Distance Formula & Section Formula

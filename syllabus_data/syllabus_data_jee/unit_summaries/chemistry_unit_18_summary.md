@@ -1,6 +1,6 @@
 # Chemistry Unit 18 Summary — Unit 18: Organic Compounds Containing Nitrogen (Sequence 18 of 20 — Official Unit 18 | Organic Chemistry)
 
-Subject: Chemistry · Unit 18 (C18) · Estimated Recall: 10 min
+Subject: Chemistry · Unit 18 (C18) · Estimated Recall: 10 min · Weightage: High (179 PYQs 2019–2026) · Try These: 75 (0)
 
 • Core Concepts & Definitions:
 Topic 18.1 — Amines — Structure, Classification, Nomenclature, Physical Properties & Preparation

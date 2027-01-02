@@ -1,6 +1,6 @@
 # Mathematics Unit 04 Summary — Unit 4: Permutations and Combinations (Sequence 05 of 14 — Official Unit 04)
 
-Subject: Mathematics · Unit 04 (M04) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 04 (M04) · Estimated Recall: 12 min · Weightage: Low (156 PYQs 2019–2026) · Try These: 63 (-12 Practice)
 
 • Core Concepts & Definitions:
 Topic 4.1 — Fundamental Principle of Counting (Addition & Multiplication Rules) & Factorial Notation

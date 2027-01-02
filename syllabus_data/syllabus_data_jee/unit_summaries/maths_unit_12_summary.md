@@ -1,6 +1,6 @@
 # Mathematics Unit 12 Summary — Unit 12: Vector Algebra (Sequence 12 of 14 — Official Unit 12)
 
-Subject: Mathematics · Unit 12 (M12) · Estimated Recall: 12 min
+Subject: Mathematics · Unit 12 (M12) · Estimated Recall: 12 min · Weightage: High (190 PYQs 2019–2026) · Try These: 79 (+4 PYQs)
 
 • Core Concepts & Definitions:
 Topic 12.1 — Vectors & Scalars, Types of Vectors, Triangle/Parallelogram Laws of Addition & Section Formula
