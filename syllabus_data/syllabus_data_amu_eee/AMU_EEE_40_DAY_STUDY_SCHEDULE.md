@@ -2,12 +2,14 @@
 
 Window: 2027-01-23 to 2027-03-03 (40 Days · 60 Units: 19 Physics, 30 Chemistry, 11 Mathematics)
 
+All sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan).
+
 • Daily Prayer-Anchored Slots (Pause/Resume Friendly · 5–10 min break buffers):
-After Fajr (05:30 AM – 08:00 AM): Core Study Block 1 (New Concepts & SVGs).
-After Zuhr (01:30 PM – 03:30 PM): Core Study Block 2 (Worked Examples & Try These).
-After Asr (03:45 PM – 05:30 PM): Core Study Block 3 (up to Maghrib).
-After Maghrib (05:45 PM – 07:15 PM): Revision — 90 min (1.5 hrs) base (~50m Summary + ~40m Expandable Deep Mind Checkpoint); scaled inline cumulative bundles on Days 5, 10, 15, 20, 25, 30, 35, and 40.
-After Isha (08:30 PM – 11:30 PM, 12:00 AM sleep buffer): Daily 30-Q Strong Quiz + Weak-Point Analysis (plus 60-Q Cumulative Mock Exam every 5th day).
+After Fajr (After Fajr (post-prayer) → 1:00 PM): Core Study Block 1 (New Concepts & SVGs).
+After Zuhr (After Zuhr (post-prayer) → Asr): Core Study Block 2 (Worked Examples & Try These).
+After Asr (After Asr (post-prayer) → Maghrib): Core Study Block 3 (up to Maghrib).
+After Maghrib (After Maghrib (post-prayer) → Isha transition): Revision — 90 min (1.5 hrs) base (~50m Summary + ~40m Expandable Deep Mind Checkpoint); scaled inline cumulative bundles on Days 5, 10, 15, 20, 25, 30, 35, and 40.
+After Isha (After Isha (post-prayer buffer) → 11:30 PM, 12:00 AM sleep buffer): Daily 30-Q Strong Quiz + Weak-Point Analysis (plus 60-Q Cumulative Mock Exam every 5th day).
 
 • 8 Cumulative Checkpoint Mock Exams (60 Qs each: 20 Phy + 20 Chem + 20 Maths · 240 Marks · 120 Mins · +4/−1 · 6 Easy / 23 Moderate / 31 High):
 amu_mock_1 — Day 05 (Jan 27, 2027) — AMU EEE Cumulative Mock Exam 1 (Days 1–5 · 60 Qs) — Inline Rev: 120m (2.0 hrs: D5 90m + D1–4 30m)

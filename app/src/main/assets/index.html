@@ -1940,9 +1940,23 @@ function migrateLegacyClass8IfNeeded() {
 }
 
 function defaultNamazConfig(classId) {
+  if (classId === "jee_main" || classId === "amu_eee") {
+    return {
+      startAnchor: "fajr",
+      configured: true,
+      startsAfterPrayer: true,
+      windows: {
+        fajr: ["After Fajr (post-prayer) → 1:00 PM"],
+        zuhr: ["After Zuhr (post-prayer) → Asr"],
+        asr: ["After Asr (post-prayer) → Maghrib"],
+        maghrib: ["After Maghrib (post-prayer) → Isha transition"],
+        isha: ["After Isha (post-prayer) → 11:30 PM"]
+      }
+    };
+  }
   return {
     startAnchor: "fajr",
-    configured: classId === "class8" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "amu_eee" || classId === "bcom_3rd_sem",
+    configured: classId === "class8" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "bcom_3rd_sem",
     windows: {
       fajr: ["Fajr – 8:00 AM"],
       zuhr: [],
@@ -3048,7 +3062,7 @@ function updateHeaderAndHero() {
   const heroSub = document.getElementById("heroSubText");
   if (heroSub) {
     heroSub.textContent = isJee
-      ? `Prayer-anchored 17-day PCM plan: After Fajr (Block 1) · After Zuhr (Block 2) · After Asr up to Maghrib ~5:30 PM (Block 3) · After Maghrib Revision (90m / 1.5 hr: ~50m Summary + ~40m Checkpoint) · After Isha 75-Q Quiz + Weak Points (up to ~11:30 PM, 12:00 AM sleep). Pause/resume freely for 5–10 min breaks.`
+      ? (currentClassId === "amu_eee" ? `Post-prayer 40-day PCM plan: After Fajr → 1:00 PM (optional breakfast/exercise break) · After Zuhr → Asr · After Asr → Maghrib · After Maghrib → Isha transition (90m Revision; scaled every 5th day) · After Isha → 11:30 PM (30-Q Quiz + Analysis; 60-Q Mock every 5th day; 12:00 AM sleep buffer).` : `Post-prayer 17-day PCM plan: After Fajr → 1:00 PM (optional breakfast/exercise break) · After Zuhr → Asr · After Asr → Maghrib · After Maghrib → Isha transition (90m Revision: ~50m Summary + ~40m Checkpoint) · After Isha → 11:30 PM (75-Q Quiz + Analysis; 12:00 AM sleep buffer).`)
       : (isGtse
       ? `Compressed 5-Day AMP-style Namaz timetable (Fajr–8:00 AM · Asr–Maghrib · Isha–10:15 PM) ahead of Dec 27 Exam: Daily 15-Q Quizzes (+4 / -1) & Sample Papers 1 & 2.`
       : (isBcom
@@ -3123,7 +3137,7 @@ function getActiveTimeSlotsList() {
     });
   }
   if (ordered.length === 0) {
-    ordered.push({ slotKey: "fajr_0", prayerId: "fajr", prayerLabel: "After Fajr", timeLabel: "Fajr – 8:00 AM", cls: "c-amber", banner: "fajr" });
+    ordered.push({ slotKey: "fajr_0", prayerId: "fajr", prayerLabel: "After Fajr", timeLabel: (currentClassId === "jee_main" || currentClassId === "amu_eee") ? "After Fajr (post-prayer) → 1:00 PM" : "Fajr – 8:00 AM", cls: "c-amber", banner: "fajr" });
   }
   return ordered;
 }
@@ -3349,7 +3363,7 @@ function openNamazSlotBuilder(isFirstTime) {
     document.getElementById("modalBody").innerHTML = `
       <div class="stack-sm">
         <p style="margin:0;font-size:12.5px;color:var(--muted);">
-          All schedules stay anchored to the 5 daily Namaz prayers. Choose your starting prayer anchor and add custom clock sub-slots between prayers. Existing progress is 100% preserved and left-out syllabus topics auto-redistribute.
+          All sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan). Choose your starting prayer anchor and customize post-prayer blocks (e.g., After Fajr → 1:00 PM with an optional internal breakfast/exercise break). Saving immediately updates your active Day Plan slots.
         </p>
         <div>
           <div style="font-size:12px;font-weight:800;margin-bottom:6px;">1. Pick Starting Namaz Anchor:</div>
@@ -3371,7 +3385,7 @@ function openNamazSlotBuilder(isFirstTime) {
       btn.addEventListener("click", () => {
         const pid = btn.dataset.addWin;
         const n = (cfg.windows[pid] || []).length + 1;
-        const defaults = { fajr: `Fajr Sub-Slot ${n} (e.g., 8:00 AM)`, zuhr: `Zuhr Sub-Slot ${n} (e.g., 1:30 PM)`, asr: `Asr Sub-Slot ${n} (e.g., 5:00 PM)`, maghrib: `Maghrib Sub-Slot ${n} (e.g., 6:45 PM)`, isha: `Isha Sub-Slot ${n} (e.g., 9:00 PM)` };
+        const defaults = { fajr: `Post-Fajr Block ${n} (e.g., After Fajr → 1:00 PM)`, zuhr: `Post-Zuhr Block ${n} (e.g., After Zuhr → Asr)`, asr: `Post-Asr Block ${n} (e.g., After Asr → Maghrib)`, maghrib: `Post-Maghrib Revision ${n} (e.g., After Maghrib → Isha transition)`, isha: `Post-Isha Block ${n} (e.g., After Isha → 11:30 PM)` };
         cfg.windows[pid].push(defaults[pid] || `Custom Slot ${n}`);
         renderModalContent();
       });
@@ -3403,8 +3417,8 @@ function openNamazSlotBuilder(isFirstTime) {
       saveState();
       closeModal();
       updateHeaderAndHero();
+      if (state.activeTab === "plan") renderPlan();
       if (state.activeDayNum) renderDayDetailContent(APP_DATA.schedule.find(x => x.day === state.activeDayNum));
-      else if (state.activeTab === "plan") renderPlan();
     },
     isFirstTime
   );
@@ -4120,16 +4134,21 @@ function renderGtseScheduleGrid(grid, filtered) {
     const badgeCls = isMockDay ? "b-blue" : isExamDay ? "b-emerald" : "b-dark";
 
     const jeeSlotCls = { fajr: "c-emerald", zuhr: "c-blue", asr: "c-indigo", maghrib: "c-amber", isha: "c-indigo" };
+    const isPostPrayerTrack = currentClassId === "jee_main" || currentClassId === "amu_eee";
+    const customWins = (isPostPrayerTrack && state.namazConfig && state.namazConfig.updatedAt && state.namazConfig.windows) ? state.namazConfig.windows : null;
     const slotsHtml = (Array.isArray(d.slots) && d.slots.length)
       ? `${d.slots.map((sl, si) => {
           const sk = `gtse_${currentClassId}_d${d.day}_s${si + 1}`;
+          const cArr = customWins && Array.isArray(customWins[sl.key]) && customWins[sl.key].length ? customWins[sl.key].join(" · ") : "";
+          const shownLabel = cArr || sl.label;
+          const shownWin = cArr ? "Custom post-prayer block" : (sl.window || "");
           return `
-            <label class="slot-row">
+            <label class="slot-row" title="Starts after completing the prayer (not at instant Adhan)">
               <input type="checkbox" data-gtse-slot="${sk}" ${state.slotsChecked[sk] ? "checked" : ""} class="slot-cb" />
-              <div><span class="${jeeSlotCls[sl.key] || "c-blue"}">${escHtml(sl.label)} (${escHtml(sl.window || "")}):</span> <span>${escHtml(sl.text || "")}</span></div>
+              <div><span class="${jeeSlotCls[sl.key] || "c-blue"}">${escHtml(shownLabel)}${shownWin ? ` (${escHtml(shownWin)})` : ""}:</span> <span>${escHtml(sl.text || "")}</span></div>
             </label>`;
         }).join("")}
-        ${d.pauseFriendly ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Pause/resume friendly — brief ${escHtml(d.breakBufferMins || "5–10")} min household breaks won't break progress or timers.</div>` : ""}`
+        ${isPostPrayerTrack ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan). Optional internal breakfast/exercise break &amp; ${escHtml(d.breakBufferMins || "5–10")} min pauses supported.</div>` : (d.pauseFriendly ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Pause/resume friendly — brief ${escHtml(d.breakBufferMins || "5–10")} min household breaks won't break progress or timers.</div>` : "")}`
       : (isExamDay
       ? `<div style="font-size:12.5px;padding:6px;">
            <p style="margin:4px 0;"><strong class="c-emerald">Morning:</strong> ${escHtml(d.fajr || "")}</p>
@@ -15698,7 +15717,7 @@ function initCloudAutoSyncScheduler() {
       .filter(m => subjFilter === "All" || m.subject === subjFilter);
 
     const slotOrder = [
-      { key: "fajr", label: "Fajr – 8:00 AM", note: dObj.fajr },
+      { key: "fajr", label: "After Fajr (post-prayer) → 1:00 PM", note: dObj.fajr },
       { key: "lateMorning", label: "Late Morning", note: dObj.lateMorning },
       { key: "asr", label: "Asr – Maghrib", note: dObj.asr },
       { key: "isha", label: "Isha – 10:15 PM (Revision)", note: dObj.isha },
