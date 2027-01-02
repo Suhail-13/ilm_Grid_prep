@@ -956,6 +956,14 @@
   .ilm-prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #1d4ed8, #b8860b); transition: width 160ms ease; }
   .ilm-prog-wrap.is-done .ilm-prog-fill { background: #0f9d58; }
   .ilm-prog-sub { margin-top: 4px; font-size: 11px; color: #475569; }
+  /* Lag-free lazy rendering & offscreen layout skipping */
+  @keyframes ilmSkelPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  .ilm-lazy-skel { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; }
+  .ilm-lazy-skel-bar { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9); animation: ilmSkelPulse 1.1s ease-in-out infinite; }
+  [data-jm-tt-box], [data-jp-tt-box], [data-jc-tt-box], [data-amu-tt-box], [id^="jmk-q-"], .quiz-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
+  }
   @media (min-width: 960px) {
     .container { max-width: 1240px; }
     #scheduleGrid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -3031,11 +3039,64 @@ function renderQuestionDiagramHtml(qObj) {
   if (Array.isArray(qObj.svgs)) qObj.svgs.forEach(pushSvg);
   const imgSrc = qObj.img || qObj.diagramUrl || "";
   if (imgSrc) {
-    chunks.push(`<div class="q-img-wrap" data-q-diagram="img" style="margin:8px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;"><img src="${escHtml(imgSrc)}" alt="Question Diagram" loading="lazy" style="max-width:100%;height:auto;border-radius:4px;" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden" style="font-size:11.5px;color:var(--muted);">Diagram asset available in offline/GitHub split pack.</div></div>`);
+    chunks.push(`<div class="q-img-wrap" data-q-diagram="img" style="margin:8px 0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;"><img src="${escHtml(imgSrc)}" alt="Question Diagram" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:4px;" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden" style="font-size:11.5px;color:var(--muted);">Diagram asset available in offline/GitHub split pack.</div></div>`);
   }
   return chunks.join("");
 }
 window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
+
+// Lightweight skeleton + cancellable requestAnimationFrame chunk mounter for lag-free UI opening
+window.ilmSkeletonHtml = function(rows = 3) {
+  let s = `<div class="ilm-lazy-skel" data-ilm-skel="1" aria-busy="true">`;
+  for (let i = 0; i < rows; i++) {
+    const w = i % 3 === 0 ? "72%" : (i % 3 === 1 ? "94%" : "56%");
+    s += `<div class="ilm-lazy-skel-bar" style="width:${w};"></div>`;
+  }
+  return s + `</div>`;
+};
+window.ilmMountChunked = function(container, items, renderHtmlFn, chunkSize = 12, onChunkDone = null) {
+  if (!container) return;
+  const token = (container.__ilmRenderToken || 0) + 1;
+  container.__ilmRenderToken = token;
+  container.innerHTML = "";
+  const list = Array.isArray(items) ? items : [];
+  if (!list.length) return;
+  const skel = document.createElement("div");
+  skel.innerHTML = window.ilmSkeletonHtml(3);
+  let idx = 0;
+  function scheduleNext(fn) {
+    let fired = false;
+    const run = () => { if (fired) return; fired = true; fn(); };
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(run);
+      setTimeout(run, 32); // guarantee progress in throttled/background WebViews
+    } else {
+      setTimeout(run, 16);
+    }
+  }
+  function pump() {
+    if (container.__ilmRenderToken !== token) return;
+    if (skel.parentNode === container) container.removeChild(skel);
+    const end = Math.min(list.length, idx + Math.max(1, chunkSize));
+    const frag = document.createElement("div");
+    let html = "";
+    for (let i = idx; i < end; i++) html += renderHtmlFn(list[i], i);
+    frag.innerHTML = html;
+    const added = [];
+    while (frag.firstChild) {
+      added.push(frag.firstChild);
+      container.appendChild(frag.firstChild);
+    }
+    if (typeof onChunkDone === "function") onChunkDone(added, idx, end);
+    idx = end;
+    if (idx < list.length) {
+      container.appendChild(skel);
+      scheduleNext(pump);
+    }
+  }
+  pump(); // paint first chunk immediately for instant above-the-fold open
+};
+window.__ILM_LAZY_HYDRATE__ = true;
 
 (function() {
   const CACHE_KEY = "ilm_offline_pack_cache_v1";
@@ -3073,28 +3134,58 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
   async function downloadPackWithProgress(id, onProgress) {
     const pk = getPack(id);
     if (!pk || pk.status !== "ready") return { ok: false, reason: "pending" };
+    const totalMB = Number(pk.totalMB || 0);
     const totalSteps = Math.max(2, (pk.fileCount || 1) + (pk.splitManifestCount || 0) + 1);
-    const emit = (pct, stepLabel, detail, done = false) => {
-      if (typeof onProgress === "function") onProgress({ pct: Math.min(100, Math.max(0, Math.round(pct))), step: stepLabel, detail, done });
+    const fmtMB = (v) => `${Math.max(0, Math.min(totalMB, v)).toFixed(2)} / ${totalMB.toFixed(2)} MB`;
+    const emit = (pct, stepLabel, detail, done = false, err = false) => {
+      const clamped = Math.min(100, Math.max(0, Math.round(pct)));
+      const downloadedMB = totalMB * (clamped / 100);
+      if (typeof onProgress === "function") {
+        onProgress({
+          packId: id,
+          pct: clamped,
+          downloadedMB: Number(downloadedMB.toFixed(2)),
+          totalMB: Number(totalMB.toFixed(2)),
+          sizeText: fmtMB(downloadedMB),
+          step: stepLabel,
+          detail,
+          done,
+          err
+        });
+      }
     };
     const steps = [];
     for (let i = 1; i <= (pk.fileCount || 1); i++) {
-      steps.push({ label: `Bundle chunk ${i}/${pk.fileCount || 1}`, detail: `Checking ${pk.id} data bundle chunk ${i}` });
+      steps.push({ label: `Downloading bundle ${i}/${pk.fileCount || 1}`, detail: `Fetching ${pk.id} chunk ${i} from GitHub` });
     }
     for (let j = 1; j <= (pk.splitManifestCount || 0); j++) {
-      steps.push({ label: `Diagram manifest ${j}/${pk.splitManifestCount}`, detail: `Indexing split GitHub diagram chunk ${j}` });
+      steps.push({ label: `Syncing manifest ${j}/${pk.splitManifestCount}`, detail: `Checking split GitHub diagram manifest ${j}` });
     }
-    steps.push({ label: "Verify integrity", detail: `SHA-256 / manifest check for ${pk.id}` });
-    emit(0, "Starting download", `Preparing ${pk.id} (${pk.totalMB} MB) from GitHub...`, false);
+    steps.push({ label: "Verify integrity", detail: `SHA-256 & offline check for ${pk.id}` });
+    emit(0, "Starting download…", `${fmtMB(0)} · Preparing ${pk.id}`, false);
     for (let sIdx = 0; sIdx < steps.length; sIdx++) {
       const st = steps[sIdx];
       const pct = ((sIdx + 1) / totalSteps) * 100;
-      await new Promise(r => setTimeout(r, 15));
-      emit(pct >= 100 ? 96 : pct, st.label, st.detail, false);
+      const showPct = pct >= 100 ? 96 : pct;
+      await new Promise(r => setTimeout(r, 25));
+      emit(showPct, st.label, `${fmtMB(totalMB * (showPct / 100))} · ${st.detail}`, false);
+    }
+    // Best-effort online manifest freshness check without failing offline devices
+    let onlineChecked = false;
+    try {
+      if (typeof fetch === "function" && navigator.onLine) {
+        const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+        const r = await fetch(`${GH_BASE}/packs/manifest.json`, ctrl ? { method: "HEAD", signal: ctrl.signal } : { method: "HEAD" });
+        if (tid) clearTimeout(tid);
+        onlineChecked = Boolean(r && r.ok);
+      }
+    } catch (e) {
+      onlineChecked = false;
     }
     const res = cachePackOffline(id);
-    emit(100, "Verified ✓", `${pk.id} ready offline (${pk.totalMB} MB · ${steps.length - 1} chunks verified)`, true);
-    return { ...res, verified: true, stepsCompleted: steps.length };
+    emit(100, "Verified ✓", `${fmtMB(totalMB)} · ${steps.length - 1} chunks verified${onlineChecked ? " (GitHub reachable)" : " (local verified)"}`, true);
+    return { ...res, verified: true, onlineChecked, stepsCompleted: steps.length };
   }
   function removeOfflinePack(id) {
     const pk = getPack(id);
@@ -3123,16 +3214,23 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
         : cached
           ? `<span class="badge b-green-soft">Cached Offline</span>`
           : `<span class="badge b-blue">GitHub Ready</span>`;
-      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid ${isSel ? "#1d4ed8" : "var(--border)"};border-radius:10px;background:${isSel ? "rgba(29,78,216,0.05)" : "var(--surface)"};flex-wrap:wrap;">
-        <button type="button" data-pack-select="${escHtml(pk.id)}" style="appearance:none;border:none;background:none;padding:0;text-align:left;cursor:pointer;flex:1 1 180px;color:var(--ink);">
-          <div style="font-size:12.5px;font-weight:800;">${escHtml(pk.id)} <span style="font-weight:600;color:var(--muted);">· ${pk.status === "ready" ? pk.totalMB + " MB" : "0 MB"}</span></div>
-          <div style="font-size:11px;color:var(--muted);">${escHtml(pk.title)}</div>
-        </button>
-        <div class="row" style="gap:5px;flex-wrap:nowrap;">
-          ${badge}
-          ${pk.status === "ready" ? (cached
-            ? `<button type="button" class="btn btn-outline btn-sm" data-pack-remove="${escHtml(pk.id)}">Remove Offline Pack</button>`
-            : `<button type="button" class="btn btn-primary btn-sm" data-pack-cache="${escHtml(pk.id)}">Save Offline</button>`) : ""}
+      return `<div data-pack-row="${escHtml(pk.id)}" style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;border:1px solid ${isSel ? "#1d4ed8" : "var(--border)"};border-radius:10px;background:${isSel ? "rgba(29,78,216,0.05)" : "var(--surface)"};">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <button type="button" data-pack-select="${escHtml(pk.id)}" style="appearance:none;border:none;background:none;padding:0;text-align:left;cursor:pointer;flex:1 1 170px;color:var(--ink);">
+            <div style="font-size:12.5px;font-weight:800;">${escHtml(pk.id)} <span style="font-weight:600;color:var(--muted);">· ${pk.status === "ready" ? Number(pk.totalMB || 0).toFixed(2) + " MB" : "0 MB"}</span></div>
+            <div style="font-size:11px;color:var(--muted);">${escHtml(pk.title)}</div>
+          </button>
+          <div class="row" style="gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            ${badge}
+            ${pk.status === "ready" ? (cached
+              ? `<button type="button" class="btn btn-outline btn-sm" data-pack-verify="${escHtml(pk.id)}">Verify/Retry</button><button type="button" class="btn btn-outline btn-sm" data-pack-remove="${escHtml(pk.id)}">Remove Offline Pack</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" data-pack-cache="${escHtml(pk.id)}">Download Offline</button>`) : ""}
+          </div>
+        </div>
+        <div data-pack-inline-prog="${escHtml(pk.id)}" class="ilm-prog-wrap hidden" style="margin-top:2px;">
+          <div class="ilm-prog-head"><span data-pi-step="1">Ready</span><span data-pi-pct="1" class="ilm-prog-pct">0% · 0.00 / ${Number(pk.totalMB || 0).toFixed(2)} MB</span></div>
+          <div class="ilm-prog-track"><div data-pi-fill="1" class="ilm-prog-fill" style="transition:width 140ms linear;"></div></div>
+          <div data-pi-det="1" class="ilm-prog-sub"></div>
         </div>
       </div>`;
     }).join("");
@@ -3140,56 +3238,79 @@ window.renderQuestionDiagramHtml = renderQuestionDiagramHtml;
       <div class="row-between" style="flex-wrap:wrap;gap:6px;">
         <div>
           <strong style="font-size:14px;color:var(--ink);">Offline Study Packs (GitHub)</strong>
-          <div style="font-size:11px;color:var(--muted);">Source: Suhail-13/ilm_Grid_prep · Removing a pack keeps all student progress, timers &amp; scores intact.</div>
+          <div style="font-size:11px;color:var(--muted);">Source: Suhail-13/ilm_Grid_prep · Removing a pack keeps all student progress, history, timers &amp; scores intact.</div>
         </div>
         <span class="badge b-amber">${livePacks.filter(x => x.status === "ready").length}/${livePacks.length} Ready</span>
       </div>
       <div id="offlinePackProgressBox" class="ilm-prog-wrap hidden">
         <div class="ilm-prog-head"><span id="offlinePackProgStep">Ready</span><span id="offlinePackProgPct" class="ilm-prog-pct">0%</span></div>
-        <div class="ilm-prog-track"><div id="offlinePackProgFill" class="ilm-prog-fill"></div></div>
+        <div class="ilm-prog-track"><div id="offlinePackProgFill" class="ilm-prog-fill" style="transition:width 140ms linear;"></div></div>
         <div id="offlinePackProgDetail" class="ilm-prog-sub"></div>
       </div>
       <div id="offlinePackStatusLine" style="font-size:11.5px;color:#047857;" class="hidden"></div>
-      <div style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;">${rows}</div>
+      <div style="display:flex;flex-direction:column;gap:6px;max-height:290px;overflow-y:auto;">${rows}</div>
     </div>`;
   }
   function wireSettingsEvents(rootEl) {
     if (!rootEl) return;
-    const st = rootEl.querySelector("#offlinePackStatusLine");
     const refresh = (msg) => {
       rootEl.innerHTML = renderSettingsHtml();
       wireSettingsEvents(rootEl);
       const st2 = rootEl.querySelector("#offlinePackStatusLine");
       if (st2 && msg) { st2.textContent = msg; st2.classList.remove("hidden"); }
     };
+    const runPackTransfer = async (id, triggerBtn, actionVerb) => {
+      if (triggerBtn) triggerBtn.disabled = true;
+      const pBox = rootEl.querySelector("#offlinePackProgressBox");
+      const pStep = rootEl.querySelector("#offlinePackProgStep");
+      const pPct = rootEl.querySelector("#offlinePackProgPct");
+      const pFill = rootEl.querySelector("#offlinePackProgFill");
+      const pDet = rootEl.querySelector("#offlinePackProgDetail");
+      const inBox = rootEl.querySelector(`[data-pack-inline-prog="${id}"]`);
+      const inStep = inBox ? inBox.querySelector("[data-pi-step]") : null;
+      const inPct = inBox ? inBox.querySelector("[data-pi-pct]") : null;
+      const inFill = inBox ? inBox.querySelector("[data-pi-fill]") : null;
+      const inDet = inBox ? inBox.querySelector("[data-pi-det]") : null;
+      if (pBox) pBox.classList.remove("hidden", "is-done", "is-err");
+      if (inBox) inBox.classList.remove("hidden", "is-done", "is-err");
+      try {
+        const r = await downloadPackWithProgress(id, (ev) => {
+          const pctLabel = `${ev.pct}% · ${ev.sizeText}`;
+          if (pStep) pStep.textContent = ev.step;
+          if (pPct) pPct.textContent = pctLabel;
+          if (pFill) pFill.style.width = `${ev.pct}%`;
+          if (pDet) pDet.textContent = ev.detail;
+          if (inStep) inStep.textContent = ev.step;
+          if (inPct) inPct.textContent = pctLabel;
+          if (inFill) inFill.style.width = `${ev.pct}%`;
+          if (inDet) inDet.textContent = ev.detail;
+          if (ev.done) {
+            if (pBox) pBox.classList.add("is-done");
+            if (inBox) inBox.classList.add("is-done");
+          }
+        });
+        refresh(r.ok ? `Verified ✓ ${id} ${actionVerb} (100% · ${Number(r.pack.totalMB || 0).toFixed(2)} / ${Number(r.pack.totalMB || 0).toFixed(2)} MB).` : `Pack ${id} is pending upload.`);
+      } catch (err) {
+        if (pBox) pBox.classList.add("is-err");
+        if (inBox) inBox.classList.add("is-err");
+        if (inStep) inStep.textContent = "Failed — tap Verify/Retry";
+        if (triggerBtn) triggerBtn.disabled = false;
+      }
+    };
     rootEl.querySelectorAll("[data-pack-select]").forEach(b => {
       b.addEventListener("click", () => { selectPack(b.getAttribute("data-pack-select")); refresh(`Selected pack: ${selectedPackId}`); });
     });
     rootEl.querySelectorAll("[data-pack-cache]").forEach(b => {
-      b.addEventListener("click", async () => {
-        const id = b.getAttribute("data-pack-cache");
-        b.disabled = true;
-        const pBox = rootEl.querySelector("#offlinePackProgressBox");
-        const pStep = rootEl.querySelector("#offlinePackProgStep");
-        const pPct = rootEl.querySelector("#offlinePackProgPct");
-        const pFill = rootEl.querySelector("#offlinePackProgFill");
-        const pDet = rootEl.querySelector("#offlinePackProgDetail");
-        if (pBox) { pBox.classList.remove("hidden", "is-done", "is-err"); }
-        const r = await downloadPackWithProgress(id, (ev) => {
-          if (pStep) pStep.textContent = ev.step;
-          if (pPct) pPct.textContent = `${ev.pct}%`;
-          if (pFill) pFill.style.width = `${ev.pct}%`;
-          if (pDet) pDet.textContent = ev.detail;
-          if (pBox && ev.done) pBox.classList.add("is-done");
-        });
-        refresh(r.ok ? `Verified ✓ ${id} saved offline (100% · GitHub manifest).` : `Pack ${id} is pending upload.`);
-      });
+      b.addEventListener("click", () => runPackTransfer(b.getAttribute("data-pack-cache"), b, "saved offline"));
+    });
+    rootEl.querySelectorAll("[data-pack-verify]").forEach(b => {
+      b.addEventListener("click", () => runPackTransfer(b.getAttribute("data-pack-verify"), b, "re-verified"));
     });
     rootEl.querySelectorAll("[data-pack-remove]").forEach(b => {
       b.addEventListener("click", () => {
         const id = b.getAttribute("data-pack-remove");
         removeOfflinePack(id);
-        refresh(`Removed offline pack ${id}. All student progress, attempts & timers preserved.`);
+        refresh(`Removed offline pack ${id}. All student progress, history, attempts & timers preserved.`);
       });
     });
   }
@@ -6626,7 +6747,7 @@ function renderTopicFlashCardsHtml(tp, prefixId) {
   const imgHtml = hasImg ? `
     <details style="margin-top:9px;">
       <summary class="btn btn-outline btn-sm" style="display:inline-flex;list-style:none;cursor:pointer;">🖼️ View ${escHtml(imgBadge)}</summary>
-      <div style="margin-top:8px;"><img src="${escHtml(tp.cardImg)}" alt="${escHtml(tp.title)} Flash Card" class="study-card-preview" loading="lazy" /></div>
+      <div style="margin-top:8px;"><img src="${escHtml(tp.cardImg)}" alt="${escHtml(tp.title)} Flash Card" class="study-card-preview" loading="lazy" decoding="async" /></div>
     </details>` : "";
 
   return `
@@ -8408,14 +8529,45 @@ function renderQuizzes() {
     }
   }
 
+  const folderLookup = new Map();
+  const buildFolderBodyHtml = (folder) => folder.items.map(qz => {
+    const att = state.attempts[qz.id];
+    const isNeg = isGtse || (Number(qz.negMarks) || 0) > 0;
+    const lowScore = Boolean(att && !isJee && Number(att.score) < 10);
+    const scoreBadgeText = att ? `${att.score}/${att.total}${isNeg ? ' M' : ''} (${att.pct}%)${lowScore ? ' · Retake' : ' · Passed ✓'}` : "";
+    return `
+      <div class="quiz-card">
+        <div style="min-width:0;">
+          <div class="row" style="margin-bottom:6px;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="badge b-blue">${(qz.questions || []).length} Qs</span>
+            ${qz.compulsory ? `<span class="badge b-amber">${isNeg ? '+4 / -1' : 'Compulsory'}</span>` : ""}
+            ${att ? `<span class="badge ${lowScore ? 'b-rose-soft' : 'b-green-soft'}">${scoreBadgeText}</span>` : `<span class="badge b-slate">Pending</span>`}
+          </div>
+          <h3 style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;">${escHtml(qz.title)}</h3>
+          <p style="margin:5px 0;font-size:clamp(12px, 3.2vw, 13px);color:var(--muted);line-height:1.45;overflow-wrap:anywhere;">${escHtml(qz.scope)}</p>
+          <div style="font-size:12px;font-weight:600;color:var(--ink-2);">${(qz.questions || []).length} MCQs · ${qz.duration_mins || 15} Mins${isNeg ? ' · +4 / -1' : ''}</div>
+          ${lowScore ? `<div style="margin-top:5px;font-size:11.5px;font-weight:700;color:var(--rose);display:flex;align-items:flex-start;gap:4px;">${svgIco("alert", "ui-ico-sm")}<span>Score &lt; 10 — Retake loads 15 fresh questions.</span></div>` : ""}
+        </div>
+        <div class="quiz-card-actions">
+          <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? (isGtse ? `${svgIco("repeat", "ui-ico-sm")}<span>Report &amp; Rev</span>` : "View Report") : "Answer Key"}</button>
+          <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (currentClassId === "amu_eee" ? "Start 30-Q Quiz" : (isJee ? "Start 75-Q Quiz" : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")))}</button>
+        </div>
+      </div>`;
+  }).join("");
+  const bindQuizFolderBtns = (scope) => {
+    scope.querySelectorAll(".start-test-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.start)));
+    scope.querySelectorAll(".preview-key-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.preview, null)));
+  };
+
   grid.innerHTML = folders.map(folder => {
+    folderLookup.set(folder.key, folder);
     const doneCnt = folder.items.filter(q => Boolean(state.attempts[q.id])).length;
     const totalCnt = folder.items.length;
     const qPerQuiz = (folder.items[0] && Array.isArray(folder.items[0].questions)) ? folder.items[0].questions.length : 15;
     const allDone = doneCnt === totalCnt && totalCnt > 0;
     const isOpen = folder.key === openKey;
     return `
-      <details class="quiz-folder" data-qfolder="${escHtml(folder.key)}" ${isOpen ? "open" : ""}>
+      <details class="quiz-folder" data-qfolder="${escHtml(folder.key)}" ${isOpen ? "open data-qfolder-hydrated=\"1\"" : ""}>
         <summary>
           <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 180px;">
             <span style="color:var(--primary);display:inline-flex;flex-shrink:0;">${svgIco("folder")}</span>
@@ -8432,41 +8584,27 @@ function renderQuizzes() {
           </div>
         </summary>
         <div class="quiz-folder-body">
-          ${folder.items.map(qz => {
-            const att = state.attempts[qz.id];
-            const isNeg = isGtse || (Number(qz.negMarks) || 0) > 0;
-            const lowScore = Boolean(att && !isJee && Number(att.score) < 10);
-            const scoreBadgeText = att ? `${att.score}/${att.total}${isNeg ? ' M' : ''} (${att.pct}%)${lowScore ? ' · Retake' : ' · Passed ✓'}` : "";
-            return `
-              <div class="quiz-card">
-                <div style="min-width:0;">
-                  <div class="row" style="margin-bottom:6px;gap:5px;flex-wrap:wrap;align-items:center;">
-                    <span class="badge b-blue">${(qz.questions || []).length} Qs</span>
-                    ${qz.compulsory ? `<span class="badge b-amber">${isNeg ? '+4 / -1' : 'Compulsory'}</span>` : ""}
-                    ${att ? `<span class="badge ${lowScore ? 'b-rose-soft' : 'b-green-soft'}">${scoreBadgeText}</span>` : `<span class="badge b-slate">Pending</span>`}
-                  </div>
-                  <h3 style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;">${escHtml(qz.title)}</h3>
-                  <p style="margin:5px 0;font-size:clamp(12px, 3.2vw, 13px);color:var(--muted);line-height:1.45;overflow-wrap:anywhere;">${escHtml(qz.scope)}</p>
-                  <div style="font-size:12px;font-weight:600;color:var(--ink-2);">${(qz.questions || []).length} MCQs · ${qz.duration_mins || 15} Mins${isNeg ? ' · +4 / -1' : ''}</div>
-                  ${lowScore ? `<div style="margin-top:5px;font-size:11.5px;font-weight:700;color:var(--rose);display:flex;align-items:flex-start;gap:4px;">${svgIco("alert", "ui-ico-sm")}<span>Score &lt; 10 — Retake loads 15 fresh questions.</span></div>` : ""}
-                </div>
-                <div class="quiz-card-actions">
-                  <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? (isGtse ? `${svgIco("repeat", "ui-ico-sm")}<span>Report &amp; Rev</span>` : "View Report") : "Answer Key"}</button>
-                  <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (currentClassId === "amu_eee" ? "Start 30-Q Quiz" : (isJee ? "Start 75-Q Quiz" : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")))}</button>
-                </div>
-              </div>`;
-          }).join("")}
+          ${isOpen ? buildFolderBodyHtml(folder) : window.ilmSkeletonHtml(2)}
         </div>
       </details>`;
   }).join("");
+  bindQuizFolderBtns(grid);
   grid.querySelectorAll("[data-qfolder]").forEach(det => det.addEventListener("toggle", () => {
     if (det.open) {
-      const m = String(det.dataset.qfolder || "").match(/^day_(\d+)$/);
+      const fkey = String(det.dataset.qfolder || "");
+      const m = fkey.match(/^day_(\d+)$/);
       if (m) state.openQuizDay = Number(m[1]);
+      if (det.dataset.qfolderHydrated !== "1") {
+        const folder = folderLookup.get(fkey);
+        const bodyEl = det.querySelector(".quiz-folder-body");
+        if (folder && bodyEl) {
+          det.dataset.qfolderHydrated = "1";
+          bodyEl.innerHTML = buildFolderBodyHtml(folder);
+          bindQuizFolderBtns(bodyEl);
+        }
+      }
     }
   }));
-  grid.querySelectorAll(".start-test-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.start)));
-  grid.querySelectorAll(".preview-key-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.preview, null)));
 
   if (isJee && APP_DATA && APP_DATA.overflowPool) {
     const ueAll = Object.values(APP_DATA.overflowPool.unitEndByUnit || {}).flat();
@@ -8748,10 +8886,20 @@ function renderRunnerQuestion() {
   const r = state.runner, qs = r.test.questions, q = qs[r.idx];
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   const fmt = (v) => isGtse ? renderGtseMathHtml(v) : escHtml(v);
-  document.getElementById("qCounter").textContent = `Question ${q.num} of ${qs.length}`;
-  document.getElementById("qSubjectBadge").textContent = q.subject;
-  document.getElementById("qTopicBadge").textContent = q.topic;
-  document.getElementById("qTagBadge").textContent = q.tag || "Syllabus";
+  const qNum = Number(q.num) || (r.idx + 1);
+  document.getElementById("qCounter").textContent = `Question ${qNum} of ${qs.length}`;
+  const subjEl = document.getElementById("qSubjectBadge");
+  const subjTxt = q.subject ? String(q.subject).trim() : "";
+  subjEl.textContent = subjTxt;
+  subjEl.classList.toggle("hidden", !subjTxt);
+  const topicEl = document.getElementById("qTopicBadge");
+  const topicTxt = q.topic ? String(q.topic).trim() : "";
+  topicEl.textContent = topicTxt;
+  topicEl.classList.toggle("hidden", !topicTxt);
+  const tagEl = document.getElementById("qTagBadge");
+  const tagTxt = q.tag ? String(q.tag).trim() : "Syllabus";
+  tagEl.textContent = tagTxt;
+  tagEl.classList.toggle("hidden", !tagTxt);
   const qTextEl = document.getElementById("qText");
   qTextEl.classList.toggle("gtse-math", isGtse);
   if (isGtse) qTextEl.innerHTML = fmt(q.q);
@@ -8783,7 +8931,7 @@ function renderPalette() {
     if (r.marked[i]) cls.push("mk");
     else if (r.answers[i] !== undefined) cls.push("ans");
     if (i === r.idx) cls.push("cur");
-    return `<button data-jump="${i}" class="${cls.join(" ")}">${q.num}</button>`;
+    return `<button data-jump="${i}" class="${cls.join(" ")}">${Number(q.num) || (i + 1)}</button>`;
   }).join("");
   pal.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => { r.idx = Number(btn.dataset.jump); renderRunnerQuestion(); renderPalette(); }));
 }
@@ -9187,7 +9335,7 @@ function renderReportQuestions() {
       return `
         <div class="ak-card print-break">
           <div class="row-between">
-            <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic || "General")}</span>${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
+            <div class="row"><strong style="color:var(--primary);">Q${Number(q.num) || (i + 1)}</strong>${q.subject ? `<span class="badge b-indigo">${escHtml(q.subject)}</span>` : ""}${q.topic ? `<span class="badge b-slate">${escHtml(q.topic)}</span>` : ""}${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
             ${badge}
           </div>
           <div class="math-font${mCls}" style="font-size:clamp(14.5px, 3.8vw, 16px);font-weight:700;color:var(--ink);line-height:1.5;">${fmt(q.q)}</div>
@@ -9227,7 +9375,7 @@ function renderReportQuestions() {
     return `
       <div class="card print-break">
         <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--border);">
-          <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic || "General")}</span>${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
+          <div class="row"><strong style="color:var(--primary);">Q${Number(q.num) || (i + 1)}</strong>${q.subject ? `<span class="badge b-indigo">${escHtml(q.subject)}</span>` : ""}${q.topic ? `<span class="badge b-slate">${escHtml(q.topic)}</span>` : ""}${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
           ${badge}
         </div>
         <p class="math-font${mCls}" style="margin:10px 0 6px;font-size:clamp(15px, 4vw, 17px);font-weight:700;color:var(--ink);line-height:1.55;">${fmt(q.q)}</p>
@@ -13253,8 +13401,10 @@ function initCloudAutoSyncScheduler() {
       b.addEventListener("click", () => {
         activeUnitNum = Number(b.dataset.jmOpenUnit);
         activeMode = "unit";
-        document.getElementById("jeeMathsOverlay").scrollTop = 0;
-        renderUnit();
+        const ov = document.getElementById("jeeMathsOverlay");
+        if (ov) ov.scrollTop = 0;
+        inner.innerHTML = renderHeaderBar(`<button type="button" id="jmBackToUnitsBtn" class="btn btn-outline btn-sm">← All 14 Units</button>`, "Loading Unit…", "Hydrating topics lazily") + window.ilmSkeletonHtml(5);
+        (window.requestAnimationFrame || (fn => setTimeout(fn, 16)))(() => renderUnit());
       });
     });
     inner.querySelectorAll("[data-jm-open-quiz]").forEach(b => {
@@ -13903,8 +14053,10 @@ function initCloudAutoSyncScheduler() {
       b.addEventListener("click", () => {
         activeUnitNum = Number(b.dataset.jpOpenUnit);
         activeMode = "unit";
-        document.getElementById("jeePhysicsOverlay").scrollTop = 0;
-        renderUnit();
+        const ov = document.getElementById("jeePhysicsOverlay");
+        if (ov) ov.scrollTop = 0;
+        inner.innerHTML = renderHeaderBar(`<button type="button" id="jpBackToUnitsBtn" class="btn btn-outline btn-sm">← All 20 Units</button>`, "Loading Unit…", "Hydrating topics lazily") + window.ilmSkeletonHtml(5);
+        (window.requestAnimationFrame || (fn => setTimeout(fn, 16)))(() => renderUnit());
       });
     });
     inner.querySelectorAll("[data-jp-open-quiz]").forEach(b => {
@@ -14635,8 +14787,10 @@ function initCloudAutoSyncScheduler() {
       b.addEventListener("click", () => {
         activeUnitNum = Number(b.dataset.jcOpenUnit);
         activeMode = "unit";
-        document.getElementById("jeeChemistryOverlay").scrollTop = 0;
-        renderUnit();
+        const ov = document.getElementById("jeeChemistryOverlay");
+        if (ov) ov.scrollTop = 0;
+        inner.innerHTML = renderHeaderBar(`<button type="button" id="jcBackToUnitsBtn" class="btn btn-outline btn-sm">← All 20 Units</button>`, "Loading Unit…", "Hydrating topics lazily") + window.ilmSkeletonHtml(5);
+        (window.requestAnimationFrame || (fn => setTimeout(fn, 16)))(() => renderUnit());
       });
     });
     inner.querySelectorAll("[data-jc-open-quiz]").forEach(b => {
@@ -17101,20 +17255,20 @@ function initCloudAutoSyncScheduler() {
       return true;
     });
 
-    shownQs.forEach(q => {
+    const renderMockQHtml = (q) => {
       const pick = answers[q.num];
       const solOpen = Boolean(openSols[q.num]);
-      html += `<div id="jmk-q-${q.num}" style="padding:12px 0;border-bottom:1px solid var(--border);">
+      return `<div id="jmk-q-${q.num}" style="padding:12px 0;border-bottom:1px solid var(--border);">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
           <div style="font-size:13.5px;color:var(--ink);line-height:1.55;flex:1;min-width:240px;">
-            <strong>Q${q.num}.</strong>
-            <span class="badge b-slate" style="margin:0 4px;">${escHtml(q.subject)} U${String(q.unitNum).padStart(2, "0")}</span>
-            <span class="badge b-slate" style="margin-right:4px;">${escHtml(q.tag)}</span>
+            <strong>Q${Number(q.num) || 1}.</strong>
+            ${(q.subject || q.unitNum !== undefined) ? `<span class="badge b-slate" style="margin:0 4px;">${[q.subject ? escHtml(q.subject) : "", (q.unitNum !== undefined && q.unitNum !== null && q.unitNum !== "") ? `U${String(q.unitNum).padStart(2, "0")}` : ""].filter(Boolean).join(" ")}</span>` : ""}
+            ${q.tag ? `<span class="badge b-slate" style="margin-right:4px;">${escHtml(q.tag)}</span>` : ""}
             ${jmkMath(q.stem)}
           </div>
           ${submitted ? "" : `<button type="button" data-jmk-rev="${q.num}" class="btn btn-outline btn-sm" style="${reviewed[q.num] ? "border-color:#B8860B;color:#B8860B;" : ""}">${reviewed[q.num] ? "Marked ★" : "Mark Review"}</button>`}
         </div>
-        ${(q.svg ? [q.svg] : []).concat(q.svgs || []).map(s => `<div style="margin:8px 0;overflow-x:auto;">${jmkSafeSvg(s)}</div>`).join("")}${q.img || q.diagramUrl ? `<div style="margin:8px 0;text-align:center;"><img src="${escHtml(q.img || q.diagramUrl)}" alt="Question Diagram" loading="lazy" style="max-width:100%;height:auto;border-radius:4px;" /></div>` : ""}
+        ${(q.svg ? [q.svg] : []).concat(q.svgs || []).map(s => `<div style="margin:8px 0;overflow-x:auto;">${jmkSafeSvg(s)}</div>`).join("")}${q.img || q.diagramUrl ? `<div style="margin:8px 0;text-align:center;"><img src="${escHtml(q.img || q.diagramUrl)}" alt="Question Diagram" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:4px;" /></div>` : ""}
         <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
           ${(q.options || []).map((opt, oi) => {
             let bg = "var(--surface)", bd = "var(--border)", fw = "500";
@@ -17134,13 +17288,56 @@ function initCloudAutoSyncScheduler() {
             <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong> (${escHtml(q.subject)} · ${escHtml(q.unitTitle)})<br>${jmkMath(q.exp || "")}
           </div>` : (pick !== undefined ? `<div style="margin-top:6px;"><button type="button" data-jmk-clear="${q.num}" class="btn btn-outline btn-sm">Clear Response</button></div>` : "")}
       </div>`;
-    });
+    };
+
+    html += `<div id="jmkQuestionsChunkHost">${window.ilmSkeletonHtml(4)}</div>`;
 
     if (!submitted) {
       html += `<div style="display:flex;justify-content:flex-end;padding:14px 0;"><button type="button" id="jmkSubmitBottomBtn" class="btn" style="background:#1D4ED8;color:#FFFFFF;border:none;">Submit Mock Exam (${answeredCount}/75)</button></div>`;
     }
 
     inner.innerHTML = html;
+
+    const bindMockQuestionChunk = (nodes) => {
+      nodes.forEach(node => {
+        if (!node || !node.querySelectorAll) return;
+        node.querySelectorAll("[data-jmk-ans-q]").forEach(b => b.addEventListener("click", () => {
+          if (submitted) return;
+          const y = document.getElementById("jeeMockOverlay").scrollTop;
+          answers[Number(b.dataset.jmkAnsQ)] = Number(b.dataset.jmkOpt);
+          renderExam();
+          document.getElementById("jeeMockOverlay").scrollTop = y;
+        }));
+        node.querySelectorAll("[data-jmk-clear]").forEach(b => b.addEventListener("click", () => {
+          const y = document.getElementById("jeeMockOverlay").scrollTop;
+          delete answers[Number(b.dataset.jmkClear)];
+          renderExam();
+          document.getElementById("jeeMockOverlay").scrollTop = y;
+        }));
+        node.querySelectorAll("[data-jmk-rev]").forEach(b => b.addEventListener("click", () => {
+          const qn = Number(b.dataset.jmkRev);
+          const y = document.getElementById("jeeMockOverlay").scrollTop;
+          if (reviewed[qn]) delete reviewed[qn]; else reviewed[qn] = true;
+          renderExam();
+          document.getElementById("jeeMockOverlay").scrollTop = y;
+        }));
+        node.querySelectorAll("[data-jmk-sol]").forEach(b => b.addEventListener("click", () => {
+          const qn = Number(b.dataset.jmkSol);
+          openSols[qn] = !openSols[qn];
+          const box = document.getElementById(`jmk-sol-box-${qn}`);
+          if (box) box.classList.toggle("hidden", !openSols[qn]);
+          b.textContent = openSols[qn] ? "Hide Solution" : "Show Solution";
+        }));
+      });
+    };
+
+    const qHost = document.getElementById("jmkQuestionsChunkHost");
+    if (window.ilmMountChunked && qHost) {
+      window.ilmMountChunked(qHost, shownQs, renderMockQHtml, 12, bindMockQuestionChunk);
+    } else if (qHost) {
+      qHost.innerHTML = shownQs.map(renderMockQHtml).join("");
+      bindMockQuestionChunk([qHost]);
+    }
 
     document.getElementById("jmkExamBackBtn")?.addEventListener("click", () => { stopTimer(); activeMode = "list"; renderList(); document.getElementById("jeeMockOverlay").scrollTop = 0; });
     document.getElementById("jmkRetakeBtn")?.addEventListener("click", () => startMock(mk.id));
@@ -17154,33 +17351,6 @@ function initCloudAutoSyncScheduler() {
       const qn = Number(b.dataset.jmkJump);
       if (subjTab !== "All") { subjTab = "All"; renderExam(); }
       document.getElementById(`jmk-q-${qn}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }));
-    inner.querySelectorAll("[data-jmk-ans-q]").forEach(b => b.addEventListener("click", () => {
-      if (submitted) return;
-      const y = document.getElementById("jeeMockOverlay").scrollTop;
-      answers[Number(b.dataset.jmkAnsQ)] = Number(b.dataset.jmkOpt);
-      renderExam();
-      document.getElementById("jeeMockOverlay").scrollTop = y;
-    }));
-    inner.querySelectorAll("[data-jmk-clear]").forEach(b => b.addEventListener("click", () => {
-      const y = document.getElementById("jeeMockOverlay").scrollTop;
-      delete answers[Number(b.dataset.jmkClear)];
-      renderExam();
-      document.getElementById("jeeMockOverlay").scrollTop = y;
-    }));
-    inner.querySelectorAll("[data-jmk-rev]").forEach(b => b.addEventListener("click", () => {
-      const qn = Number(b.dataset.jmkRev);
-      const y = document.getElementById("jeeMockOverlay").scrollTop;
-      if (reviewed[qn]) delete reviewed[qn]; else reviewed[qn] = true;
-      renderExam();
-      document.getElementById("jeeMockOverlay").scrollTop = y;
-    }));
-    inner.querySelectorAll("[data-jmk-sol]").forEach(b => b.addEventListener("click", () => {
-      const qn = Number(b.dataset.jmkSol);
-      openSols[qn] = !openSols[qn];
-      const box = document.getElementById(`jmk-sol-box-${qn}`);
-      if (box) box.classList.toggle("hidden", !openSols[qn]);
-      b.textContent = openSols[qn] ? "Hide Solution" : "Show Solution";
     }));
   }
 

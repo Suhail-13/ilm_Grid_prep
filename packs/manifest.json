@@ -4,7 +4,7 @@
   "applicationId": "com.techieverse.ilmgridprep",
   "appVersion": "2.0",
   "appBuild": 3,
-  "generatedAt": "2027-01-02T14:26:28Z",
+  "generatedAt": "2027-01-02T14:56:56Z",
   "hosting": {
     "provider": "github",
     "repository": "Suhail-13/ilm_Grid_prep",
@@ -39,14 +39,14 @@
       "version": "2.0.3",
       "removableOffline": true,
       "preservesProgressOnRemove": true,
-      "totalBytes": 23964095,
+      "totalBytes": 23964149,
       "totalMB": 22.85,
       "files": [
         {
           "path": "app/src/main/assets/data/jee_main_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/jee_main_data.js",
-          "bytes": 14398574,
-          "sha256": "828c1a1bc4803937a7bbcd4517df17e4bf8fde4df0c82e40e236a9f181e531eb",
+          "bytes": 14398628,
+          "sha256": "31b88f544ed9e4d10117ca212eabe352ea3a7be829af1fdb491562488df5080f",
           "exists": true
         },
         {
@@ -127,14 +127,14 @@
       "version": "2.0.3",
       "removableOffline": true,
       "preservesProgressOnRemove": true,
-      "totalBytes": 21263311,
+      "totalBytes": 21263365,
       "totalMB": 20.28,
       "files": [
         {
           "path": "app/src/main/assets/data/amu_eee_data.js",
           "url": "https://raw.githubusercontent.com/Suhail-13/ilm_Grid_prep/main/app/src/main/assets/data/amu_eee_data.js",
-          "bytes": 11108388,
-          "sha256": "387ba63522aadf58b8e5520016649d9a3eeb4d0477e7f73a829e12ea4cd4b2a5",
+          "bytes": 11108442,
+          "sha256": "9d4e2d3750c64328b13b993510d1a882f132d7c079516b1bdd4c35e08302961b",
           "exists": true
         },
         {

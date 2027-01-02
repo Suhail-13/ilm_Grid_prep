@@ -1,7 +1,10 @@
 name: Build ilm Grid prep Offline APK
 
 on:
-  # Disabled automatic push/tag builds while MSIX-only release mode is active
+  # APK-only tag trigger (never matches Windows MSIX 'v*' tag!)
+  push:
+    tags:
+      - 'apk-v*'
   workflow_dispatch:
 
 permissions:
@@ -58,7 +61,7 @@ jobs:
 
       - name: Verify Offline Class Data Assets
         run: |
-          for f in class8_data.js class8_hindi_data.js class9_hindi_data.js gtse_class8_data.js gtse_class10_data.js bcom_3rd_sem_data.js class10_data.js ug_data.js; do
+          for f in class8_data.js class8_hindi_data.js class9_hindi_data.js gtse_class8_data.js gtse_class10_data.js bcom_3rd_sem_data.js class10_data.js ug_data.js jee_main_data.js jee_physics_data.js jee_chemistry_data.js jee_maths_data.js jee_schedule_mocks_data.js amu_eee_data.js amu_eee_chemistry_data.js amu_eee_physics_data.js amu_eee_maths_data.js; do
             if [ ! -s "app/src/main/assets/data/$f" ]; then
               echo "Missing or empty asset: app/src/main/assets/data/$f"
               exit 1
