@@ -961,7 +961,7 @@
             <div>
               <span class="badge b-slate">Unit-Wise Syllabus</span>
               <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">Entrance Exam</div>
-              <div style="font-size:12px; color:var(--muted);">AMU EEE (Physics: 19 · Chemistry: 30 · Maths: 11 Ready) · JEE (Maths: 14 · Physics: 20 Ready) · NEET (Pending)</div>
+              <div style="font-size:12px; color:var(--muted);">JEE (Main) 2027 (54 Units · 17-Day Plan) · AMU EEE (60 Units · 40-Day Plan) · NEET (Pending)</div>
             </div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
@@ -1143,29 +1143,29 @@
         </button>
       </div>
 
-      <!-- Entrance Exam Hub (AMU EEE, JEE, NEET) -->
+      <!-- Entrance Exam Hub (JEE First, AMU EEE, NEET) -->
       <div id="gwEntranceView" class="stack-sm hidden">
         <div class="row-between" style="margin-bottom:4px;">
           <button type="button" data-pick-hub="home" class="btn btn-outline btn-sm">← Back to Home</button>
           <span class="badge b-slate">Entrance Exam</span>
         </div>
 
-        <button type="button" data-pick-hub="entrance_amu_eee" class="class-gateway-card">
+        <button type="button" data-pick-hub="entrance_jee" class="class-gateway-card">
           <div style="text-align:left;">
-            <span class="badge b-slate">Unit-Wise Only</span>
-            <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">AMU EEE</div>
-            <div style="font-size:12px; color:var(--muted);">Physics (19 Units · 119 SVGs) · Chemistry (30 Units · 124 SVGs) · Mathematics (11 Units · 31 SVGs · 40-Marks Unit Quizzes)</div>
+            <span class="badge b-slate">GTSE-Parity · 6 Sections</span>
+            <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">JEE (Main) 2027</div>
+            <div style="font-size:12px; color:var(--muted);">54 Units · 17-Day Namaz Plan (Jan 2–18) · 17 Daily 75-Q Quizzes · 3 Cumulative 75-Q Mocks (+4 / -1)</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
           </div>
         </button>
 
-        <button type="button" data-pick-hub="entrance_jee" class="class-gateway-card">
+        <button type="button" data-pick-hub="entrance_amu_eee" class="class-gateway-card">
           <div style="text-align:left;">
             <span class="badge b-slate">GTSE-Parity · 6 Sections</span>
-            <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">JEE (Main) 2027</div>
-            <div style="font-size:12px; color:var(--muted);">54 Units · 17-Day Namaz Plan (Jan 2–18) · 17 Daily 75-Q Quizzes · 3 Cumulative 75-Q Mocks (+4 / -1)</div>
+            <div style="font-size:16px; font-weight:800; color:var(--ink); margin-top:4px;">AMU EEE</div>
+            <div style="font-size:12px; color:var(--muted);">60 Units (19 Phy · 30 Chem · 11 Maths) · 40-Day Namaz Plan (23 Jan – 03 Mar 2027) · 40 Daily 35-Q Quizzes · 4 Cumulative 75-Q Mocks</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
@@ -1191,11 +1191,22 @@
           <span class="badge b-slate">AMU EEE · 60 Units Ready</span>
         </div>
 
+        <button type="button" data-pick-class="amu_eee" class="class-gateway-card">
+          <div style="text-align:left;">
+            <span class="badge b-slate" style="border-color:rgba(184,134,11,0.55);color:#B8860B;">GTSE-Parity · 6 Sections · Cloud Sync</span>
+            <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;">AMU EEE 2027 — Full 60-Unit Workspace (40-Day Plan)</div>
+            <div style="font-size:12px;color:var(--muted);">23 Jan – 03 Mar 2027 · 60 Units · 40 Daily 35-Q Quizzes · 4 Cumulative 75-Q Mocks · Inline Revision &amp; Reports</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <span id="gwCount-amu_eee" class="badge b-blue">Open</span>
+          </div>
+        </button>
+
         <button type="button" id="gwOpenAmuPlannerBtn" class="class-gateway-card">
           <div style="text-align:left;">
-            <span class="badge b-slate" style="border-color:rgba(184,134,11,0.55);color:#B8860B;">GTSE-Style Planner · Start 22 Jan 2027</span>
-            <div style="font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;">43-Day AMU EEE Study Planner</div>
-            <div style="font-size:12px;color:var(--muted);">7–8 hrs/day · 22 Jan – 05 Mar 2027 · 60 Units · 176 Topics · Namaz-Anchored Revision &amp; Quiz Checkpoints</div>
+            <span class="badge b-slate">Quick Schedule View · Start 23 Jan 2027</span>
+            <div style="font-size:15.5px;font-weight:800;color:var(--ink);margin-top:4px;">40-Day AMU EEE Study Planner</div>
+            <div style="font-size:12px;color:var(--muted);">7–8 hrs/day · 23 Jan – 03 Mar 2027 · 60 Units · 176 Topics · 5 Prayer Anchors &amp; Checkpoints</div>
           </div>
           <div style="text-align:right; flex-shrink:0;">
             <span class="badge b-blue">Open →</span>
@@ -1976,7 +1987,7 @@ function migrateLegacyClass8IfNeeded() {
 function defaultNamazConfig(classId) {
   return {
     startAnchor: "fajr",
-    configured: classId === "class8" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "bcom_3rd_sem",
+    configured: classId === "class8" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "amu_eee" || classId === "bcom_3rd_sem",
     windows: {
       fajr: ["Fajr – 8:00 AM"],
       zuhr: [],
@@ -1988,7 +1999,7 @@ function defaultNamazConfig(classId) {
 }
 
 function getSavedClassSlotKey(classId) {
-  return (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "bcom_3rd_sem") ? `amp_nts_saved_slot_${classId}` : null;
+  return (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "amu_eee" || classId === "bcom_3rd_sem") ? `amp_nts_saved_slot_${classId}` : null;
 }
 
 function isSavedSlotConfig(cfg) {
@@ -2059,7 +2070,7 @@ function loadStudentState(classId, studentId, fallbackName) {
     }
   } catch (e) {}
 
-  if (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "bcom_3rd_sem") {
+  if (classId === "class10" || classId === "ug" || classId === "class8_hindi" || classId === "class9_hindi" || classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "amu_eee" || classId === "bcom_3rd_sem") {
     if (isSavedSlotConfig(state.namazConfig)) {
       saveClassDefaultSlot(classId, state.namazConfig);
     } else {
@@ -2138,7 +2149,7 @@ function recordTryTheseSelection(topicId, qIdx, choiceIdx, ansIdx) {
   };
   const nowIso = new Date().toISOString();
   const topicMeta = getCanonicalTopicOrderMap().get(topicId) || null;
-  const isGtseClass = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtseClass = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   existing.classId = currentClassId || existing.classId || "";
   existing.questionId = key;
   existing.chapterId = topicId;
@@ -2551,7 +2562,7 @@ function normalizeLegacyStudentPayload(rawPayload, classId, classDataOpt = null)
 }
 
 function migrateAllStoredProfiles(classIdOpt = null, classDataOpt = null) {
-  const classes = classIdOpt ? [classIdOpt] : ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "jee_main", "bcom_3rd_sem", "class10", "ug"];
+  const classes = classIdOpt ? [classIdOpt] : ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "jee_main", "amu_eee", "bcom_3rd_sem", "class10", "ug"];
   classes.forEach(cid => {
     const dataObj = (cid === classIdOpt && classDataOpt) ? classDataOpt : ((window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[cid]) || null);
     getProfiles(cid).forEach(prof => {
@@ -2888,7 +2899,7 @@ async function loadClassDataAndEnter(classId) {
 
 function refreshGatewayCounts() {
   migrateLegacyClass8IfNeeded();
-  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "bcom_3rd_sem", "jee_main", "class10", "ug"].forEach(cid => {
+  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "bcom_3rd_sem", "jee_main", "amu_eee", "class10", "ug"].forEach(cid => {
     const cnt = getProfiles(cid).length;
     const el = document.getElementById(`gwCount-${cid}`);
     if (el) el.textContent = cnt > 0 ? `${cnt} Student${cnt > 1 ? "s" : ""}` : "Start Fresh";
@@ -2929,7 +2940,7 @@ function setGatewayHubView(hubOpt = null) {
     sch_amp_en: ["AMP Scholarship · English Medium", "Select Class 8th, Class 10th, or UG / Degree College"],
     sch_amp_hi: ["AMP Scholarship · Hindi Medium", "कक्षा 8 या कक्षा 9 (हिंदी माध्यम) अध्ययन कार्यक्रम चुनें"],
     sch_gtse: ["GTSE Coaching Scholarship · English Medium Only", "Select Class 8th or Class 10th"],
-    entrance: ["Assalamu Alaikum · Entrance Exam", "Select AMU EEE, JEE, or NEET (Unit-Wise Syllabus Structure)"],
+    entrance: ["Assalamu Alaikum · Entrance Exam", "Select JEE (Main) 2027, AMU EEE, or NEET (UG)"],
     entrance_amu_eee: ["AMU EEE · Unit-Wise Syllabus", "Physics (Units 01–19), Chemistry (Units 01–30) & Mathematics (Units 01–11) Ready"],
     entrance_jee: ["JEE (Main) 2027 · Unit-Wise Syllabus", "Mathematics (Units 01–14), Physics (Units 01–20) & Chemistry (Units 01–20) Ready"],
     home: ["Assalamu Alaikum & Select Your Study Program", "100% Offline Study Companion · Exam Study, Scholarship & Entrance Exam Programs"]
@@ -3000,6 +3011,7 @@ function openFirstTimeNamePrompt(classId) {
     gtse_class8: "ilm Grid prep · GTSE Class 8 (240 Marks)",
     gtse_class10: "ilm Grid prep · GTSE Class 10 (240 Marks)",
     jee_main: "ilm Grid prep · JEE (Main) 2027 (300 Marks)",
+    amu_eee: "ilm Grid prep · AMU EEE 2027 (40-Day Plan · 60 Units)",
     bcom_3rd_sem: "ilm Grid prep · B.Com 3rd Semester (5 Subjects)",
     class10: "ilm Grid prep · AMP Class 10 (Std X)",
     ug: "ilm Grid prep · AMP UG (Degree)"
@@ -3039,7 +3051,7 @@ function activateStudentProfile(classId, studentId, name) {
   const list = getProfiles(classId);
   saveProfiles(classId, list, studentId);
   loadStudentState(classId, studentId, name);
-  if (classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "bcom_3rd_sem") state.planMode = "schedule";
+  if (classId === "gtse_class8" || classId === "gtse_class10" || classId === "jee_main" || classId === "amu_eee" || classId === "bcom_3rd_sem") state.planMode = "schedule";
   updateHeaderAndHero();
   showTab("plan");
   // First-time Namaz timetable prompt for Class 10, Class 8 (Hindi), Class 9 (Hindi) & UG only when no slot is saved yet
@@ -3059,7 +3071,7 @@ function activateStudentProfile(classId, studentId, name) {
 }
 
 function updateHeaderAndHero() {
-  const isJee = currentClassId === "jee_main";
+  const isJee = currentClassId === "jee_main" || currentClassId === "amu_eee";
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || isJee;
   const isBcom = currentClassId === "bcom_3rd_sem";
   const gtseGradeLabel = currentClassId === "gtse_class10" ? "Class 10" : "Class 8";
@@ -3163,7 +3175,7 @@ function getActiveTimeSlotsList() {
 
 function renderHeroSlots() {
   const grid = document.getElementById("heroSlotGrid");
-  const isNamazTarget = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "bcom_3rd_sem";
+  const isNamazTarget = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee" || currentClassId === "bcom_3rd_sem";
   if (isNamazTarget && !(state.namazConfig && state.namazConfig.updatedAt) && APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.study_slots)) {
     grid.innerHTML = APP_DATA.meta.study_slots.map(s => `
       <div class="slot-pill">
@@ -3429,7 +3441,7 @@ function openNamazSlotBuilder(isFirstTime) {
       cfg.configured = true;
       cfg.updatedAt = Date.now();
       state.namazConfig = cfg;
-      if (currentClassId === "class10" || currentClassId === "ug" || currentClassId === "class8_hindi" || currentClassId === "class9_hindi" || currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "bcom_3rd_sem") {
+      if (currentClassId === "class10" || currentClassId === "ug" || currentClassId === "class8_hindi" || currentClassId === "class9_hindi" || currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee" || currentClassId === "bcom_3rd_sem") {
         saveClassDefaultSlot(currentClassId, cfg);
       }
       redistributeLeftOutSyllabus();
@@ -3463,7 +3475,7 @@ function openSettingsModal(skipLoader = false) {
     const inner = document.getElementById("settingsFullscreenInner");
     if (!page || !inner) return;
     const profiles = getProfiles(currentClassId);
-    const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : currentClassId === "gtse_class8" ? "GTSE Class 8" : currentClassId === "gtse_class10" ? "GTSE Class 10" : currentClassId === "jee_main" ? "JEE (Main) 2027" : currentClassId === "bcom_3rd_sem" ? "B.Com 3rd Sem" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+    const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class8_hindi" ? "कक्षा 8 (हिंदी)" : currentClassId === "class9_hindi" ? "कक्षा 9 (हिंदी)" : currentClassId === "gtse_class8" ? "GTSE Class 8" : currentClassId === "gtse_class10" ? "GTSE Class 10" : currentClassId === "jee_main" ? "JEE (Main) 2027" : currentClassId === "amu_eee" ? "AMU EEE 2027" : currentClassId === "bcom_3rd_sem" ? "B.Com 3rd Sem" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
     const logoSrc = "icon.png";
 
     const rowsHtml = profiles.map(p => {
@@ -4097,10 +4109,10 @@ function updateProgressStats() {
     document.getElementById("testsDoneText").textContent = `${doneTests} / ${totalTests} quizzes & papers`;
     return;
   }
-  if (currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main") {
+  if (currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee") {
     const syl = Array.isArray(APP_DATA.syllabus) ? APP_DATA.syllabus : [];
     const studyDays = (APP_DATA.schedule || []).filter(d => d.type !== "exam_day").length || 5;
-    const slotsPerDay = currentClassId === "jee_main" ? 5 : 3;
+    const slotsPerDay = (currentClassId === "jee_main" || currentClassId === "amu_eee") ? 5 : 3;
     const totalSlots = studyDays * slotsPerDay;
     const doneSlots = Object.keys(state.slotsChecked || {}).filter(k => k.startsWith("gtse_") && state.slotsChecked[k]).length;
     const doneMods = syl.filter(tp => tp && state.topicsDone[`topic::${tp.id}`]).length;
@@ -4196,9 +4208,9 @@ function renderGtseScheduleGrid(grid, filtered) {
       </details>` : "";
 
     const qNeedsRetake = Boolean(qAtt && Number(qAtt.score) < 10);
-    const isJeeCard = currentClassId === "jee_main";
+    const isJeeCard = currentClassId === "jee_main" || currentClassId === "amu_eee";
     const paperTitle = (pid) => pid.includes("mock_") ? `Mock Exam ${pid.split("_").pop()}` : (pid.endsWith("paper1") ? "GTSE Sample Paper 1" : "GTSE Sample Paper 2");
-    const qLbl = isJeeCard ? "75-Q Quiz" : "15-Q Quiz";
+    const qLbl = currentClassId === "amu_eee" ? "35-Q Quiz" : (isJeeCard ? "75-Q Quiz" : "15-Q Quiz");
     const revMinsCard = getRecommendedRevisionMins(d);
     const isCumRevCard = Boolean(d.isCumulativeRev && Array.isArray(d.cumRevRange) && d.cumRevRange.length === 2);
     const revBtnLabel = isCumRevCard
@@ -5250,7 +5262,7 @@ function renderScheduleGrid() {
     renderBcomScheduleGrid(grid, filtered);
     return;
   }
-  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main") && APP_DATA && APP_DATA.isGtse) {
+  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee") && APP_DATA && APP_DATA.isGtse) {
     renderGtseScheduleGrid(grid, filtered);
     return;
   }
@@ -5873,7 +5885,7 @@ function renderGtseClass8Hub(syl, q, hFilter) {
     secMap.get(secName).items.push(tp);
   });
 
-  const isJeeHub = currentClassId === "jee_main";
+  const isJeeHub = currentClassId === "jee_main" || currentClassId === "amu_eee";
   const hSel = document.getElementById("syllabusHeavinessFilter");
   if (hSel) {
     const optLabels = isJeeHub
@@ -6038,9 +6050,9 @@ function renderSyllabusBrowser() {
     renderBcomSyllabusHub(syl, q);
     return;
   }
-  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main") && APP_DATA && APP_DATA.isGtse) {
+  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee") && APP_DATA && APP_DATA.isGtse) {
     const remCnt = syl.filter(tp => !state.topicsDone[`topic::${tp.id}`]).length;
-    document.getElementById("syllabusTotalClock").textContent = `${remCnt} / ${syl.length} ${currentClassId === "jee_main" ? "Units" : "Modules"} Left`;
+    document.getElementById("syllabusTotalClock").textContent = `${remCnt} / ${syl.length} ${(currentClassId === "jee_main" || currentClassId === "amu_eee") ? "Units" : "Modules"} Left`;
     renderGtseClass8Hub(syl, q, hFilter);
     return;
   }
@@ -6497,7 +6509,7 @@ function renderJeeUnitSummaryCardHtml(ch) {
 function renderGtseRevisionSheetHtml(d) {
   const sylMap = new Map((APP_DATA && APP_DATA.syllabus || []).map(ch => [ch.id, ch]));
   const revObj = (APP_DATA && APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || {};
-  const isJeeRev = currentClassId === "jee_main";
+  const isJeeRev = currentClassId === "jee_main" || currentClassId === "amu_eee";
   if (d.type === "exam_day") {
     const chk = (APP_DATA && APP_DATA.meta && Array.isArray(APP_DATA.meta.revisionChecklist)) ? APP_DATA.meta.revisionChecklist : [];
     return `
@@ -6678,7 +6690,7 @@ function renderGtseDayDetail(d) {
   const paperId = d.sample_paper_id || "";
   const qAtt = quizId ? (state.attempts[quizId] || null) : null;
   const pAtt = paperId ? (state.attempts[paperId] || null) : null;
-  const isJeeDay = currentClassId === "jee_main";
+  const isJeeDay = currentClassId === "jee_main" || currentClassId === "amu_eee";
   const qNeedsRetake = !isJeeDay && Boolean(qAtt && Number(qAtt.score) < 10);
   const revList = (APP_DATA.dailyRevisions && Array.isArray(APP_DATA.dailyRevisions[`day_${d.day}`])) ? APP_DATA.dailyRevisions[`day_${d.day}`] : [];
   const revDone = Boolean(state.revisionsDone[`day_${d.day}`]);
@@ -6853,7 +6865,7 @@ function renderDayDetailContent(d) {
     renderBcomDayDetail(d);
     return;
   }
-  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main") && APP_DATA && APP_DATA.isGtse) {
+  if ((currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee") && APP_DATA && APP_DATA.isGtse) {
     renderGtseDayDetail(d);
     return;
   }
@@ -7442,7 +7454,7 @@ function renderSavedDoubtsList() {
 
 // --- TAB 3: DAILY REVISION PLAN (ALL CLASSES WITH PER-DAY START/PAUSE/RESET TIMER) ---
 function renderRevisionTab() {
-  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   const isBcom = currentClassId === "bcom_3rd_sem";
   const rawEntries = Object.entries(APP_DATA.dailyRevisions || {});
   const revs = rawEntries.map(([k, val]) => {
@@ -7552,7 +7564,7 @@ function renderRevisionTab() {
       const done = Boolean(state.revisionsDone[`day_${r.day}`]);
       const mins = getRecommendedRevisionMins(d);
       const isOpen = Number(selectedDay) === Number(r.day);
-      const isJeeRev = currentClassId === "jee_main";
+      const isJeeRev = currentClassId === "jee_main" || currentClassId === "amu_eee";
       const qAtt = r.quizId ? state.attempts[r.quizId] : null;
       const qNeedsRetake = !isJeeRev && Boolean(qAtt && Number(qAtt.score) < 10);
       const pAtt = r.samplePaperId ? state.attempts[r.samplePaperId] : null;
@@ -7582,7 +7594,7 @@ function renderRevisionTab() {
             <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
               <button type="button" data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">${svgIco("book", "ui-ico-sm")}<span>Open Day ${r.day} Plan</span></button>
               <div class="row" style="flex-wrap:wrap;gap:6px;">
-                ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake ${isJeeRev ? "75-Q Quiz" : "15-Q Quiz"} (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start ${isJeeRev ? "75-Q Quiz" : "15-Q Quiz"} (+4/-1)</span>`)}</button>` : ""}
+                ${r.quizId ? `<button type="button" data-rev-quiz="${escHtml(r.quizId)}" class="btn ${qNeedsRetake ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${qNeedsRetake ? `${svgIco("alert", "ui-ico-sm")}<span>Retake Required (${qAtt.score}/${qAtt.total})</span>` : (qAtt ? `${svgIco("zap", "ui-ico-sm")}<span>Retake ${currentClassId === "amu_eee" ? "35-Q Quiz" : (isJeeRev ? "75-Q Quiz" : "15-Q Quiz")} (${qAtt.score}/${qAtt.total})</span>` : `${svgIco("zap", "ui-ico-sm")}<span>Start ${currentClassId === "amu_eee" ? "35-Q Quiz" : (isJeeRev ? "75-Q Quiz" : "15-Q Quiz")} (+4/-1)</span>`)}</button>` : ""}
                 ${r.samplePaperId ? `<button type="button" data-rev-quiz="${escHtml(r.samplePaperId)}" class="btn btn-emerald btn-sm">${svgIco("file", "ui-ico-sm")}<span>${pAtt ? `Retake ${r.samplePaperId.includes("mock_") ? `Mock Exam ${r.samplePaperId.split("_").pop()}` : `GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"}`} (${pAtt.score}/${pAtt.total})` : `Start ${r.samplePaperId.includes("mock_") ? `Mock Exam ${r.samplePaperId.split("_").pop()}` : `GTSE ${r.samplePaperId.endsWith("paper1") ? "Sample Paper 1" : "Sample Paper 2"}`}`}</span></button>` : ""}
               </div>
             </div>
@@ -7660,7 +7672,7 @@ function renderRevisionTab() {
         const sylM = new Map((APP_DATA.syllabus || []).map(ch => [ch.id, ch]));
         const cUnits = ((cSch && cSch.modules) || []).map(id => sylM.get(id)).filter(Boolean);
         const cpLbl = cd.dataset.cumCplbl || "cumulative pool";
-        cHost.innerHTML = cUnits.map(ch => (currentClassId === "jee_main" && ch.isPerTopicJee) ? `
+        cHost.innerHTML = cUnits.map(ch => ((currentClassId === "jee_main" || currentClassId === "amu_eee") && ch.isPerTopicJee) ? `
           <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" style="margin-bottom:8px;" open>
             <summary><span style="flex:1;min-width:0;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-blue">Summary + ${(ch.topics||[]).length} Topics</span></summary>
             <div class="syl-body gtse-math">
@@ -7678,7 +7690,7 @@ function renderRevisionTab() {
       });
     });
   };
-  if (currentClassId === "jee_main") {
+  if (currentClassId === "jee_main" || currentClassId === "amu_eee") {
     bindCumDayLazy(listEl);
     listEl.querySelectorAll("details[id^='rev-day-']").forEach(det => det.addEventListener("toggle", () => {
       if (!det.open) return;
@@ -7755,7 +7767,7 @@ function pickBalancedQuestions(pool, needed, pickedList, pickedStemSet, tagLabel
 }
 
 function buildDistinctRetakeTest(baseTest) {
-  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   const targetCount = (baseTest.questions && baseTest.questions.length) ? baseTest.questions.length : 15;
   const prevAtt = state.attempts[baseTest.id] || null;
   const prevHist = getTestAttemptHistoryList(prevAtt);
@@ -7864,7 +7876,7 @@ function buildDistinctRetakeTest(baseTest) {
 
 function renderQuizzes() {
   const quizzes = getAllQuizzesList();
-  const isJee = currentClassId === "jee_main";
+  const isJee = currentClassId === "jee_main" || currentClassId === "amu_eee";
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || isJee;
   const isBcom = currentClassId === "bcom_3rd_sem";
   document.getElementById("quizzesPageTitle").textContent = isJee
@@ -7961,7 +7973,7 @@ function renderQuizzes() {
                 </div>
                 <div class="quiz-card-actions">
                   <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? (isGtse ? `${svgIco("repeat", "ui-ico-sm")}<span>Report &amp; Rev</span>` : "View Report") : "Answer Key"}</button>
-                  <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (isJee ? "Start 75-Q Quiz" : (isGtse ? "Start 15-Q Quiz" : "Start Quiz"))}</button>
+                  <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? `${svgIco("refresh", "ui-ico-sm")}<span>Retake Quiz</span>` : (currentClassId === "amu_eee" ? "Start 35-Q Quiz" : (isJee ? "Start 75-Q Quiz" : (isGtse ? "Start 15-Q Quiz" : "Start Quiz")))}</button>
                 </div>
               </div>`;
           }).join("")}
@@ -8082,7 +8094,7 @@ function renderExams() {
     if (oa !== ob) return oa - ob;
     return String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true });
   });
-  const isJeeEx = currentClassId === "jee_main";
+  const isJeeEx = currentClassId === "jee_main" || currentClassId === "amu_eee";
   const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || isJeeEx;
   const gtseStd = currentClassId === "gtse_class10" ? "10" : "8";
   const isNtsPaper = (p) => Boolean(p && (p.paperType === "nts" || /\bNTS\b/i.test(String(p.title || ""))));
@@ -8092,9 +8104,11 @@ function renderExams() {
   const samples = isGtse ? [...ntsArchiveFromExams, ...rawSamples] : rawSamples;
   const exHead = document.querySelector("#tab-exams h2");
   if (exHead) {
-    exHead.textContent = isJeeEx ? "JEE (Main) 2027 — 3 Cumulative PYQ Mock Exams (Day 5, 10 & 15)" : (isGtse ? `GTSE Class ${gtseStd} Sample Papers (GTSE Sample Paper 1 & 2)` : "3 Scheduled Cumulative Mock Exams (9:00 PM – 10:30 PM)");
+    exHead.textContent = currentClassId === "amu_eee" ? "AMU EEE 2027 — 4 Cumulative Checkpoint Mock Exams (Day 10, 20, 30 & 40)" : isJeeEx ? "JEE (Main) 2027 — 3 Cumulative PYQ Mock Exams (Day 5, 10 & 15)" : (isGtse ? `GTSE Class ${gtseStd} Sample Papers (GTSE Sample Paper 1 & 2)` : "3 Scheduled Cumulative Mock Exams (9:00 PM – 10:30 PM)");
   }
-  document.getElementById("examsPageSub").textContent = isJeeEx
+  document.getElementById("examsPageSub").textContent = currentClassId === "amu_eee"
+    ? "Cumulative AMU EEE papers (Days 1–10, 1–20, 1–30, 1–40): 75 MCQs (25 Physics + 25 Chemistry + 25 Mathematics) · 300 Marks · 180 Mins · +4 / -1 · Zero Overlap."
+    : isJeeEx
     ? "Cumulative JEE-pattern papers: 75 MCQs (25 Physics + 25 Chemistry + 25 Mathematics) · 300 Marks · 180 Mins · +4 Correct, -1 Wrong · Zero Overlap."
     : (isGtse
     ? `Primary Study-Plan Papers for GTSE Class ${gtseStd}: 60 MCQs (30 Maths + 15 Science + 15 MAT) · 240 Marks · 120 Mins · +4 Correct, -1 Wrong.`
@@ -8253,7 +8267,7 @@ function startCountdown() {
 
 function renderRunnerQuestion() {
   const r = state.runner, qs = r.test.questions, q = qs[r.idx];
-  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   const fmt = (v) => isGtse ? renderGtseMathHtml(v) : escHtml(v);
   document.getElementById("qCounter").textContent = `Question ${q.num} of ${qs.length}`;
   document.getElementById("qSubjectBadge").textContent = q.subject;
@@ -8466,7 +8480,7 @@ function buildRevisedSyllabusData(test, attempt) {
 function renderRevisedSyllabusCard(test, attempt) {
   const cardEl = document.getElementById("reportRevisedSyllabusCard");
   if (!cardEl) return;
-  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   if (!attempt || !isGtse) {
     cardEl.classList.add("hidden");
     cardEl.innerHTML = "";
@@ -8563,7 +8577,7 @@ function openReport(testId, attemptIdxOpt = null, initialFilterOpt = null) {
   hideAllViews();
   replayOpenAnim(document.getElementById("view-report"));
 
-  const lowScore = Boolean(attempt && currentClassId !== "jee_main" && !test.is_full_exam && attempt.score < 10);
+  const lowScore = Boolean(attempt && currentClassId !== "jee_main" && currentClassId !== "amu_eee" && !test.is_full_exam && attempt.score < 10);
   const retakeBtn = document.getElementById("retakeFromReportBtn");
   if (retakeBtn) {
     retakeBtn.textContent = !test.is_full_exam ? (lowScore ? "⚠️ Retake Required (Fresh 15 Qs)" : "🔄 Retake Quiz (Fresh Qs)") : (test.is_sample_paper ? "Retake Official Paper" : "Retake Full Exam");
@@ -8677,7 +8691,7 @@ function renderReportQuestions() {
     return;
   }
 
-  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   const fmt = (v) => isGtse ? renderGtseMathHtml(v) : escHtml(v);
   const mCls = isGtse ? " gtse-math" : "";
 
@@ -8773,7 +8787,7 @@ const _openedTryDayKeys = new Set();
 const _selectedAttemptHistoryIdx = {};
 
 function isTargetReportClass(cid = currentClassId) {
-  return cid === "class8" || cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "jee_main" || cid === "bcom_3rd_sem" || cid === "class10" || cid === "ug";
+  return cid === "class8" || cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "jee_main" || cid === "amu_eee" || cid === "bcom_3rd_sem" || cid === "class10" || cid === "ug";
 }
 
 function formatReportShortDate(rawDate, dayNum, classId) {
@@ -8789,6 +8803,7 @@ function formatReportShortDate(rawDate, dayNum, classId) {
   if (Number(dayNum) >= 1 && Number(dayNum) < 900) {
     if (classId === "bcom_3rd_sem") return Number(dayNum) <= 11 ? `Dec ${20 + Number(dayNum)}` : `Jan ${Number(dayNum) - 11}`;
     if (classId === "jee_main") return `Jan ${1 + Number(dayNum)}`;
+    if (classId === "amu_eee") { const _dt = new Date(Date.UTC(2027, 0, 22 + Number(dayNum))); return _dt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
     if (classId === "gtse_class8" || classId === "gtse_class10") return `Dec ${21 + Number(dayNum)}`;
     const startCal = classId === "class8" ? 6 : (classId === "class8_hindi" || classId === "class9_hindi") ? 10 : 2;
     return `Dec ${startCal + Number(dayNum) - 1}`;
@@ -8798,7 +8813,7 @@ function formatReportShortDate(rawDate, dayNum, classId) {
 
 function getReportDayFolderDefs(classId = currentClassId, classDataOpt = APP_DATA) {
   if (!isTargetReportClass(classId)) return [];
-  const totalDays = classId === "jee_main" ? 20 : (classId === "gtse_class8" || classId === "gtse_class10") ? 6 : classId === "class8" ? 11 : (classId === "class8_hindi" || classId === "class9_hindi") ? 10 : 15;
+  const totalDays = classId === "amu_eee" ? 40 : classId === "jee_main" ? 20 : (classId === "gtse_class8" || classId === "gtse_class10") ? 6 : classId === "class8" ? 11 : (classId === "class8_hindi" || classId === "class9_hindi") ? 10 : 15;
   const sched = (classDataOpt && Array.isArray(classDataOpt.schedule)) ? classDataOpt.schedule : [];
   const defs = [];
   const seenDays = new Set();
@@ -8878,7 +8893,7 @@ function renderReportsDashboard() {
   const totalQs = allAttempts.reduce((s, a) => s + (Number(a.questionCount || a.total) || 0), 0);
   const avgAcc = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
   const bestExamObj = examAttempts.length ? examAttempts.reduce((best, cur) => (Number(cur.score) > Number(best.score) ? cur : best), examAttempts[0]) : null;
-  const isJeeReport = currentClassId === "jee_main";
+  const isJeeReport = currentClassId === "jee_main" || currentClassId === "amu_eee";
   const isGtseReport = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || isJeeReport;
   const bestExam = bestExamObj ? `${bestExamObj.score}/${bestExamObj.total || (isJeeReport ? 300 : isGtseReport ? 240 : 100)}` : "—";
 
@@ -8944,7 +8959,7 @@ function renderReportsDashboard() {
             : finalIdx;
           const activeAttempt = hist[activeIdx] || a;
           const finalAttempt = hist[finalIdx] || a;
-          const lowScore = currentClassId !== "jee_main" && !a.is_full_exam && (Number(finalAttempt.score) || 0) < 10;
+          const lowScore = currentClassId !== "jee_main" && currentClassId !== "amu_eee" && !a.is_full_exam && (Number(finalAttempt.score) || 0) < 10;
           const snap = getReportTestSnapshot(a.testId, activeIdx);
           const orderedQs = snap && Array.isArray(snap.questions)
             ? snap.questions.map((q, qi) => ({ q, qi })).sort((x, y) => (Number(x.q.num) || (x.qi + 1)) - (Number(y.q.num) || (y.qi + 1)))
@@ -9098,7 +9113,7 @@ function renderTryTheseReport() {
   const toggleBtn = document.getElementById("toggleTryHistoryBtn");
   if (!listEl || !badgeEl || !isTargetReportClass(currentClassId)) return;
 
-  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main";
+  const isGtse = currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main" || currentClassId === "amu_eee";
   const fmt = (v) => isGtse ? renderGtseMathHtml(v) : escHtml(v);
   const mCls = isGtse ? " gtse-math" : "";
   const trySubEl = document.querySelector("#tryTheseReportCard p");
@@ -11197,6 +11212,7 @@ const REMOTE_CLASS9_HINDI_PREFIX = "hi9__";
 const REMOTE_GTSE8_PREFIX = "gtse8__";
 const REMOTE_GTSE10_PREFIX = "gtse10__";
 const REMOTE_JEE_MAIN_PREFIX = "jeemain__";
+const REMOTE_AMU_EEE_PREFIX = "amueee__";
 const REMOTE_BCOM3_PREFIX = "bcom3__";
 function encodeRemoteClassAndChild(localClassId, localChildId) {
   const sid = String(localChildId || "");
@@ -11236,6 +11252,12 @@ function encodeRemoteClassAndChild(localClassId, localChildId) {
       remoteChildId: sid.startsWith(REMOTE_JEE_MAIN_PREFIX) ? sid : (REMOTE_JEE_MAIN_PREFIX + sid)
     };
   }
+  if (localClassId === "amu_eee") {
+    return {
+      remoteClassId: "class10",
+      remoteChildId: sid.startsWith(REMOTE_AMU_EEE_PREFIX) ? sid : (REMOTE_AMU_EEE_PREFIX + sid)
+    };
+  }
   return { remoteClassId: localClassId, remoteChildId: sid };
 }
 function decodeRemoteClassAndChild(remoteClassId, remoteChildId, progressDataOpt = null) {
@@ -11268,6 +11290,12 @@ function decodeRemoteClassAndChild(remoteClassId, remoteChildId, progressDataOpt
     return {
       localClassId: "jee_main",
       localChildId: rid.startsWith(REMOTE_JEE_MAIN_PREFIX) ? rid.slice(REMOTE_JEE_MAIN_PREFIX.length) : rid
+    };
+  }
+  if (remoteClassId === "class10" && (rid.startsWith(REMOTE_AMU_EEE_PREFIX) || (progressDataOpt && progressDataOpt.__ampClassId === "amu_eee"))) {
+    return {
+      localClassId: "amu_eee",
+      localChildId: rid.startsWith(REMOTE_AMU_EEE_PREFIX) ? rid.slice(REMOTE_AMU_EEE_PREFIX.length) : rid
     };
   }
   if (remoteClassId === "ug" && (rid.startsWith(REMOTE_BCOM3_PREFIX) || (progressDataOpt && progressDataOpt.__ampClassId === "bcom_3rd_sem"))) {
@@ -11333,7 +11361,7 @@ function applyCloudRecordsToLocal(children, reports, uid = null) {
     : [];
 
   // Ensure any deleted profiles are cleanly purged locally
-  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "jee_main", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
+  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "jee_main", "amu_eee", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
     const localList = getProfiles(cid);
     const activeFiltered = localList.filter(p => {
       if (!p || !p.id) return false;
@@ -11501,7 +11529,7 @@ async function syncAllToCloud(isAuto = false) {
   const childRows = [];
   const reportRows = [];
   const nowIso = new Date().toISOString();
-  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "jee_main", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
+  ["class8", "class8_hindi", "class9_hindi", "gtse_class8", "gtse_class10", "jee_main", "amu_eee", "bcom_3rd_sem", "class10", "ug"].forEach(cid => {
     getProfiles(cid).forEach(p => {
       if (!p || !p.id || getProfileDeletedAt(meta, cid, p.id) > 0) return;
       const enc = encodeRemoteClassAndChild(cid, p.id);
@@ -11510,7 +11538,7 @@ async function syncAllToCloud(isAuto = false) {
         const raw = localStorage.getItem(getProfileKey(cid, p.id));
         if (raw) {
           const parsedPayload = JSON.parse(raw);
-          if ((cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "jee_main" || cid === "bcom_3rd_sem") && parsedPayload && typeof parsedPayload === "object") {
+          if ((cid === "class8_hindi" || cid === "class9_hindi" || cid === "gtse_class8" || cid === "gtse_class10" || cid === "jee_main" || cid === "amu_eee" || cid === "bcom_3rd_sem") && parsedPayload && typeof parsedPayload === "object") {
             parsedPayload.__ampClassId = cid;
           }
           reportRows.push({
@@ -12126,7 +12154,7 @@ function initCloudAutoSyncScheduler() {
               <button type="button" data-amu-tt-sol="${escHtml(key)}" class="btn btn-outline btn-sm">Show Solution</button>
             </div>
             <div id="amu-sol-${escHtml(key)}" class="hidden" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${amuRenderInline(qq.exp || "See step-by-step concept above.")}
+              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${renderGtseSolutionHtml(qq.exp || "See step-by-step concept above.", String.fromCharCode(65 + qq.ans), (qq.options || [])[qq.ans] || "")}
             </div>
           </div>`;
         });
@@ -12254,7 +12282,7 @@ function initCloudAutoSyncScheduler() {
             <button type="button" data-amu-q-sol="${i}" class="btn btn-outline btn-sm">${solVisible ? "Hide Solution" : "Show Solution"}</button>
           </div>
           <div class="${solVisible ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${amuRenderInline(q.exp || "")}
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${renderGtseSolutionHtml(q.exp || "", String.fromCharCode(65 + q.ans), (q.options || [])[q.ans] || "")}
           </div>` : ""}
       </div>`;
     });
@@ -12742,7 +12770,7 @@ function initCloudAutoSyncScheduler() {
               <button type="button" data-jm-tt-sol="${escHtml(key)}" class="btn btn-outline btn-sm">Show Solution</button>
             </div>
             <div id="jm-sol-${escHtml(key)}" class="hidden" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${jmRenderInline(qq.exp || "See step-by-step concept above.")}
+              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${renderGtseSolutionHtml(qq.exp || "See step-by-step concept above.", String.fromCharCode(65 + qq.ans), (qq.options || [])[qq.ans] || "")}
             </div>
           </div>`;
         });
@@ -12869,7 +12897,7 @@ function initCloudAutoSyncScheduler() {
             <button type="button" data-jm-q-sol="${i}" class="btn btn-outline btn-sm">${solVisible ? "Hide Solution" : "Show Solution"}</button>
           </div>
           <div class="${solVisible ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${jmRenderInline(q.exp || "")}
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${renderGtseSolutionHtml(q.exp || "", String.fromCharCode(65 + q.ans), (q.options || [])[q.ans] || "")}
           </div>` : ""}
       </div>`;
     });
@@ -13391,7 +13419,7 @@ function initCloudAutoSyncScheduler() {
               <button type="button" data-jp-tt-sol="${escHtml(key)}" class="btn btn-outline btn-sm">Show Solution</button>
             </div>
             <div id="jp-sol-${escHtml(key)}" class="hidden" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${jpRenderInline(qq.exp || "See step-by-step concept above.")}
+              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${renderGtseSolutionHtml(qq.exp || "See step-by-step concept above.", String.fromCharCode(65 + qq.ans), (qq.options || [])[qq.ans] || "")}
             </div>
           </div>`;
         });
@@ -13518,7 +13546,7 @@ function initCloudAutoSyncScheduler() {
             <button type="button" data-jp-q-sol="${i}" class="btn btn-outline btn-sm">${solVisible ? "Hide Solution" : "Show Solution"}</button>
           </div>
           <div class="${solVisible ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${jpRenderInline(q.exp || "")}
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${renderGtseSolutionHtml(q.exp || "", String.fromCharCode(65 + q.ans), (q.options || [])[q.ans] || "")}
           </div>` : ""}
       </div>`;
     });
@@ -14122,7 +14150,7 @@ function initCloudAutoSyncScheduler() {
               <button type="button" data-jc-tt-sol="${escHtml(key)}" class="btn btn-outline btn-sm">Show Solution</button>
             </div>
             <div id="jc-sol-${escHtml(key)}" class="hidden" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${jcRenderInline(qq.exp || "See step-by-step concept above.")}
+              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${renderGtseSolutionHtml(qq.exp || "See step-by-step concept above.", String.fromCharCode(65 + qq.ans), (qq.options || [])[qq.ans] || "")}
             </div>
           </div>`;
         });
@@ -14249,7 +14277,7 @@ function initCloudAutoSyncScheduler() {
             <button type="button" data-jc-q-sol="${i}" class="btn btn-outline btn-sm">${solVisible ? "Hide Solution" : "Show Solution"}</button>
           </div>
           <div class="${solVisible ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${jcRenderInline(q.exp || "")}
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${renderGtseSolutionHtml(q.exp || "", String.fromCharCode(65 + q.ans), (q.options || [])[q.ans] || "")}
           </div>` : ""}
       </div>`;
     });
@@ -14730,7 +14758,7 @@ function initCloudAutoSyncScheduler() {
               <button type="button" data-am-tt-sol="${escHtml(key)}" class="btn btn-outline btn-sm">Show Solution</button>
             </div>
             <div id="am-sol-${escHtml(key)}" class="hidden" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${amRenderInline(qq.exp || "See step-by-step concept above.")}
+              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${renderGtseSolutionHtml(qq.exp || "See step-by-step concept above.", String.fromCharCode(65 + qq.ans), (qq.options || [])[qq.ans] || "")}
             </div>
           </div>`;
         });
@@ -14857,7 +14885,7 @@ function initCloudAutoSyncScheduler() {
             <button type="button" data-am-q-sol="${i}" class="btn btn-outline btn-sm">${solVisible ? "Hide Solution" : "Show Solution"}</button>
           </div>
           <div class="${solVisible ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${amRenderInline(q.exp || "")}
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${renderGtseSolutionHtml(q.exp || "", String.fromCharCode(65 + q.ans), (q.options || [])[q.ans] || "")}
           </div>` : ""}
       </div>`;
     });
@@ -15406,7 +15434,7 @@ function initCloudAutoSyncScheduler() {
               <button type="button" data-ac-tt-sol="${escHtml(key)}" class="btn btn-outline btn-sm">Show Solution</button>
             </div>
             <div id="ac-sol-${escHtml(key)}" class="hidden" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${acRenderInline(qq.exp || "See step-by-step concept above.")}
+              <strong>Answer: ${String.fromCharCode(65 + qq.ans)}</strong>${qq.ansNote ? ` ${escHtml(qq.ansNote)}` : ""}<br>${renderGtseSolutionHtml(qq.exp || "See step-by-step concept above.", String.fromCharCode(65 + qq.ans), (qq.options || [])[qq.ans] || "")}
             </div>
           </div>`;
         });
@@ -15533,7 +15561,7 @@ function initCloudAutoSyncScheduler() {
             <button type="button" data-ac-q-sol="${i}" class="btn btn-outline btn-sm">${solVisible ? "Hide Solution" : "Show Solution"}</button>
           </div>
           <div class="${solVisible ? "" : "hidden"}" style="margin-top:8px;padding:8px 10px;border-left:3px solid #B8860B;background:var(--surface);font-size:13px;line-height:1.58;color:var(--ink);">
-            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${acRenderInline(q.exp || "")}
+            <strong>Answer: ${String.fromCharCode(65 + q.ans)}</strong><br>${renderGtseSolutionHtml(q.exp || "", String.fromCharCode(65 + q.ans), (q.options || [])[q.ans] || "")}
           </div>` : ""}
       </div>`;
     });
@@ -15850,7 +15878,7 @@ function initCloudAutoSyncScheduler() {
     ov.classList.remove("hidden");
     ov.scrollTop = 0;
     if (!schedDays) {
-      inner.innerHTML = `<div style="padding:36px 12px;text-align:center;color:var(--muted);font-weight:600;">Loading AMU EEE 43-Day GTSE-Style Study Planner...</div>`;
+      inner.innerHTML = `<div style="padding:36px 12px;text-align:center;color:var(--muted);font-weight:600;">Loading AMU EEE 40-Day Study Planner (23 Jan – 03 Mar 2027)...</div>`;
       try {
         window.__ENTRANCE_DATA__ = window.__ENTRANCE_DATA__ || {};
         const pick = () => window.__ENTRANCE_DATA__.amu_eee_physics || window.__ENTRANCE_DATA__.amu_eee_chemistry || window.__ENTRANCE_DATA__.amu_eee_maths;
