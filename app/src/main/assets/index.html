@@ -966,6 +966,8 @@
   }
   *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
   .day-card:active, .card:active { transform: none !important; background-color: var(--surface) !important; }
+  .day-card, details.syl-acc { content-visibility: auto; contain-intrinsic-size: auto 160px; }
+  details.ilm-syl-data-acc > summary::-webkit-details-marker { display: none; }
   @media (min-width: 960px) {
     .container { max-width: 1240px; }
     #scheduleGrid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -3791,7 +3793,7 @@ function openSettingsModal(skipLoader = false) {
           <span class="badge b-blue">${cLabel} · Settings</span>
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 0 8px;">
-          ${logoSrc ? `<img class="welcome-icon" width="104" height="104" style="display:block;margin:0 auto 10px;" src="${logoSrc}" alt="ilm Grid prep Logo" />` : ""}
+          ${logoSrc ? `<img class="welcome-icon" width="104" height="104" decoding="async" style="display:block;margin:0 auto 10px;" src="${logoSrc}" alt="ilm Grid prep Logo" />` : ""}
           <span class="gw-brand-badge" style="margin:0 auto 6px;">ilm Grid prep</span>
           <h2 style="margin:2px 0 2px;font-size:20px;font-weight:800;color:var(--ink);">Settings &amp; ${cLabel} Profiles</h2>
           <p style="margin:0;font-size:12.5px;color:var(--muted);">Manage cloud sync, child profiles, study theme &amp; schedule slots</p>
@@ -6421,6 +6423,7 @@ function renderGtseClass8Hub(syl, q, hFilter) {
 }
 
 function renderSyllabusBrowser() {
+  if (!APP_DATA) return;
   const q = (document.getElementById("syllabusSearchInput").value || "").trim().toLowerCase();
   const hFilter = document.getElementById("syllabusHeavinessFilter").value;
   const syl = APP_DATA.syllabus || [];
@@ -9839,7 +9842,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.getElementById("syllabusSearchInput").addEventListener("input", renderSyllabusBrowser);
+  let _sylSearchTimer = null;
+  document.getElementById("syllabusSearchInput").addEventListener("input", () => {
+    clearTimeout(_sylSearchTimer);
+    _sylSearchTimer = setTimeout(renderSyllabusBrowser, 120);
+  });
   document.getElementById("syllabusHeavinessFilter").addEventListener("change", renderSyllabusBrowser);
 
   document.getElementById("backFromDayBtn").addEventListener("click", () => showTab("plan"));
