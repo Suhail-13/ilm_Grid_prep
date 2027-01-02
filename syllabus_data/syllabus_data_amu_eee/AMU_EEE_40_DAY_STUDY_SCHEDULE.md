@@ -4,7 +4,7 @@ Window: 2027-01-23 to 2027-03-03 (40 Days · 60 Units: 19 Physics, 30 Chemistry,
 
 All sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan).
 
-• Daily Prayer-Anchored Slots (Pause/Resume Friendly · 5–10 min break buffers):
+• Daily Prayer-Anchored Slots (Pause/Resume Friendly · 10–15 min break buffers):
 After Fajr (After Fajr (post-prayer) → 1:00 PM): Core Study Block 1 (New Concepts & SVGs).
 After Zuhr (After Zuhr (post-prayer) → Asr): Core Study Block 2 (Worked Examples & Try These).
 After Asr (After Asr (post-prayer) → Maghrib): Core Study Block 3 (up to Maghrib).

@@ -389,6 +389,14 @@
     .c-amber { color: var(--amber); font-weight: 700; }
     .c-emerald { color: var(--emerald); font-weight: 700; }
     .c-blue { color: var(--primary); font-weight: 700; }
+  .c-indigo { color: #b8860b; font-weight: 700; }
+  .c-gold { color: #b8860b; font-weight: 700; }
+  .prayer-slot-row { border-left: 3px solid #cbd5e1; padding-left: 9px !important; border-radius: 0 8px 8px 0; background: #ffffff; }
+  .prayer-slot-fajr { border-left-color: #0f9d58; }
+  .prayer-slot-zuhr { border-left-color: #1d4ed8; }
+  .prayer-slot-asr { border-left-color: #b8860b; }
+  .prayer-slot-maghrib { border-left-color: #c59b27; }
+  .prayer-slot-isha { border-left-color: #1d4ed8; background: #f8fafc; }
 
     /* Day Study Room */
     .slot-banner { border-radius: 14px; padding: 13px 15px; border: 1px solid; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -2101,11 +2109,11 @@ function defaultNamazConfig(classId) {
       configured: true,
       startsAfterPrayer: true,
       windows: {
-        fajr: ["After Fajr (post-prayer) → 1:00 PM"],
-        zuhr: ["After Zuhr (post-prayer) → Asr"],
-        asr: ["After Asr (post-prayer) → Maghrib"],
-        maghrib: ["After Maghrib (post-prayer) → Isha transition"],
-        isha: ["After Isha (post-prayer) → 11:30 PM"]
+        fajr: ["Fajr – 1:00 PM (post-prayer start)"],
+        zuhr: ["Zuhr – Asr (post-prayer start)"],
+        asr: ["Asr – Maghrib (post-prayer start)"],
+        maghrib: ["Maghrib – Isha (Revision · post-prayer start)"],
+        isha: ["Isha – 11:30 PM (post-prayer start)"]
       }
     };
   }
@@ -4288,7 +4296,7 @@ function renderGtseScheduleGrid(grid, filtered) {
     const cardCls = isExamDay ? "card day-card examday-card" : isMockDay ? "card day-card exam-card" : "card day-card";
     const badgeCls = isMockDay ? "b-blue" : isExamDay ? "b-emerald" : "b-dark";
 
-    const jeeSlotCls = { fajr: "c-emerald", zuhr: "c-blue", asr: "c-indigo", maghrib: "c-amber", isha: "c-indigo" };
+    const jeeSlotCls = { fajr: "c-emerald", zuhr: "c-blue", asr: "c-gold", maghrib: "c-amber", isha: "c-blue" };
     const isPostPrayerTrack = currentClassId === "jee_main" || currentClassId === "amu_eee";
     const customWins = (isPostPrayerTrack && state.namazConfig && state.namazConfig.updatedAt && state.namazConfig.windows) ? state.namazConfig.windows : null;
     const slotsHtml = (Array.isArray(d.slots) && d.slots.length)
@@ -4300,14 +4308,17 @@ function renderGtseScheduleGrid(grid, filtered) {
           const blockMinsMap = { fajr: 240, zuhr: 120, asr: 105, maghrib: Number(d.revisionMins) || 90 };
           const bTimerHtml = (isPostPrayerTrack && sl.key !== "isha" && window.ILM_BLOCK_TIMERS && blockMinsMap[sl.key])
             ? `<div style="margin-top:3px;">${window.ILM_BLOCK_TIMERS.renderHtml(`day${d.day}_slot_${sl.key}`, blockMinsMap[sl.key], sl.key === "maghrib" ? "Rev" : "Block")}</div>`
-            : "";
+            : (isPostPrayerTrack && sl.key === "isha"
+              ? `<div style="margin-top:4px;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="badge ${qAtt ? 'b-green-soft' : 'b-blue'}">${qAtt ? `Quiz Done · ${qAtt.score}/${qAtt.total}` : 'Quiz/Mock Timer Below'}</span><span style="font-size:10.5px;color:var(--muted);">12:00 AM sleep buffer</span></div>`
+              : "");
+          const rowAccentCls = isPostPrayerTrack ? `prayer-slot-row prayer-slot-${sl.key || "zuhr"}` : "";
           return `
-            <label class="slot-row" title="Starts after completing the prayer (not at instant Adhan)">
+            <label class="slot-row ${rowAccentCls}" title="Starts after completing the prayer (not at instant Adhan)">
               <input type="checkbox" data-gtse-slot="${sk}" ${state.slotsChecked[sk] ? "checked" : ""} class="slot-cb" />
               <div style="flex:1;min-width:0;"><span class="${jeeSlotCls[sl.key] || "c-blue"}">${escHtml(shownLabel)}${shownWin ? ` (${escHtml(shownWin)})` : ""}:</span> <span>${escHtml(sl.text || "")}</span>${bTimerHtml}</div>
             </label>`;
         }).join("")}
-        ${isPostPrayerTrack ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan). Optional internal breakfast/exercise break &amp; ${escHtml(d.breakBufferMins || "5–10")} min pauses supported.</div>` : (d.pauseFriendly ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Pause/resume friendly — brief ${escHtml(d.breakBufferMins || "5–10")} min household breaks won't break progress or timers.</div>` : "")}`
+        ${isPostPrayerTrack ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Sessions begin after completing each prayer (post-prayer buffer, not at instant Adhan). Optional internal breakfast/exercise &amp; ${escHtml(d.breakBufferMins || "10–15")} min break buffer supported.</div>` : (d.pauseFriendly ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Pause/resume friendly — brief ${escHtml(d.breakBufferMins || "5–10")} min household breaks won't break progress or timers.</div>` : "")}`
       : (isExamDay
       ? `<div style="font-size:12.5px;padding:6px;">
            <p style="margin:4px 0;"><strong class="c-emerald">Morning:</strong> ${escHtml(d.fajr || "")}</p>
