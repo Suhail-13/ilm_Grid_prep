@@ -3075,7 +3075,7 @@ function updateHeaderAndHero() {
   const heroSub = document.getElementById("heroSubText");
   if (heroSub) {
     heroSub.textContent = isJee
-      ? `Namaz-anchored 17-day PCM plan (Fajr–8:00 AM · Asr–Maghrib · Isha–10:15 PM) finishing all 54 units Jan 2–18, light revision Jan 19–20, ahead of Jan 21 Exam: Daily 75-Q Quizzes (+4 / -1) & 3 Cumulative Mocks.`
+      ? `Prayer-anchored 17-day PCM plan: After Fajr (Block 1) · After Zuhr (Block 2) · After Asr up to Maghrib ~5:30 PM (Block 3) · After Maghrib Revision (90m / 1.5 hr: ~50m Summary + ~40m Checkpoint) · After Isha 75-Q Quiz + Weak Points (up to ~11:30 PM, 12:00 AM sleep). Pause/resume freely for 5–10 min breaks.`
       : (isGtse
       ? `Compressed 5-Day AMP-style Namaz timetable (Fajr–8:00 AM · Asr–Maghrib · Isha–10:15 PM) ahead of Dec 27 Exam: Daily 15-Q Quizzes (+4 / -1) & Sample Papers 1 & 2.`
       : (isBcom
@@ -4094,7 +4094,8 @@ function updateProgressStats() {
   if (currentClassId === "gtse_class8" || currentClassId === "gtse_class10" || currentClassId === "jee_main") {
     const syl = Array.isArray(APP_DATA.syllabus) ? APP_DATA.syllabus : [];
     const studyDays = (APP_DATA.schedule || []).filter(d => d.type !== "exam_day").length || 5;
-    const totalSlots = studyDays * 3;
+    const slotsPerDay = currentClassId === "jee_main" ? 5 : 3;
+    const totalSlots = studyDays * slotsPerDay;
     const doneSlots = Object.keys(state.slotsChecked || {}).filter(k => k.startsWith("gtse_") && state.slotsChecked[k]).length;
     const doneMods = syl.filter(tp => tp && state.topicsDone[`topic::${tp.id}`]).length;
     const totalTests = Object.keys(APP_DATA.daily_quizzes || {}).length + Object.keys(APP_DATA.full_exams || {}).length;
@@ -4145,7 +4146,18 @@ function renderGtseScheduleGrid(grid, filtered) {
     const cardCls = isExamDay ? "card day-card examday-card" : isMockDay ? "card day-card exam-card" : "card day-card";
     const badgeCls = isMockDay ? "b-blue" : isExamDay ? "b-emerald" : "b-dark";
 
-    const slotsHtml = isExamDay
+    const jeeSlotCls = { fajr: "c-emerald", zuhr: "c-blue", asr: "c-indigo", maghrib: "c-amber", isha: "c-indigo" };
+    const slotsHtml = (Array.isArray(d.slots) && d.slots.length)
+      ? `${d.slots.map((sl, si) => {
+          const sk = `gtse_${currentClassId}_d${d.day}_s${si + 1}`;
+          return `
+            <label class="slot-row">
+              <input type="checkbox" data-gtse-slot="${sk}" ${state.slotsChecked[sk] ? "checked" : ""} class="slot-cb" />
+              <div><span class="${jeeSlotCls[sl.key] || "c-blue"}">${escHtml(sl.label)} (${escHtml(sl.window || "")}):</span> <span>${escHtml(sl.text || "")}</span></div>
+            </label>`;
+        }).join("")}
+        ${d.pauseFriendly ? `<div style="font-size:11px;color:var(--muted);padding:3px 2px 0;">Pause/resume friendly — brief ${escHtml(d.breakBufferMins || "5–10")} min household breaks won't break progress or timers.</div>` : ""}`
+      : (isExamDay
       ? `<div style="font-size:12.5px;padding:6px;">
            <p style="margin:4px 0;"><strong class="c-emerald">Morning:</strong> ${escHtml(d.fajr || "")}</p>
            <p style="margin:4px 0;"><strong class="c-blue">Exam Focus:</strong> ${escHtml(d.asr || "")}</p>
@@ -4159,7 +4171,7 @@ function renderGtseScheduleGrid(grid, filtered) {
           <label class="slot-row">
             <input type="checkbox" data-gtse-slot="${sl.k}" ${state.slotsChecked[sl.k] ? "checked" : ""} class="slot-cb" />
             <div><span class="${sl.cls}">${sl.label}:</span> <span>${escHtml(sl.text || "")}</span></div>
-          </label>`).join("");
+          </label>`).join(""));
 
     const revList = (APP_DATA.dailyRevisions && Array.isArray(APP_DATA.dailyRevisions[`day_${d.day}`]))
       ? APP_DATA.dailyRevisions[`day_${d.day}`]
@@ -6417,13 +6429,15 @@ function renderGtseRevisionSheetHtml(d) {
   if (revObj && revObj.isCumulative && Array.isArray(revObj.cumulativeRange) && revObj.cumulativeRange.length === 2) {
     const [rStart, rEnd] = revObj.cumulativeRange;
     const totalMins = getRecommendedRevisionMins(d);
+    const sumMinsC = Number(d.revSummaryMins) || Math.round(totalMins * 0.56);
+    const cpMinsC = Number(d.revCheckpointMins) || (totalMins - sumMinsC);
     const schDays = (APP_DATA && APP_DATA.schedule || []).filter(s => Number(s.day) >= rStart && Number(s.day) <= rEnd);
     const totalUnits = schDays.reduce((acc, s) => acc + ((s.modules || []).length), 0);
     return `
       <div class="syl-section-block" data-cum-rev-bundle="${rStart}-${rEnd}" style="margin-bottom:8px;">
-        <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;margin-bottom:6px;">
           <strong style="color:var(--primary);font-size:14px;">Cumulative Unit Summaries &amp; Deep Revision · Days ${rStart}–${rEnd} (${totalUnits} Units)</strong>
-          <span class="badge b-amber">Realistic Budget: ${totalMins} min (~${totalUnits ? Math.max(4, Math.round(totalMins / totalUnits)) : 5} min/unit)</span>
+          <span class="badge b-amber">After Maghrib · ${totalMins} min (~${sumMinsC}m Summary + ~${cpMinsC}m Checkpoint)</span>
         </div>
         ${schDays.map(sd => {
           const dUnits = (sd.modules || []).map(id => sylMap.get(id)).filter(Boolean);
@@ -6440,8 +6454,8 @@ function renderGtseRevisionSheetHtml(d) {
                     <summary><span style="flex:1;"><span class="badge b-indigo" style="margin-right:4px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span><span class="badge b-blue">Summary + ${(ch.topics||[]).length} Topics</span></summary>
                     <div class="syl-body">
                       ${renderJeeUnitSummaryCardHtml(ch)}
-                      <details style="margin-top:6px;">
-                        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Per-Topic Checkpoints &amp; Deep Notes</summary>
+                      <details class="jee-cp-toggle" style="margin-top:6px;">
+                        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (~${cpMinsC}m pool · tap to toggle)</summary>
                         ${renderJeeDeepUnitRevisionHtml(ch)}
                       </details>
                     </div>
@@ -6459,13 +6473,17 @@ function renderGtseRevisionSheetHtml(d) {
   if (!dayChaps.length && Array.isArray(revObj.keyConcepts) && revObj.keyConcepts.length) {
     return `
       <div class="syl-section-block gtse-math">
-        <div class="syl-part-label">${svgIco("repeat", "ui-ico-sm")} Light Revision Checklist (${getRecommendedRevisionMins(d)} min)</div>
+        <div class="syl-part-label">${svgIco("repeat", "ui-ico-sm")} Light Revision Checklist (${getRecommendedRevisionMins(d)} min · ~${Number(d.revSummaryMins) || 50}m Summary + ~${Number(d.revCheckpointMins) || 40}m Checkpoint)</div>
         ${revObj.keyConcepts.map(c => `<p class="math-font" style="margin:4px 0;color:var(--ink);">${renderGtseMathHtml(c)}</p>`).join("")}
         ${(Array.isArray(revObj.formulas) && revObj.formulas.length) ? `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2);"><strong>Reminders:</strong> ${revObj.formulas.map(f => renderGtseMathHtml(f)).join(" · ")}</div>` : ""}
       </div>`;
   }
   if (isJeeRev && dayChaps.some(ch => ch.isPerTopicJee)) {
-    return dayChaps.map(ch => `
+    const totM = getRecommendedRevisionMins(d);
+    const sumM = Number(d.revSummaryMins) || 50;
+    const cpM = Number(d.revCheckpointMins) || 40;
+    const splitBar = `<div class="jee-rev-split" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2);margin-bottom:8px;"><strong>After Maghrib Revision (${totM} min${totM === 90 ? " / 1.5 hrs" : ""}):</strong> ~<strong>${sumM} min</strong> Generated Unit Summary review · ~<strong>${cpM} min</strong> Expandable Checkpoint (Deep Mind / prior notes self-check). Pause/resume anytime for 5–10 min breaks.</div>`;
+    return splitBar + dayChaps.map(ch => `
       <details class="syl-acc ${getSubjectAccentClass(ch.subject)}" style="margin-bottom:10px;" open>
         <summary>
           <span style="min-width:0;flex:1;"><span class="badge b-indigo" style="margin-right:6px;">${escHtml(ch.subject)}</span><strong>${escHtml(ch.title)}</strong></span>
@@ -6473,8 +6491,8 @@ function renderGtseRevisionSheetHtml(d) {
         </summary>
         <div class="syl-body gtse-math">
           ${renderJeeUnitSummaryCardHtml(ch)}
-          <details style="margin-top:6px;">
-            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Per-Topic Checkpoints &amp; Deep Notes</summary>
+          <details class="jee-cp-toggle" style="margin-top:6px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--primary);">Expand Checkpoint / Deep Mind (~${cpM}m total pool · tap to toggle)</summary>
             ${renderJeeDeepUnitRevisionHtml(ch)}
           </details>
         </div>
@@ -6632,15 +6650,18 @@ function renderGtseDayDetail(d) {
 
   document.getElementById("dayDetailRevisionCard").innerHTML = (() => {
     const recMins = getRecommendedRevisionMins(d);
+    const sumM = Number(d.revSummaryMins) || 0;
+    const cpM = Number(d.revCheckpointMins) || 0;
     const allDayDone = dayChaps.length > 0 && doneCount === dayChaps.length;
     const isCumDay = Boolean(d.isCumulativeRev && Array.isArray(d.cumRevRange) && d.cumRevRange.length === 2);
     const revTitleTxt = isCumDay ? `Now Start Cumulative Revision (Days ${d.cumRevRange[0]}–${d.cumRevRange[1]})` : "Now Start Revision";
     return `
       <div style="padding:14px 2px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div>
-          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : (isCumDay ? `Cumulative Mock Prep · Days ${d.cumRevRange[0]}–${d.cumRevRange[1]}` : "Next Step After Day Plan")}</div>
+          <div class="sec-kicker" style="border:none;padding:0;margin:0 0 3px;">${allDayDone ? "Day Plan Complete — Ready for Revision" : (isCumDay ? `After Maghrib · Cumulative Mock Prep (Days ${d.cumRevRange[0]}–${d.cumRevRange[1]})` : (isJeeDay ? "After Maghrib · Next Step After Core Study" : "Next Step After Day Plan"))}</div>
           <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink);">${escHtml(revTitleTxt)}</h3>
-          <div style="font-size:13px;color:var(--ink-2);">Recommended Revision Time for Day ${d.day}: <strong>${recMins} mins</strong>${revDone ? ' · <span style="color:var(--emerald);font-weight:700;">Completed ✓</span>' : ''}</div>
+          <div style="font-size:13px;color:var(--ink-2);">Recommended Revision Time for Day ${d.day}: <strong>${recMins} mins${recMins === 90 ? " (1.5 hrs)" : ""}</strong>${sumM && cpM ? ` · ~${sumM}m Unit Summary + ~${cpM}m Expandable Checkpoint` : ""}${revDone ? ' · <span style="color:var(--emerald);font-weight:700;">Completed ✓</span>' : ''}</div>
+          ${d.pauseFriendly ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Pause/resume anytime for 5–10 min household breaks.</div>` : ""}
         </div>
         <button type="button" id="gtseNowStartRevBtn" class="btn ${allDayDone ? 'btn-emerald' : 'btn-primary'}">${svgIco("repeat", "ui-ico-sm")}<span>${escHtml(revTitleTxt)} (${recMins} min)</span></button>
       </div>`;
